@@ -8,7 +8,9 @@ This script wraps each page in the layout and writes it to <path>/index.html,
 so the site keeps the same addresses as the old Google Site.
 To edit a page, edit its file in content/ and run this script again.
 """
-import html, json, os, re
+import html, json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import components  # noqa: E402
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
@@ -168,6 +170,7 @@ def prev_next(path):
 def build_page(path, section_name, section_url, pages):
     meta = json.load(open(os.path.join(ROOT, "content", path + ".json")))
     body = open(os.path.join(ROOT, "content", path + ".html"), encoding="utf-8").read()
+    body = components.expand(body)
     title = clean_title(meta.get("title"))
     stage = STAGES.get(path)
     if stage:
@@ -194,6 +197,7 @@ def redirect_page(target):
 
 def main():
     home = open(os.path.join(ROOT, "content", "index.html"), encoding="utf-8").read()
+    home = components.expand(home)
     write("", render(home, "Model-Based Inquiry | Designing science units around models and explanation", DEFAULT_DESC, "home"))
     n = 1
     for name, url, pages in SECTIONS:

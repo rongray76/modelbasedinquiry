@@ -15,6 +15,8 @@ To change a page, edit its file in `content/`, then run:
 python3 build.py
 ```
 
+Diagrams (stage chips, the stage flow charts, the unit diagrams, the question-mark help badges, and the grade-level legend) are drawn in HTML and CSS by `components.py`, not stored as images. Pages place them with markers like `<!--mbi:stage-flow 3-->` or `<!--mbi:help /support/explanation/-->`; the full list is at the top of `components.py`. To change the steps in a stage, edit `STAGES` there and every diagram updates.
+
 To add a page, add an `.html` and `.json` pair in `content/` and list it in `SECTIONS` in `build.py`.
 
 `tools/convert.py` is the one-time script that copied the pages from the old Google Site. It isn't needed for normal edits.

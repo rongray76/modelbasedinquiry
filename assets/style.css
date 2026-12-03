@@ -112,7 +112,7 @@ p { margin: 0 0 1em; }
 .s3 { --c: var(--purple); }
 .s4 { --c: #e09a00; }
 .s5 { --c: var(--green); }
-.s1 a { background: #f1f6fc; }
+.stage.s1 a { background: #f1f6fc; }
 
 /* About */
 .about { padding: clamp(3rem, 6vw, 5.5rem) 0; }
@@ -293,3 +293,109 @@ figure.qicon a:hover { transform: scale(1.08) rotate(-4deg); }
 .cols.icon-first { grid-template-columns: 120px minmax(0, 1fr); }
 .col-icon { align-self: center; }
 @media (max-width: 900px) { .cols.icon-last, .cols.icon-first { grid-template-columns: 1fr; } .col-icon { text-align: left; } figure.qicon { text-align: left; } }
+
+/* ===== Graphics components (components.py) ===== */
+.s1 { --c: var(--blue); --tint: #eaf2fb; }
+.s2 { --c: var(--magenta); --tint: #fdeef3; }
+.s3 { --c: var(--purple); --tint: #f3effc; }
+.s4 { --c: #d99500; --tint: #fff6df; }
+.s5 { --c: var(--green); --tint: #eaf6ef; }
+
+/* Stage chips */
+.stage-chips { display: grid; gap: .6rem; margin: 0 0 1.2rem; }
+.stage-chip { display: flex; align-items: center; gap: .9rem; padding: .7rem 1rem .7rem .7rem; background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--c); border-radius: 12px; text-decoration: none; color: var(--ink); margin: 0 0 1rem; transition: transform .15s ease, box-shadow .15s ease; }
+.stage-chips .stage-chip { margin: 0; }
+a.stage-chip:hover { transform: translateX(3px); box-shadow: 0 8px 20px rgba(24,32,46,.08); color: var(--ink); }
+.chip-num { flex: none; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--c); color: #fff; font-family: var(--display); font-weight: 700; font-size: 1.35rem; }
+.chip-text { font-family: var(--display); font-weight: 600; font-size: 1.08rem; line-height: 1.25; }
+.chip-kicker { display: block; font-family: var(--body); font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--c); margin-bottom: .1rem; }
+
+/* Flow diagrams */
+.mbi-flow { margin: 0 0 1.5rem; display: flex; flex-direction: column; align-items: stretch; }
+.flow-panel { background: var(--tint); border: 1px solid color-mix(in srgb, var(--c) 30%, transparent); border-radius: 16px; padding: 1rem 1.1rem 1.1rem; }
+.flow-head a { display: flex; align-items: center; gap: .75rem; text-decoration: none; color: var(--ink); font-family: var(--display); font-weight: 600; font-size: 1.12rem; line-height: 1.2; margin-bottom: .85rem; }
+.flow-head a:hover { color: var(--c); }
+.flow-num { flex: none; display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--c); color: #fff; font-weight: 700; }
+.flow-phase { display: block; font-family: var(--body); font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--c); }
+.flow-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; counter-reset: step; }
+.prose .flow-steps li { max-width: none; margin: 0; }
+.flow-steps li { position: relative; flex: 1 1 140px; background: #fff; border: 1.5px solid color-mix(in srgb, var(--c) 55%, white); border-radius: 10px; padding: .55rem .75rem; font-size: .9rem; font-weight: 600; line-height: 1.3; display: flex; align-items: center; min-height: 3.2rem; }
+.flow-steps li:not(:last-child)::after { content: ""; position: absolute; right: -1.25rem; top: 50%; width: .8rem; height: .8rem; border-top: 2.5px solid var(--c); border-right: 2.5px solid var(--c); transform: translateY(-50%) rotate(45deg); }
+.flow-loop { display: flex; align-items: center; gap: .45rem; margin: .8rem 0 0; font-size: .86rem; font-weight: 600; color: var(--c); }
+.flow-arrow { align-self: center; width: 2px; height: 26px; background: var(--ink-soft); position: relative; margin: 4px 0 10px; }
+.flow-arrow::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 9px; height: 9px; border-right: 2px solid var(--ink-soft); border-bottom: 2px solid var(--ink-soft); transform: translateX(-50%) rotate(45deg); }
+.flow-pill { align-self: center; display: inline-flex; align-items: center; gap: .45rem; padding: .4rem .9rem; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-size: .86rem; color: var(--ink); text-decoration: none; }
+.flow-pill span { font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-soft); }
+.flow-pill b { display: grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--c); color: #fff; font-size: .78rem; }
+.flow-pill:hover { border-color: var(--c); color: var(--ink); }
+.col .flow-steps { gap: .5rem 1.5rem; }
+
+/* Unit diagrams */
+.unit-diagram { margin: 0 0 1.5rem; }
+.unit-diagram figcaption { font-size: .85rem; color: var(--ink-soft); text-align: center; margin-top: .6rem; font-style: italic; }
+.tu-row { display: grid; grid-template-columns: repeat(6, 1fr) 1.5fr; gap: 6px; height: 180px; }
+.tu-bar { display: flex; align-items: center; justify-content: center; background: #e7e4dc; color: #5b6170; border-radius: 6px; font-size: .82rem; font-weight: 600; writing-mode: vertical-rl; transform: rotate(180deg); letter-spacing: .04em; }
+.tu-test { background: var(--ink); color: #fff; }
+.unit-diagram.mbi { display: grid; gap: 6px; }
+.unit-diagram.mbi a { text-decoration: none; color: #fff; }
+.unit-diagram.mbi b { font-family: var(--display); font-size: 1.05rem; margin-right: .3rem; }
+.mu-s1 { background: var(--blue); border-radius: 8px; padding: .55rem .8rem; font-size: .86rem; font-weight: 600; text-align: center; }
+.mu-mid { display: grid; grid-template-columns: 54px 1fr 54px 54px; gap: 6px; }
+.mu-side { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .4rem; border-radius: 8px; background: var(--c); padding: .5rem .2rem; font-size: .78rem; font-weight: 600; }
+.mu-side span { writing-mode: vertical-rl; transform: rotate(180deg); line-height: 1.1; }
+.mu-side b { margin: 0 !important; }
+.mu-side.s4 { color: var(--ink) !important; }
+.mu-tasks { position: relative; display: grid; grid-template-rows: 1fr auto; gap: 6px; }
+.mu-task-bars { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; min-height: 150px; grid-area: 1 / 1; }
+.mu-task { background: color-mix(in srgb, var(--purple) 28%, white); border-radius: 5px; }
+.mu-threads { grid-area: 1 / 1; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 10px 8px; }
+.mu-thread { background: rgba(255,255,255,.94); border-left: 4px solid var(--purple); border-radius: 6px; padding: .35rem .6rem; font-size: .76rem; font-weight: 600; line-height: 1.25; color: var(--ink); box-shadow: 0 2px 6px rgba(24,32,46,.08); }
+.mu-s3 { background: var(--purple); border-radius: 8px; padding: .45rem .6rem; font-size: .8rem; font-weight: 600; text-align: center; }
+.unit-diagram.mbi a:hover { filter: brightness(1.08); }
+
+/* Traditional vs MBI task structure */
+.task-compare { margin: 0 0 1.5rem; display: grid; gap: 1.4rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.4rem; }
+.tc-label { font-family: var(--display); font-weight: 600; font-size: 1.15rem; margin: 0 0 .5rem; }
+.tc-track { display: flex; gap: 6px; }
+.tc-seg { flex: 1 1 0; background: #efece4; border-radius: 8px; padding: .6rem .7rem; font-size: .86rem; font-weight: 600; text-align: center; display: flex; align-items: center; justify-content: center; border-bottom: 5px solid transparent; }
+.tc-seg.wide { flex-grow: 2.4; }
+.tc-seg.concept { border-bottom-color: var(--yellow); }
+.mbi .tc-seg { background: var(--tint, #f3effc); }
+.tc-row.mbi { --tint: #f3effc; }
+.tc-product { margin: .55rem 0 0; font-size: .95rem; color: var(--ink-soft); }
+.tc-product b { color: var(--ink); }
+
+/* Question-mark badges linking to support pages */
+.help-badge { display: inline-flex; flex-direction: column; align-items: center; gap: .3rem; text-decoration: none; color: var(--ink); }
+.hb-q { display: grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: 50%; background: var(--hb, var(--ink)); color: #fff; font-family: var(--display); font-weight: 700; font-size: 2rem; line-height: 1; box-shadow: 0 0 0 5px color-mix(in srgb, var(--hb, var(--ink)) 18%, transparent); transition: transform .15s ease; }
+.hb-label { font-size: .72rem; font-weight: 700; text-align: center; line-height: 1.2; max-width: 7.5rem; color: var(--ink-soft); }
+a.help-badge:hover .hb-q { transform: scale(1.08) rotate(-6deg); }
+a.help-badge:hover .hb-label { color: var(--ink); }
+.col-icon { text-align: center; }
+.stage-1 { --hb: var(--blue); } .stage-2 { --hb: var(--magenta); } .stage-3 { --hb: var(--purple); }
+.stage-4 { --hb: #d99500; } .stage-5 { --hb: var(--green); }
+
+/* Grade-level legend */
+.grade-legend { list-style: none; padding: 0 !important; margin: 0 0 1.5rem; display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; }
+.grade-legend li { display: flex; align-items: center; gap: .55rem; font-weight: 600; margin: 0; }
+.gb { display: grid; place-items: center; min-width: 2.3rem; height: 2.3rem; padding: 0 .4rem; border-radius: 999px; color: #fff; font-weight: 700; font-size: .85rem; }
+.gb.hs { background: #00a956; } .gb.ms { background: #1fa3bd; } .gb.es { background: #e0559f; } .gb.legacy { background: #f07d00; font-size: .7rem; }
+
+@media (max-width: 640px) {
+  .flow-steps { flex-direction: column; gap: 1.4rem; }
+  .flow-steps li { flex-basis: auto; min-height: 0; }
+  .flow-steps li:not(:last-child)::after { right: auto; left: 50%; top: auto; bottom: -1.05rem; transform: translateX(-50%) rotate(135deg); }
+  .tu-row { height: 120px; gap: 4px; }
+  .tu-bar { font-size: .64rem; letter-spacing: 0; }
+  .mu-mid { grid-template-columns: 40px 1fr 40px 40px; }
+  .mu-thread { font-size: .68rem; }
+  .tc-track { flex-direction: column; }
+}
+
+/* Narrow flow panels: stack steps vertically */
+.flow-panel { container-type: inline-size; }
+@container (max-width: 560px) {
+  .flow-panel .flow-steps { flex-direction: column; gap: 1.3rem; }
+  .mbi-flow .flow-panel .flow-steps li { flex: 0 0 auto; min-height: 0; }
+  .flow-panel .flow-steps li:not(:last-child)::after { right: auto; left: 50%; top: auto; bottom: -1.05rem; transform: translateX(-50%) rotate(135deg); width: .6rem; height: .6rem; }
+}
