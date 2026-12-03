@@ -1,0 +1,220 @@
+"""Build the Model-Based Inquiry site.
+
+Run:  python3 build.py
+
+Page bodies live in content/ (one .html file per page, plus a .json file with
+its title). The shared header and footer live in templates/layout.html.
+This script wraps each page in the layout and writes it to <path>/index.html,
+so the site keeps the same addresses as the old Google Site.
+To edit a page, edit its file in content/ and run this script again.
+"""
+import html, json, os, re
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+
+# ---- Launch switch ----
+# PREVIEW = True: the site runs at https://rongray76.github.io/modelbasedinquiry/
+#   (links get the /modelbasedinquiry prefix, search engines are told not to index it,
+#   and no CNAME file is written, so modelbasedinquiry.com keeps showing the old Google Site).
+# PREVIEW = False: the site is built for www.modelbasedinquiry.com (writes the CNAME file).
+#   Set this to False at launch, run build.py, commit, then switch DNS at Squarespace.
+PREVIEW = True
+BASE = "/modelbasedinquiry" if PREVIEW else ""
+DOMAIN = "www.modelbasedinquiry.com"
+LAYOUT = open(os.path.join(ROOT, "templates", "layout.html"), encoding="utf-8").read()
+SITE_NAME = "Model-Based Inquiry"
+DEFAULT_DESC = ("Model-Based Inquiry (MBI) is a research-based framework for designing NGSS-aligned "
+                "science units where students build, revise, and test models to explain real-world phenomena.")
+
+# Site sections: (section name, section landing URL, [(path, short label), ...])
+SECTIONS = [
+    ("About MBI", "/about-mbi/what-is-mbi/", [
+        ("about-mbi/what-is-mbi", "What is MBI?"),
+        ("about-mbi/stages-of-mbi", "Stages of MBI"),
+        ("about-mbi/adaptations-by-grade-level", "Adaptations by grade level"),
+        ("about-mbi/faq", "FAQ"),
+        ("about-mbi/supporting-research", "Supporting research"),
+        ("about-mbi/additional-resources", "Additional resources"),
+        ("about-mbi/mbi-team", "MBI team"),
+    ]),
+    ("Template", "/template/mbi-template/", [
+        ("template/mbi-template", "MBI template"),
+        ("template/stage-descriptions", "Stage descriptions"),
+        ("template/stage-descriptions/planning-for-engagement-with-important-science-ideas", "1. Planning for engagement"),
+        ("template/stage-descriptions/eliciting-ideas-about-the-phenomenon", "2. Eliciting ideas"),
+        ("template/stage-descriptions/negotiating-ideas-and-evidence-through-tasks", "3. Negotiating ideas and evidence"),
+        ("template/stage-descriptions/building-consensus", "4. Building consensus"),
+        ("template/stage-descriptions/establishing-credibility", "5. Establishing credibility"),
+        ("template/designing-with-ai", "Designing with AI"),
+    ]),
+    ("Support", "/support/", [
+        ("support", "Support overview"),
+        ("support/unpacking-the-standards", "Unpacking the standards"),
+        ("support/identifying-science-ideas", "Identifying science ideas"),
+        ("support/phenomena-and-driving-questions", "Phenomena and driving questions"),
+        ("support/models-and-modeling", "Models and modeling"),
+        ("support/explanation", "Explanation"),
+        ("support/public-records", "Public records"),
+        ("support/purposeful-tasks-and-lesson-outlines", "Purposeful tasks and lesson outlines"),
+        ("support/student-ideas-as-resources", "Student ideas as resources"),
+        ("support/facilitating-productive-discussions", "Facilitating productive discussions"),
+        ("support/share-out-sessions", "Share-out sessions"),
+        ("support/peer-review", "Peer review"),
+        ("support/assessing-mbi", "Assessing MBI"),
+        ("support/equity-social-justice", "Equity and social justice"),
+    ]),
+    ("Units & Phenomena", "/units-phenomena/example-units/", [
+        ("units-phenomena/example-units", "Example units"),
+        ("units-phenomena/phenomena-ideas", "Phenomena ideas"),
+    ]),
+    ("Books", "/books-articles/", [
+        ("books-articles", "Books and articles"),
+    ]),
+    ("Work with us", "/professional-learning/", [
+        ("professional-learning", "Professional learning"),
+        ("consulting", "Consulting"),
+    ]),
+]
+
+STAGES = {
+    "template/stage-descriptions/planning-for-engagement-with-important-science-ideas": 1,
+    "template/stage-descriptions/eliciting-ideas-about-the-phenomenon": 2,
+    "template/stage-descriptions/negotiating-ideas-and-evidence-through-tasks": 3,
+    "template/stage-descriptions/building-consensus": 4,
+    "template/stage-descriptions/establishing-credibility": 5,
+}
+
+# Old addresses that should forward to a new page
+REDIRECTS = {
+    "home": "/",
+    "units-and-phenomena/example-units": "/units-phenomena/example-units/",
+    "units-and-phenomena/phenomena-ideas": "/units-phenomena/phenomena-ideas/",
+    "units-phenomena": "/units-phenomena/example-units/",
+    "about-mbi": "/about-mbi/what-is-mbi/",
+    "template": "/template/mbi-template/",
+}
+
+
+def esc(s):
+    return html.escape(s or "", quote=True)
+
+
+def clean_title(t):
+    return re.sub(r"\s+([?!:])", r"\1", (t or "").strip())
+
+
+def render(main, title, description=DEFAULT_DESC, body_class=""):
+    return (LAYOUT.replace("{{main}}", main)
+            .replace("{{title}}", esc(title))
+            .replace("{{description}}", esc(description))
+            .replace("{{body_class}}", body_class))
+
+
+def with_base(text):
+    """Prefix root-relative links with BASE and mark preview pages noindex."""
+    if not BASE and not PREVIEW:
+        return text
+    text = re.sub(r"""((?:href|src|action)=["'])/(?!/)""", lambda m: m.group(1) + BASE + "/", text)
+    text = re.sub(r'(url=|location\.replace\(")/(?!/)', lambda m: m.group(1) + BASE + "/", text)
+    if PREVIEW:
+        text = text.replace("<head>", '<head>\n<meta name="robots" content="noindex, nofollow">', 1)
+    return text
+
+
+def write(path, text):
+    text = with_base(text)
+    out = os.path.join(ROOT, path, "index.html") if path else os.path.join(ROOT, "index.html")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    open(out, "w", encoding="utf-8").write(text)
+
+
+def first_paragraph(body):
+    m = re.search(r"<p[^>]*>(.*?)</p>", body, re.S)
+    if not m:
+        return DEFAULT_DESC
+    text = re.sub(r"<[^>]+>", "", m.group(1))
+    text = html.unescape(text).strip()
+    return (text[:155].rsplit(" ", 1)[0] + "...") if len(text) > 158 else text
+
+
+def section_nav(path, pages, section_name):
+    items = []
+    for p, label in pages:
+        cur = ' aria-current="page"' if p == path else ""
+        stage = STAGES.get(p)
+        cls = f' class="nav-stage s{stage}"' if stage else ""
+        items.append(f'<li{cls}><a href="/{p}/"{cur}>{esc(label)}</a></li>')
+    return (f'<nav class="side-nav" aria-label="{esc(section_name)} pages">'
+            f'<p class="side-title">{esc(section_name)}</p><ul>{"".join(items)}</ul></nav>')
+
+
+def prev_next(path):
+    order = [p for _, _, pages in SECTIONS for p, _ in pages]
+    labels = {p: l for _, _, pages in SECTIONS for p, l in pages}
+    if path not in STAGES:
+        return ""
+    stage_paths = list(STAGES)
+    i = stage_paths.index(path)
+    links = []
+    if i > 0:
+        p = stage_paths[i - 1]
+        links.append(f'<a class="pn prev" href="/{p}/"><span>Previous stage</span>{esc(labels[p])}</a>')
+    if i < len(stage_paths) - 1:
+        p = stage_paths[i + 1]
+        links.append(f'<a class="pn next" href="/{p}/"><span>Next stage</span>{esc(labels[p])}</a>')
+    return f'<nav class="prev-next" aria-label="Stages">{"".join(links)}</nav>'
+
+
+def build_page(path, section_name, section_url, pages):
+    meta = json.load(open(os.path.join(ROOT, "content", path + ".json")))
+    body = open(os.path.join(ROOT, "content", path + ".html"), encoding="utf-8").read()
+    title = clean_title(meta.get("title"))
+    stage = STAGES.get(path)
+    if stage:
+        title = re.sub(r"^Stage \d+:\s*", "", title)
+    kicker = f'Stage {stage}' if stage else section_name
+    sub = f'<p class="page-sub">{esc(meta["subtitle"])}</p>' if meta.get("subtitle") else ""
+    crumbs = (f'<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span>'
+              f'<a href="{section_url}">{esc(section_name)}</a></nav>')
+    hero = (f'<header class="page-hero{f" stage-hero s{stage}" if stage else ""}"><div class="wrap">{crumbs}'
+            f'<p class="eyebrow">{esc(kicker)}</p><h1>{esc(title)}</h1>{sub}</div></header>')
+    nav = section_nav(path, pages, section_name) if len(pages) > 1 else ""
+    layout_cls = "page-layout" if nav else "page-layout no-side"
+    main = (f'{hero}\n<div class="wrap {layout_cls}">{nav}\n<article class="prose">\n{body}\n{prev_next(path)}\n</article></div>')
+    body_class = f"inner stage-{stage}" if stage else "inner"
+    write(path, render(main, f"{title} | {SITE_NAME}", first_paragraph(body), body_class))
+
+
+def redirect_page(target):
+    return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Redirecting</title>'
+            f'<link rel="canonical" href="{target}"><meta http-equiv="refresh" content="0; url={target}">'
+            f'<script>location.replace("{target}"+location.hash)</script></head>'
+            f'<body><p>This page has moved to <a href="{target}">{target}</a>.</p></body></html>')
+
+
+def main():
+    home = open(os.path.join(ROOT, "content", "index.html"), encoding="utf-8").read()
+    write("", render(home, "Model-Based Inquiry | Designing science units around models and explanation", DEFAULT_DESC, "home"))
+    n = 1
+    for name, url, pages in SECTIONS:
+        for path, _ in pages:
+            build_page(path, name, url, pages)
+            n += 1
+    for old, new in REDIRECTS.items():
+        write(old, redirect_page(new))
+    nf = ('<header class="page-hero"><div class="wrap"><p class="eyebrow">Page not found</p>'
+          '<h1>We couldn\'t find that page</h1><p class="page-sub">It may have moved when the site was redesigned. '
+          'Try the menu above, or start from the <a href="/">home page</a>.</p></div></header>')
+    open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8").write(with_base(render(nf, f"Page not found | {SITE_NAME}")))
+    cname = os.path.join(ROOT, "CNAME")
+    if PREVIEW:
+        if os.path.exists(cname):
+            os.remove(cname)
+    else:
+        open(cname, "w").write(DOMAIN + "\n")
+    print("Mode:", "PREVIEW at rongray76.github.io/modelbasedinquiry/" if PREVIEW else f"LIVE for {DOMAIN}")
+    print(f"Built {n} pages and {len(REDIRECTS)} redirects.")
+
+
+if __name__ == "__main__":
+    main()
