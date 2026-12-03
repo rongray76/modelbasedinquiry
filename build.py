@@ -54,16 +54,16 @@ SECTIONS = [
         ("support/unpacking-the-standards", "Unpacking the standards"),
         ("support/identifying-science-ideas", "Identifying science ideas"),
         ("support/phenomena-and-driving-questions", "Phenomena and driving questions"),
+        ("support/purposeful-tasks-and-lesson-outlines", "Purposeful tasks and lesson outlines"),
+        ("support/assessing-mbi", "Assessing MBI"),
+        ("support/equity-social-justice", "Equity and social justice"),
         ("support/models-and-modeling", "Models and modeling"),
         ("support/explanation", "Explanation"),
         ("support/public-records", "Public records"),
-        ("support/purposeful-tasks-and-lesson-outlines", "Purposeful tasks and lesson outlines"),
-        ("support/student-ideas-as-resources", "Student ideas as resources"),
         ("support/facilitating-productive-discussions", "Facilitating productive discussions"),
         ("support/share-out-sessions", "Share-out sessions"),
         ("support/peer-review", "Peer review"),
-        ("support/assessing-mbi", "Assessing MBI"),
-        ("support/equity-social-justice", "Equity and social justice"),
+        ("support/student-ideas-as-resources", "Student ideas as resources"),
     ]),
     ("Units & Phenomena", "/units-phenomena/example-units/", [
         ("units-phenomena/example-units", "Example units"),
@@ -167,10 +167,21 @@ def prev_next(path):
     return f'<nav class="prev-next" aria-label="Stages">{"".join(links)}</nav>'
 
 
+def add_doc_links(body):
+    """Put an 'Open in Google Drive' link under each embedded Drive or Docs preview."""
+    def rep(m):
+        src = m.group(1)
+        href = re.sub(r"/preview$", "/view", src) if "drive.google.com" in src else re.sub(r"/preview$", "/edit", src)
+        return (m.group(0) + f'\n<p class="doc-open"><a href="{href}" target="_blank" rel="noopener">'
+                'Open in Google Drive <span aria-hidden="true">&#8599;</span></a></p>')
+    return re.sub(r'<div class="doc-embed"><iframe src="([^"]+)"[^>]*></iframe></div>', rep, body)
+
+
 def build_page(path, section_name, section_url, pages):
     meta = json.load(open(os.path.join(ROOT, "content", path + ".json")))
     body = open(os.path.join(ROOT, "content", path + ".html"), encoding="utf-8").read()
     body = components.expand(body)
+    body = add_doc_links(body)
     title = clean_title(meta.get("title"))
     stage = STAGES.get(path)
     if stage:
@@ -183,6 +194,9 @@ def build_page(path, section_name, section_url, pages):
             f'<p class="eyebrow">{esc(kicker)}</p><h1>{esc(title)}</h1>{sub}</div></header>')
     nav = section_nav(path, pages, section_name) if len(pages) > 1 else ""
     layout_cls = "page-layout" if nav else "page-layout no-side"
+    if path.startswith("support/"):
+        slug = path.split("/", 1)[1]
+        body = components.support_top(slug, body) + "\n" + body + "\n" + components.support_bottom(slug)
     main = (f'{hero}\n<div class="wrap {layout_cls}">{nav}\n<article class="prose">\n{body}\n{prev_next(path)}\n</article></div>')
     body_class = f"inner stage-{stage}" if stage else "inner"
     write(path, render(main, f"{title} | {SITE_NAME}", first_paragraph(body), body_class))

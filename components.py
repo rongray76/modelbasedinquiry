@@ -181,5 +181,96 @@ def expand(text):
             return help_badge(arg or None)
         if name == "grade-legend":
             return grade_legend()
+        if name == "support-hub":
+            return support_hub()
+        if name == "model-bridge":
+            return model_bridge()
         raise ValueError(f"Unknown component: {name}")
     return re.sub(r"<!--mbi:([\w-]+)(\s[^>]*?)?-->", rep, text)
+
+
+# ---------------- Support section ----------------
+# (slug, title, group, one-line description, stages that use it)
+SUPPORT = [
+    ("unpacking-the-standards", "Unpacking the Standards", "plan", "Clarify what students need to know and be able to do.", [1]),
+    ("identifying-science-ideas", "Identifying Science Ideas", "plan", "Focus your unit on the key disciplinary ideas students need.", [1]),
+    ("phenomena-and-driving-questions", "Phenomena and Driving Questions", "plan", "Select a compelling phenomenon and craft a driving question.", [1]),
+    ("purposeful-tasks-and-lesson-outlines", "Purposeful Tasks and Lesson Outlines", "plan", "Sequence tasks so students build and revise ideas over time.", [3]),
+    ("assessing-mbi", "Assessing MBI", "plan", "Approaches to formative and summative assessment, with a rubric.", [5]),
+    ("equity-social-justice", "Equity and Social Justice", "plan", "Design for inclusive, justice-oriented learning throughout a unit.", [1, 2, 3, 4, 5]),
+    ("models-and-modeling", "Models and Modeling", "teach", "Introduce and support student modeling from first draft to final model.", [1, 2, 4]),
+    ("explanation", "Explanation", "teach", "Guide students in constructing evidence-based explanations.", [1, 5]),
+    ("public-records", "Public Records", "teach", "Make student thinking visible to support collective knowledge-building.", [2, 3, 4]),
+    ("facilitating-productive-discussions", "Facilitating Productive Discussions", "teach", "Talk moves and discussion types for sensemaking and consensus.", [2, 3, 4]),
+    ("share-out-sessions", "Share-Out Sessions", "teach", "Ways for groups to share models and learn from each other.", [2, 4]),
+    ("peer-review", "Peer Review", "teach", "Help students give and receive meaningful feedback on explanations.", [5]),
+    ("student-ideas-as-resources", "Student Ideas as Resources", "teach", "Position students’ ideas as resources for sensemaking.", []),
+]
+SUPPORT_GROUPS = {"plan": ("Planning and design", "Build a strong foundation for your unit before you teach it."),
+                  "teach": ("Instructional practices", "Support students as they develop and refine their ideas in class.")}
+
+
+def stage_dots(stages):
+    if not stages:
+        return '<span class="sd-label">Throughout the unit</span>'
+    dots = "".join(f'<a class="sd s{n}" href="{stage_url(n)}" title="Stage {n}: {e(STAGES[n][0])}">{n}</a>' for n in stages)
+    word = "Stage" if len(stages) == 1 else "Stages"
+    return f'<span class="sd-label">{word}</span>{dots}'
+
+
+def support_hub():
+    out = []
+    for g, (gname, gdesc) in SUPPORT_GROUPS.items():
+        cards = []
+        for slug, title, grp, desc, stages in SUPPORT:
+            if grp != g:
+                continue
+            cards.append(f'<article class="sup-card"><h3><a href="/support/{slug}/">{e(title)}</a></h3>'
+                         f'<p>{e(desc)}</p><div class="sup-stages">{stage_dots(stages)}</div></article>')
+        out.append(f'<section class="sup-group"><h2>{gname}</h2><p class="sup-gdesc">{gdesc}</p>'
+                   f'<div class="sup-grid">{"".join(cards)}</div></section>')
+    return "".join(out)
+
+
+def support_info(slug):
+    for row in SUPPORT:
+        if row[0] == slug:
+            return row
+    return None
+
+
+def support_top(slug, body):
+    row = support_info(slug)
+    heads = re.findall(r'<h2 id="([^"]+)"[^>]*>(.*?)</h2>', body)
+    toc = ""
+    if len(heads) >= 3:
+        clean = lambda t: re.sub("<[^>]+>", "", re.sub(r'<span class="(?:ap-num|phase-num)[^"]*">.*?</span>', "", t))
+        items = "".join(f'<li><a href="#{hid}">{clean(t)}</a></li>' for hid, t in heads)
+        toc = f'<nav class="page-toc" aria-label="On this page"><p>On this page</p><ul>{items}</ul></nav>'
+    dots = stage_dots(row[4]) if row and row[4] else '<span class="sup-throughout">Throughout the unit</span>'
+    used = f'<div class="sup-used"><span class="sup-used-k">Used in MBI</span>{dots}</div>' if row else ""
+    return f'<div class="sup-top">{used}{toc}</div>'
+
+
+def support_bottom(slug):
+    row = support_info(slug)
+    if not row:
+        return ""
+    _, title, grp, _, stages = row
+    def score(r):
+        return (len(set(r[4]) & set(stages)) + (1 if r[2] == grp else 0))
+    rel = sorted((r for r in SUPPORT if r[0] != slug), key=lambda r: -score(r))[:3]
+    rel_html = "".join(f'<li><a href="/support/{r[0]}/"><b>{e(r[1])}</b><span>{e(r[3])}</span></a></li>' for r in rel)
+    st = ""
+    if stages:
+        chips = "".join(f'<a class="flow-pill s{n}" href="{stage_url(n)}"><b>{n}</b> {e(STAGES[n][0])}</a>' for n in stages)
+        st = f'<div class="sup-where"><h2>Where this shows up</h2><p>These stage guides point to this topic.</p><div class="sup-where-chips">{chips}</div></div>'
+    return (f'<aside class="sup-bottom">{st}<div class="sup-related"><h2>Related topics</h2><ul>{rel_html}</ul>'
+            f'<a class="text-link" href="/support/">All support topics <span aria-hidden="true">&rarr;</span></a></div></aside>')
+
+
+def model_bridge():
+    return ('<figure class="model-bridge" aria-label="A scientific model links a real-world phenomenon with abstract science ideas">'
+            '<div class="mb-node mb-phen">Real-world phenomenon</div><div class="mb-link" aria-hidden="true"></div>'
+            '<div class="mb-node mb-model">Scientific model</div><div class="mb-link" aria-hidden="true"></div>'
+            '<div class="mb-node mb-ideas">Abstract science ideas</div></figure>')
