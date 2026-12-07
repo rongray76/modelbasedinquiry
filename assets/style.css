@@ -152,7 +152,7 @@ p { margin: 0 0 1em; }
 .books h2 { color: #fff; }
 .books .eyebrow { color: var(--yellow); }
 .books p { color: #c3cbdb; }
-.covers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; align-items: end; }
+.covers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; align-items: end; }
 .covers img { border-radius: 6px; box-shadow: 0 18px 36px rgba(0,0,0,.45); transition: transform .2s ease; }
 .covers a:hover img { transform: translateY(-6px) rotate(-1deg); }
 .cover-soon { text-decoration: none; aspect-ratio: 10 / 13; border-radius: 6px; border: 2px dashed rgba(255,255,255,.3); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 1rem; }
@@ -199,7 +199,7 @@ p { margin: 0 0 1em; }
   .brand span { font-size: 1.05rem; }
   .brand img { width: 34px; height: 34px; }
   .stage-list { grid-template-columns: 1fr; }
-  .covers { grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+  .covers { grid-template-columns: repeat(2, 1fr); gap: .9rem; max-width: 320px; }
   .cover-soon span { font-size: .85rem; }
 }
 
@@ -789,3 +789,13 @@ h2 .ap-num, h2 .phase-num, h3 .phase-num { width: 1.9rem; height: 1.9rem; font-s
 .tmpl-steps li { margin-bottom: .7rem; }
 .tmpl-links { font-size: .95rem; }
 @media (max-width: 900px) { .tmpl-cards { grid-template-columns: 1fr; } }
+
+/* Physics book (in progress): unit tiles without photos */
+.cover-placeholder.cover-physics { background: radial-gradient(ellipse at 70% 20%, rgba(11,111,194,.45), transparent 60%), linear-gradient(160deg, #1b2a4a, #0d1424); }
+.unit-tile { aspect-ratio: 3 / 2; border-radius: 10px; display: flex; align-items: flex-end; padding: .7rem .8rem; color: #fff; font-family: var(--display); font-size: 1.15rem; line-height: 1.15; background: linear-gradient(160deg, #1b2a4a, #0d1424); position: relative; overflow: hidden; }
+.unit-tile::before { content: ""; position: absolute; inset: 0; opacity: .55; }
+.unit-tile.ut-1::before { background: radial-gradient(circle at 80% 15%, #0b6fc2, transparent 65%); }
+.unit-tile.ut-2::before { background: radial-gradient(circle at 80% 15%, #d81159, transparent 65%); }
+.unit-tile.ut-3::before { background: radial-gradient(circle at 80% 15%, #ffb100, transparent 65%); }
+.unit-tile.ut-4::before { background: radial-gradient(circle at 80% 15%, #9f7ce5, transparent 65%); }
+.unit-tile { z-index: 0; } .unit-tile::before { z-index: -1; }
