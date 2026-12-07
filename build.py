@@ -168,12 +168,11 @@ def prev_next(path):
 
 
 def add_doc_links(body):
-    """Put an 'Open in Google Drive' link under each embedded Drive or Docs preview."""
+    """Put an 'Open PDF' link under each embedded document (files live in assets/files/)."""
     def rep(m):
-        src = m.group(1)
-        href = re.sub(r"/preview$", "/view", src) if "drive.google.com" in src else re.sub(r"/preview$", "/edit", src)
+        href = m.group(1).split("#")[0]
         return (m.group(0) + f'\n<p class="doc-open"><a href="{href}" target="_blank" rel="noopener">'
-                'Open in Google Drive <span aria-hidden="true">&#8599;</span></a></p>')
+                'Open PDF <span aria-hidden="true">&#8599;</span></a></p>')
     return re.sub(r'<div class="doc-embed"><iframe src="([^"]+)"[^>]*></iframe></div>', rep, body)
 
 
