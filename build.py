@@ -29,28 +29,31 @@ DEFAULT_DESC = ("Model-Based Inquiry (MBI) is a research-based framework for des
                 "science units where students build, revise, and test models to explain real-world phenomena.")
 
 # Site sections: (section name, section landing URL, [(path, short label), ...])
+# Page addresses never change (the Word template and old emails link to them);
+# only the menu grouping and labels do.
 SECTIONS = [
-    ("About MBI", "/about-mbi/what-is-mbi/", [
+    ("Learn MBI", "/about-mbi/what-is-mbi/", [
         ("about-mbi/what-is-mbi", "What is MBI?"),
-        ("about-mbi/stages-of-mbi", "Stages of MBI"),
-        ("about-mbi/adaptations-by-grade-level", "Adaptations by grade level"),
+        ("about-mbi/stages-of-mbi", "The five stages"),
+        ("about-mbi/adaptations-by-grade-level", "MBI across grade levels"),
         ("about-mbi/faq", "FAQ"),
-        ("about-mbi/supporting-research", "Supporting research"),
-        ("about-mbi/additional-resources", "Additional resources"),
-        ("about-mbi/mbi-team", "MBI team"),
     ]),
-    ("Template", "/template/mbi-template/", [
-        ("template/mbi-template", "MBI template"),
-        ("template/stage-descriptions", "Stage descriptions"),
+    ("Plan a unit", "/template/mbi-template/", [
+        ("template/mbi-template", "Unit template"),
+        ("template/stage-descriptions", "Template guide"),
         ("template/stage-descriptions/planning-for-engagement-with-important-science-ideas", "1. Planning for engagement"),
         ("template/stage-descriptions/eliciting-ideas-about-the-phenomenon", "2. Eliciting ideas"),
         ("template/stage-descriptions/negotiating-ideas-and-evidence-through-tasks", "3. Negotiating ideas and evidence"),
         ("template/stage-descriptions/building-consensus", "4. Building consensus"),
         ("template/stage-descriptions/establishing-credibility", "5. Establishing credibility"),
+        ("units-phenomena/phenomena-ideas", "Phenomena ideas"),
         ("template/designing-with-ai", "Designing with AI"),
     ]),
-    ("Support", "/support/", [
-        ("support", "Support overview"),
+    ("Example units", "/units-phenomena/example-units/", [
+        ("units-phenomena/example-units", "Example units"),
+    ]),
+    ("Teaching tools", "/support/", [
+        ("support", "All teaching tools"),
         ("support/unpacking-the-standards", "Unpacking the standards"),
         ("support/identifying-science-ideas", "Identifying science ideas"),
         ("support/phenomena-and-driving-questions", "Phenomena and driving questions"),
@@ -65,18 +68,19 @@ SECTIONS = [
         ("support/peer-review", "Peer review"),
         ("support/student-ideas-as-resources", "Student ideas as resources"),
     ]),
-    ("Units & Phenomena", "/units-phenomena/example-units/", [
-        ("units-phenomena/example-units", "Example units"),
-        ("units-phenomena/phenomena-ideas", "Phenomena ideas"),
-    ]),
-    ("Books", "/books-articles/", [
+    ("Books & research", "/books-articles/", [
         ("books-articles", "Books and articles"),
+        ("about-mbi/supporting-research", "Supporting research"),
+        ("about-mbi/additional-resources", "Additional resources"),
     ]),
     ("Work with us", "/professional-learning/", [
         ("professional-learning", "Professional learning"),
         ("consulting", "Consulting"),
+        ("about-mbi/mbi-team", "MBI team"),
     ]),
 ]
+
+GUIDE_SUB = "Examples for filling out each section of the MBI unit template, by grade band."
 
 STAGES = {
     "template/stage-descriptions/planning-for-engagement-with-important-science-ideas": 1,
@@ -181,14 +185,25 @@ def build_page(path, section_name, section_url, pages):
     body = open(os.path.join(ROOT, "content", path + ".html"), encoding="utf-8").read()
     body = components.expand(body)
     body = add_doc_links(body)
+    desc = first_paragraph(body)
     title = clean_title(meta.get("title"))
     stage = STAGES.get(path)
     if stage:
         title = re.sub(r"^Stage \d+:\s*", "", title)
-    kicker = f'Stage {stage}' if stage else section_name
-    sub = f'<p class="page-sub">{esc(meta["subtitle"])}</p>' if meta.get("subtitle") else ""
-    crumbs = (f'<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span>'
-              f'<a href="{section_url}">{esc(section_name)}</a></nav>')
+    kicker = f'Template guide · Stage {stage}' if stage else section_name
+    subtitle = meta.get("subtitle")
+    if path == "template/stage-descriptions":
+        title, subtitle = "Template guide", GUIDE_SUB
+    elif stage:
+        subtitle = "Examples for this part of the MBI unit template, by grade band."
+    sub = f'<p class="page-sub">{esc(subtitle)}</p>' if subtitle else ""
+    sep = '<span aria-hidden="true">/</span>'
+    crumbs = (f'<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a>{sep}'
+              f'<a href="{section_url}">{esc(section_name)}</a>'
+              + (f'{sep}<a href="/template/stage-descriptions/">Template guide</a>' if stage else "")
+              + '</nav>')
+    if stage:
+        body = components.guide_top(stage) + "\n" + body + "\n" + components.guide_tools(stage)
     hero = (f'<header class="page-hero{f" stage-hero s{stage}" if stage else ""}"><div class="wrap">{crumbs}'
             f'<p class="eyebrow">{esc(kicker)}</p><h1>{esc(title)}</h1>{sub}</div></header>')
     nav = section_nav(path, pages, section_name) if len(pages) > 1 else ""
@@ -198,7 +213,7 @@ def build_page(path, section_name, section_url, pages):
         body = components.support_top(slug, body) + "\n" + body + "\n" + components.support_bottom(slug)
     main = (f'{hero}\n<div class="wrap {layout_cls}">{nav}\n<article class="prose">\n{body}\n{prev_next(path)}\n</article></div>')
     body_class = f"inner stage-{stage}" if stage else "inner"
-    write(path, render(main, f"{title} | {SITE_NAME}", first_paragraph(body), body_class))
+    write(path, render(main, f"{title} | {SITE_NAME}", desc, body_class))
 
 
 def redirect_page(target):

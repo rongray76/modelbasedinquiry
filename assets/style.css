@@ -130,7 +130,9 @@ p { margin: 0 0 1em; }
 
 /* Paths */
 .begin { padding: clamp(3rem, 6vw, 5rem) 0; background: var(--card); border-block: 1px solid var(--line); }
-.paths { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.paths { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+.path h3 { margin-top: 0; }
+.path .path-for { font-size: .85rem; color: var(--ink-soft); margin: -.3rem 0 .9rem; }
 .path { display: flex; flex-direction: column; padding: 1.6rem; border-radius: var(--radius); background: var(--paper); border: 1px solid var(--line); border-left: 6px solid var(--c); }
 .path ul { padding-left: 1.1rem; margin: 0 0 1.4rem; flex: 1; }
 .path li { margin-bottom: .45rem; }
@@ -139,6 +141,8 @@ p { margin: 0 0 1em; }
 .p-teachers { --c: var(--blue); }
 .p-educators { --c: var(--purple); }
 .p-leaders { --c: var(--green); }
+.p-new { --c: var(--blue); } .p-plan { --c: var(--magenta); } .p-teach { --c: var(--purple); } .p-schools { --c: var(--green); }
+@media (max-width: 1100px) { .paths { grid-template-columns: repeat(2, 1fr); } }
 .soon { display: inline-block; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; background: #fff1cc; color: #7a5200; padding: .1rem .5rem; border-radius: 999px; margin-left: .3rem; }
 
 /* Books */
@@ -735,3 +739,16 @@ h2 .ap-num, h2 .phase-num, h3 .phase-num { width: 1.9rem; height: 1.9rem; font-s
 .wh-photo { margin: 0; }
 .term-grid.two-up { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 700px) { .term-grid.two-up { grid-template-columns: 1fr; } }
+
+/* Template guide <-> stage overview links */
+.guide-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .6rem 1.2rem;
+  background: var(--tint, #f4f2ec); border-left: 4px solid var(--c, var(--ink)); border-radius: 10px;
+  padding: .8rem 1.1rem; margin: 0 0 2rem; font-size: .95rem; }
+.guide-top a { font-weight: 600; }
+.guide-link { display: inline-flex; flex-direction: column; gap: .1rem; margin-top: .6rem; padding: .7rem 1rem;
+  border: 1px solid var(--line); border-left: 4px solid var(--c, var(--ink)); border-radius: 10px;
+  background: var(--card); color: var(--ink); text-decoration: none; font-weight: 600; }
+.guide-link:hover { border-color: var(--c, var(--ink)); }
+.guide-link .gl-k { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); font-weight: 700; }
+.guide-tools { border-top: 1px solid var(--line); }
+.block[id^="stage-"] { scroll-margin-top: 6rem; }

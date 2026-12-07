@@ -11,6 +11,7 @@ Page files in content/ use them with markers such as:
     <!--mbi:help /support/explanation/-->   question-mark badge linking to a support page
     <!--mbi:help-->                   the same badge, not linked (for the "click this icon" note)
     <!--mbi:grade-legend-->           HS / MS / ES / legacy legend for example units
+    <!--mbi:guide-link 3-->           "Planning this stage?" link from the stage overview to the Template guide
 build.py expands the markers when it builds each page.
 """
 import html
@@ -185,11 +186,13 @@ def expand(text):
             return support_hub()
         if name == "model-bridge":
             return model_bridge()
+        if name == "guide-link":
+            return guide_link(int(arg))
         raise ValueError(f"Unknown component: {name}")
     return re.sub(r"<!--mbi:([\w-]+)(\s[^>]*?)?-->", rep, text)
 
 
-# ---------------- Support section ----------------
+# ---------------- Teaching tools (the /support/ pages) ----------------
 # (slug, title, group, one-line description, stages that use it)
 SUPPORT = [
     ("unpacking-the-standards", "Unpacking the Standards", "plan", "Clarify what students need to know and be able to do.", [1]),
@@ -207,7 +210,7 @@ SUPPORT = [
     ("student-ideas-as-resources", "Student Ideas as Resources", "teach", "Position students’ ideas as resources for sensemaking.", []),
 ]
 SUPPORT_GROUPS = {"plan": ("Planning and design", "Build a strong foundation for your unit before you teach it."),
-                  "teach": ("Instructional practices", "Support students as they develop and refine their ideas in class.")}
+                  "teach": ("In the classroom", "Support students as they develop and refine their ideas in class.")}
 
 
 def stage_dots(stages):
@@ -264,9 +267,9 @@ def support_bottom(slug):
     st = ""
     if stages:
         chips = "".join(f'<a class="flow-pill s{n}" href="{stage_url(n)}"><b>{n}</b> {e(STAGES[n][0])}</a>' for n in stages)
-        st = f'<div class="sup-where"><h2>Where this shows up</h2><p>These stage guides point to this topic.</p><div class="sup-where-chips">{chips}</div></div>'
-    return (f'<aside class="sup-bottom">{st}<div class="sup-related"><h2>Related topics</h2><ul>{rel_html}</ul>'
-            f'<a class="text-link" href="/support/">All support topics <span aria-hidden="true">&rarr;</span></a></div></aside>')
+        st = f'<div class="sup-where"><h2>Where this shows up</h2><p>The Template guide points to this tool at these stages.</p><div class="sup-where-chips">{chips}</div></div>'
+    return (f'<aside class="sup-bottom">{st}<div class="sup-related"><h2>Related tools</h2><ul>{rel_html}</ul>'
+            f'<a class="text-link" href="/support/">All teaching tools <span aria-hidden="true">&rarr;</span></a></div></aside>')
 
 
 def model_bridge():
@@ -274,3 +277,29 @@ def model_bridge():
             '<div class="mb-node mb-phen">Real-world phenomenon</div><div class="mb-link" aria-hidden="true"></div>'
             '<div class="mb-node mb-model">Scientific model</div><div class="mb-link" aria-hidden="true"></div>'
             '<div class="mb-node mb-ideas">Abstract science ideas</div></figure>')
+
+
+# ---------------- Template guide <-> stage overview ----------------
+OVERVIEW = "/about-mbi/stages-of-mbi/"
+
+
+def guide_link(n):
+    """On the stage overview: point teachers who are planning to the worked examples."""
+    return (f'<a class="guide-link s{n}" href="{stage_url(n)}"><span class="gl-k">Planning this stage?</span>'
+            f'<span>See examples in the Template guide&nbsp;<span aria-hidden="true">&rarr;</span></span></a>')
+
+
+def guide_top(n):
+    """Top of each Template guide page: a way back to the plain-language overview."""
+    return (f'<div class="guide-top s{n}"><span>New to this stage? Read the '
+            f'<a href="{OVERVIEW}#stage-{n}">overview of Stage {n}</a> first, with a short video.</span>'
+            f'<a href="/template/mbi-template/">Download the unit template</a></div>')
+
+
+def guide_tools(n):
+    """Bottom of each Template guide page: every teaching tool tagged for this stage."""
+    rows = [r for r in SUPPORT if n in r[4] or not r[4]]
+    lis = "".join(f'<li><a href="/support/{r[0]}/"><b>{e(r[1])}</b><span>{e(r[3])}</span></a></li>' for r in rows)
+    return (f'<aside class="sup-bottom guide-tools"><div class="sup-related"><h2>Teaching tools for Stage {n}</h2>'
+            f'<ul>{lis}</ul><a class="text-link" href="/support/">All teaching tools <span aria-hidden="true">&rarr;</span></a>'
+            '</div></aside>')
