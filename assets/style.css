@@ -768,3 +768,24 @@ h2 .ap-num, h2 .phase-num, h3 .phase-num { width: 1.9rem; height: 1.9rem; font-s
 .tpl-links { margin-top: auto !important; display: flex; gap: .5rem; flex-wrap: wrap; }
 .tpl-links a { font-weight: 700; font-size: .88rem; text-decoration: none; border: 1.5px solid var(--ink); border-radius: 999px; padding: .3rem .8rem; color: var(--ink); }
 .tpl-links a:hover { background: var(--ink); color: #fff; }
+
+/* Unit template page: version cards */
+.tmpl-intro .lede-sm { max-width: 46rem; }
+.tmpl-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 1rem; }
+.tmpl-card { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-top: 6px solid var(--c); border-radius: var(--radius); overflow: hidden; }
+.tmpl-thumb { display: block; height: 220px; overflow: hidden; background: var(--paper); border-bottom: 1px solid var(--line); }
+.tmpl-thumb img { width: 100%; height: auto; display: block; transition: transform .2s ease; }
+.tmpl-thumb:hover img { transform: translateY(-4px); }
+.tmpl-body { display: flex; flex-direction: column; flex: 1; padding: 1.4rem 1.5rem 1.5rem; }
+.tmpl-tag { text-transform: uppercase; letter-spacing: .1em; font-size: .78rem; font-weight: 700; color: var(--c); margin: 0 0 .3rem; }
+.tmpl-body h3 { margin: 0 0 .6rem; }
+.tmpl-for { margin: 0 0 .8rem; }
+.tmpl-body ul { padding-left: 1.1rem; margin: 0 0 .5rem; flex: 1; }
+.tmpl-body li { margin-bottom: .4rem; }
+.tmpl-body li::marker { color: var(--c); }
+.tmpl-body .actions { margin-top: 1rem; }
+.tmpl-meta { font-size: .82rem; color: var(--ink-soft); margin: .6rem 0 0; }
+.tmpl-steps { padding-left: 1.3rem; }
+.tmpl-steps li { margin-bottom: .7rem; }
+.tmpl-links { font-size: .95rem; }
+@media (max-width: 900px) { .tmpl-cards { grid-template-columns: 1fr; } }
