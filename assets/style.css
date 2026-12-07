@@ -756,3 +756,15 @@ h2 .ap-num, h2 .phase-num, h3 .phase-num { width: 1.9rem; height: 1.9rem; font-s
 .hero-also a { font-weight: 700; }
 .pc-detail .pc-credit, .pd-body .pc-credit { font-size: .74rem; color: var(--ink-soft); margin-top: 1rem; }
 .pc-credit a { color: inherit; }
+
+/* Model template downloads */
+.tpl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.1rem; margin-top: 1rem; }
+.tpl-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.tpl-thumb { display: block; background: #f3f1ea; padding: .8rem; border-bottom: 1px solid var(--line); }
+.tpl-thumb img { display: block; width: 100%; height: 170px; object-fit: contain; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+.tpl-body { padding: .9rem 1rem 1rem; display: flex; flex-direction: column; flex: 1; }
+.tpl-body h3 { margin: 0 0 .35rem; font-size: 1.1rem; }
+.tpl-body p { margin: 0 0 .7rem; font-size: .93rem; color: var(--ink-soft); }
+.tpl-links { margin-top: auto !important; display: flex; gap: .5rem; flex-wrap: wrap; }
+.tpl-links a { font-weight: 700; font-size: .88rem; text-decoration: none; border: 1.5px solid var(--ink); border-radius: 999px; padding: .3rem .8rem; color: var(--ink); }
+.tpl-links a:hover { background: var(--ink); color: #fff; }
