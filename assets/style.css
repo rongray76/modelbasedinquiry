@@ -184,12 +184,6 @@ p { margin: 0 0 1em; }
   .stage-list { grid-template-columns: repeat(3, 1fr); }
 }
 @media (max-width: 900px) {
-  .menu-toggle { display: inline-block; background: var(--ink); color: #fff; border: 0; border-radius: 999px; padding: .55rem 1.1rem; font: 700 .9rem var(--body); cursor: pointer; }
-  .site-nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--paper); border-bottom: 1px solid var(--line); padding: .5rem 1.5rem 1rem; }
-  .site-nav.open { display: block; }
-  .site-nav > ul { flex-direction: column; }
-  .sub { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; border: 0; padding: 0 0 0 1rem; background: transparent; }
-  .has-sub > a::after { display: none; }
   .hero-inner, .about-inner, .books-inner, .work-inner { grid-template-columns: 1fr; }
   .hero-art { order: -1; }
   .hero-art img { width: min(220px, 55vw); }
@@ -752,3 +746,20 @@ h2 .ap-num, h2 .phase-num, h3 .phase-num { width: 1.9rem; height: 1.9rem; font-s
 .guide-link .gl-k { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); font-weight: 700; }
 .guide-tools { border-top: 1px solid var(--line); }
 .block[id^="stage-"] { scroll-margin-top: 6rem; }
+.hero-also { margin-top: 1.1rem; color: var(--ink-soft); font-size: .98rem; }
+.hero-also a { font-weight: 700; }
+
+/* Seven top-level menu items: keep each label on one line */
+@media (min-width: 1181px) {
+  .site-nav > ul > li > a { white-space: nowrap; padding-inline: .6rem; }
+}
+
+/* Compact menu button below 1180px (seven menu items no longer fit on one line) */
+@media (max-width: 1180px) {
+  .menu-toggle { display: inline-block; background: var(--ink); color: #fff; border: 0; border-radius: 999px; padding: .55rem 1.1rem; font: 700 .9rem var(--body); cursor: pointer; }
+  .site-nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--paper); border-bottom: 1px solid var(--line); padding: .5rem 1.5rem 1rem; }
+  .site-nav.open { display: block; }
+  .site-nav > ul { flex-direction: column; }
+  .sub { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; border: 0; padding: 0 0 0 1rem; background: transparent; }
+  .has-sub > a::after { display: none; }
+}

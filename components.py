@@ -292,8 +292,9 @@ def guide_link(n):
 def guide_top(n):
     """Top of each Template guide page: a way back to the plain-language overview."""
     return (f'<div class="guide-top s{n}"><span>New to this stage? Read the '
-            f'<a href="{OVERVIEW}#stage-{n}">overview of Stage {n}</a> first, with a short video.</span>'
-            f'<a href="/template/mbi-template/">Download the unit template</a></div>')
+            f'<a href="{OVERVIEW}#stage-{n}">overview of Stage {n}</a> first, with a short video.'
+            + (' Need an anchoring phenomenon? <a href="/units-phenomena/phenomena-ideas/">Browse phenomena ideas</a>.' if n == 1 else '')
+            + '</span><a href="/template/mbi-template/">Download the unit template</a></div>')
 
 
 def guide_tools(n):
