@@ -46,10 +46,8 @@ SECTIONS = [
         ("template/stage-descriptions/negotiating-ideas-and-evidence-through-tasks", "3. Negotiating ideas and evidence"),
         ("template/stage-descriptions/building-consensus", "4. Building consensus"),
         ("template/stage-descriptions/establishing-credibility", "5. Establishing credibility"),
-        ("template/designing-with-ai", "Designing with AI"),
-    ]),
-    ("Phenomena", "/units-phenomena/phenomena-ideas/", [
         ("units-phenomena/phenomena-ideas", "Phenomena ideas"),
+        ("template/designing-with-ai", "Designing with AI"),
     ]),
     ("Example units", "/units-phenomena/example-units/", [
         ("units-phenomena/example-units", "Example units"),
