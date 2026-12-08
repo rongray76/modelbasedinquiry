@@ -1,0 +1,15 @@
+@font-face{font-family:Fraunces;font-weight:600;src:url(fonts/fraunces-latin-600-normal.woff2)}
+@font-face{font-family:Fraunces;font-weight:700;src:url(fonts/fraunces-latin-700-normal.woff2)}
+@font-face{font-family:'Public Sans';font-weight:400;src:url(fonts/public-sans-latin-400-normal.woff2)}
+@font-face{font-family:'Public Sans';font-weight:600;src:url(fonts/public-sans-latin-600-normal.woff2)}
+@font-face{font-family:'Public Sans';font-weight:700;src:url(fonts/public-sans-latin-700-normal.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1080px;overflow:hidden}
+body{font-family:'Public Sans',sans-serif;color:#1b2430;background:#faf8f4;position:relative}
+.stripe{position:absolute;left:0;right:0;bottom:0;height:22px;display:flex}
+.stripe i{flex:1}
+.stripe i:nth-child(1){background:#0b6fc2}.stripe i:nth-child(2){background:#d81159}.stripe i:nth-child(3){background:#9f7ce5}.stripe i:nth-child(4){background:#ffb100}.stripe i:nth-child(5){background:#49ba78}
+.foot{position:absolute;left:72px;right:72px;bottom:58px;display:flex;align-items:center;justify-content:space-between;font-size:30px;font-weight:600;color:#3a4654}
+.foot img{height:74px}
+h1,h2{font-family:Fraunces,serif;font-weight:700;letter-spacing:-.5px}
+.chip{display:inline-block;font-weight:700;font-size:24px;letter-spacing:2px;text-transform:uppercase;padding:10px 20px;border-radius:999px;color:#fff}

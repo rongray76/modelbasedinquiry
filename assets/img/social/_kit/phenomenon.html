@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+.photo{position:absolute;left:0;top:0;width:1080px;height:560px;background:url({{PHOTO}}) center 45%/cover}
+.photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 70%,rgba(0,0,0,.25))}
+.photo .chip{position:absolute;left:72px;top:60px;z-index:2;background:#0b6fc2}
+.body{position:absolute;left:72px;right:72px;top:612px}
+.tag{font-size:26px;font-weight:700;color:#0b6fc2;letter-spacing:1px;text-transform:uppercase;margin-bottom:16px}
+h2{font-size:64px;line-height:1.1}
+.foot img{height:64px}
+</style></head><body>
+<div class="photo"><span class="chip">Phenomenon of the week</span></div>
+<div class="body">
+<div class="tag">{{TITLE}} &middot; {{DCI}}</div>
+<h2>{{QUESTION}}</h2>
+</div>
+<div class="foot"><span>More phenomena at modelbasedinquiry.com</span><img src="../../mbi-mark.png"></div>
+<div class="stripe"><i></i><i></i><i></i><i></i><i></i></div>
+</body></html>
