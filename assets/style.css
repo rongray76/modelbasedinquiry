@@ -1071,3 +1071,4 @@ mark.ai-val { background: #dcebfa; color: #0a4f8c; border-radius: 3px; padding: 
 }
 @media (max-width: 1000px) { .ex-three .ex-arrow::before { margin: 1.9rem 0 2.1rem; } }
 .hero-pitch { font-family: var(--display); font-size: clamp(1.4rem, 2.6vw, 1.95rem); line-height: 1.25; font-weight: 500; color: var(--ink); margin: 0 0 .8em; }
+@media (min-width: 1001px) { .ex-three { grid-template-columns: minmax(0, 1fr) 5.5rem minmax(0, 1.15fr) 5.5rem minmax(0, 1.15fr); } .ex-three .ex-before img { max-height: none; width: 100%; } }
