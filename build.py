@@ -37,6 +37,7 @@ SECTIONS = [
         ("about-mbi/stages-of-mbi", "The five stages"),
         ("about-mbi/adaptations-by-grade-level", "MBI across grade levels"),
         ("about-mbi/faq", "FAQ"),
+        ("teacher-educators", "For methods instructors"),
     ]),
     ("Plan a unit", "/template/mbi-template/", [
         ("template/mbi-template", "Unit template"),

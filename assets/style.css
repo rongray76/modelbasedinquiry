@@ -799,3 +799,19 @@ h2 .ap-num, h2 .phase-num, h3 .phase-num { width: 1.9rem; height: 1.9rem; font-s
 .unit-tile.ut-3::before { background: radial-gradient(circle at 80% 15%, #ffb100, transparent 65%); }
 .unit-tile.ut-4::before { background: radial-gradient(circle at 80% 15%, #9f7ce5, transparent 65%); }
 .unit-tile { z-index: 0; } .unit-tile::before { z-index: -1; }
+
+/* Teacher educators page */
+.mc-phases { list-style: none; padding: 0 !important; margin: 1.2rem 0 0; display: grid; gap: 1rem; }
+.prose .mc-phase { --c: var(--blue); margin: 0; max-width: none; background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--c); border-radius: var(--radius); padding: 1.1rem 1.3rem; }
+.mc-phase.s2 { --c: var(--magenta); } .mc-phase.s3 { --c: var(--purple); } .mc-phase.s4 { --c: var(--yellow); } .mc-phase.s5 { --c: var(--green); }
+.prose .mc-when, .prose .mc-num { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--c, var(--ink-soft)); margin: 0 0 .2rem; }
+.prose .mc-phase h3, .prose .mc-assign h3 { margin: 0 0 .5rem; }
+.prose .mc-phase ul { margin: 0 0 .7rem; }
+.prose .mc-use { font-size: .9rem; color: var(--ink-soft); background: var(--paper); border-radius: 10px; padding: .55rem .8rem; margin: 0; }
+.prose .mc-assign { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.3rem; margin: 0 0 1rem; max-width: none; scroll-margin-top: 6rem; }
+.prose .mc-assign p { margin: 0 0 .55rem; }
+.prose .mc-assign p:last-child { margin-bottom: 0; }
+.prose .mc-tip { font-size: .92rem; background: #fff7e0; border-radius: 10px; padding: .55rem .8rem; }
+.mc-criteria .ct-row { grid-template-columns: 10rem minmax(0, 1fr); }
+@media (max-width: 640px) { .mc-criteria .ct-row { grid-template-columns: 1fr; } .mc-criteria .ct-row > span[role="rowheader"] { padding-bottom: 0; font-weight: 700; } }
+.prose .mc-pitfalls li { margin-bottom: .5rem; }
