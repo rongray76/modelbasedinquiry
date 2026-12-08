@@ -20,9 +20,15 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 #   and no CNAME file is written, so modelbasedinquiry.com keeps showing the old Google Site).
 # PREVIEW = False: the site is built for www.modelbasedinquiry.com (writes the CNAME file).
 #   Set this to False at launch, run build.py, commit, then switch DNS at Squarespace.
-PREVIEW = True
+PREVIEW = False
 BASE = "/modelbasedinquiry" if PREVIEW else ""
 DOMAIN = "www.modelbasedinquiry.com"
+# Google Analytics (GA4). Same ID the old Google Site used, so history carries on.
+# Added only to the live build (not the preview) and not to forwarding pages.
+GA_ID = "G-4P6DL0D4KJ"
+GA_TAG = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>\n'
+          '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}'
+          f"gtag('js',new Date());gtag('config','{GA_ID}');</script>")
 LAYOUT = open(os.path.join(ROOT, "templates", "layout.html"), encoding="utf-8").read()
 SITE_NAME = "Model-Based Inquiry"
 DEFAULT_DESC = ("Model-Based Inquiry (MBI) is a research-based framework for designing NGSS-aligned "
@@ -121,6 +127,8 @@ def render(main, title, description=DEFAULT_DESC, body_class=""):
 def with_base(text):
     """Prefix root-relative links with BASE and mark preview pages noindex."""
     if not BASE and not PREVIEW:
+        if GA_ID and 'http-equiv="refresh"' not in text:
+            text = text.replace("<head>", "<head>\n" + GA_TAG, 1)
         return text
     text = re.sub(r"""((?:href|src|action)=["'])/(?!/)""", lambda m: m.group(1) + BASE + "/", text)
     text = re.sub(r'(url=|location\.replace\(")/(?!/)', lambda m: m.group(1) + BASE + "/", text)
