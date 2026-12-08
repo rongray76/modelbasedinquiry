@@ -1058,3 +1058,15 @@ mark.ai-val { background: #dcebfa; color: #0a4f8c; border-radius: 3px; padding: 
   .events-line a { border-radius: 16px; }
 }
 .example .section-head .eyebrow { color: var(--magenta); font-size: .8rem; }
+.ex-three { grid-template-columns: minmax(0, .62fr) auto minmax(0, 1.2fr) auto minmax(0, 1.2fr); gap: 1rem; align-items: stretch; }
+.ex-three figure { display: flex; flex-direction: column; justify-content: space-between; }
+.ex-three .ex-arrow { align-self: center; }
+.ex-three .ex-before img { max-height: 300px; width: auto; margin-inline: auto; }
+.ex-mid .ex-tag { color: var(--purple); }
+@media (max-width: 1000px) { .ex-three { grid-template-columns: 1fr; } .ex-three .ex-arrow::before { transform: rotate(90deg); margin: .6rem 0 1.4rem; } .ex-three .ex-before img { max-height: 360px; } }
+@media (min-width: 1001px) {
+  .ex-three { grid-template-columns: minmax(0, .9fr) 5.5rem minmax(0, 1.25fr) 5.5rem minmax(0, 1.25fr); gap: .6rem; }
+  .ex-three .ex-arrow { font-size: .74rem; }
+  .ex-three .ex-arrow::before { width: 56px; }
+}
+@media (max-width: 1000px) { .ex-three .ex-arrow::before { margin: 1.9rem 0 2.1rem; } }
