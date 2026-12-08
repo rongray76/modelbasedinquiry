@@ -67,6 +67,7 @@ SECTIONS = [
         ("support/purposeful-tasks-and-lesson-outlines", "Purposeful tasks and lesson outlines"),
         ("support/assessing-mbi", "Assessing MBI"),
         ("support/equity-social-justice", "Equity and social justice"),
+        ("support/social-justice-connections", "Social justice connections"),
         ("support/models-and-modeling", "Models and modeling"),
         ("support/explanation", "Explanation"),
         ("support/public-records", "Public records"),

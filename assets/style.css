@@ -819,7 +819,7 @@ h2 .ap-num, h2 .phase-num, h3 .phase-num { width: 1.9rem; height: 1.9rem; font-s
 /* Designing with AI page: prompt cards with fill-in fields and copy buttons */
 .ai-intro { max-width: 52em; }
 .ai-lede { font-size: 1.15rem; line-height: 1.6; }
-.ai-jump { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin-top: 1.4rem; }
+.ai-jump { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; margin-top: 1.4rem; }
 .ai-jump a { display: flex; gap: .75rem; align-items: flex-start; padding: .9rem 1rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--ink); transition: border-color .12s ease, transform .12s ease; }
 .ai-jump a:hover { border-color: var(--blue); transform: translateY(-1px); }
 .ai-jump b { display: block; font-family: var(--display); font-weight: 600; font-size: 1.02rem; line-height: 1.25; }
@@ -921,3 +921,74 @@ mark.ai-val { background: #dcebfa; color: #0a4f8c; border-radius: 3px; padding: 
 .phen-ai { background: #eaf3fb; border-left: 5px solid var(--blue); border-radius: 12px; padding: 1.2rem 1.4rem; margin: 0 0 1.8rem; }
 .phen-ai h3 { margin-top: 0; }
 .phen-ai p:last-child { margin-bottom: 0; }
+
+/* Social justice connections (phenomena tags, pop-up box, toggle) */
+.pc-sj { font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #9c0b3f; background: #fde6ee; border-radius: 999px; padding: .2rem .55rem; }
+.uf-group .pf-sj-toggle::before { content: ""; display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; background: var(--magenta); margin-right: .4rem; vertical-align: .05em; }
+.uf-group .pf-sj-toggle[aria-pressed="true"] { background: var(--magenta); border-color: var(--magenta); color: #fff; }
+.uf-group .pf-sj-toggle[aria-pressed="true"]::before { background: #fff; }
+.pc-sjbox { background: #fdf0f4; border-left: 5px solid var(--magenta); border-radius: 12px; padding: 1rem 1.2rem; margin: 1.2rem 0; }
+.pc-sjbox p { margin: 0 0 .55rem; }
+.pc-sjbox .pcsj-h { font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #9c0b3f; margin-bottom: .2rem; }
+.pc-sjbox .pcsj-type { font-style: italic; color: var(--ink-soft); }
+.pc-sjbox .pcsj-more { margin: .7rem 0 0; font-weight: 600; }
+.pc-sjbox a { color: #9c0b3f; }
+
+/* Equity page: JuST framework */
+.esj-jump { display: flex; flex-wrap: wrap; gap: .4rem .9rem; align-items: center; font-size: .92rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .7rem 1rem; }
+.esj-jump span { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-soft); }
+.esj-jump a { font-weight: 600; }
+.just-aims { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.ja { border-radius: 14px; padding: 1.1rem 1.3rem; border: 1px solid var(--line); background: var(--card); }
+.ja h3 { margin: .1rem 0 .4rem; font-size: 1.2rem; }
+.ja p:last-child { margin-bottom: 0; }
+.ja-k { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; margin: 0; }
+.ja-top { border-top: 5px solid var(--magenta); } .ja-top .ja-k { color: #9c0b3f; }
+.ja-bottom { border-top: 5px solid var(--purple-logo); } .ja-bottom .ja-k { color: #5b3ea8; }
+.just-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+.just-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem 1.25rem 1.2rem; border-left: 6px solid var(--jc, var(--ink)); }
+.just-card.jc-core { grid-column: 1 / -1; --jc: var(--night); background: #f4f2ec; }
+.just-card.jc-1 { --jc: var(--blue); } .just-card.jc-2 { --jc: var(--magenta); } .just-card.jc-3 { --jc: var(--purple-logo); } .just-card.jc-4 { --jc: var(--yellow); }
+.jc-head { display: flex; gap: .7rem; align-items: center; }
+.jc-num { flex: none; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--jc, var(--ink)); color: #fff; display: grid; place-items: center; font-weight: 700; font-family: var(--display); }
+.jc-4 .jc-num { color: var(--ink); }
+.jc-label { display: block; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-soft); }
+.jc-where { display: block; font-size: .88rem; font-weight: 600; }
+.just-card h3 { font-size: 1.15rem; margin: .7rem 0 .5rem; }
+.jc-sub { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-soft); margin: 0 0 .2rem; }
+.just-card ul { margin: 0 0 .7rem; padding-left: 1.1rem; }
+.just-card li { margin-bottom: .2rem; }
+.jc-mbi { font-size: .93rem; margin: 0; padding-top: .6rem; border-top: 1px dashed var(--line); }
+.just-note { background: #fdf0f4; border-left: 5px solid var(--magenta); border-radius: 12px; padding: 1.2rem 1.4rem; }
+.just-note h3 { margin-top: 0; }
+.just-btns { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 0; }
+@media (max-width: 760px) { .just-aims, .just-grid { grid-template-columns: 1fr; } }
+
+/* Social justice connections tool page */
+.sj-tool-btns { margin-top: 1rem; }
+.sj-qgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+.sj-q { background: #fdf0f4; border-top: 5px solid var(--magenta); border-radius: 12px; padding: 1rem 1.1rem; }
+.sj-q h3 { margin: 0 0 .5rem; font-size: 1.05rem; color: #9c0b3f; }
+.sj-q ul { margin: 0; padding-left: 1.1rem; }
+.sj-q li { margin-bottom: .35rem; }
+.table-wrap { overflow-x: auto; margin: 1rem 0; }
+.sj-table { width: 100%; border-collapse: collapse; font-size: .95rem; background: var(--card); }
+.sj-table th { text-align: left; background: var(--night); color: #fff; padding: .6rem .8rem; font-size: .85rem; }
+.sj-table td { padding: .65rem .8rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.sj-table tr:nth-child(even) td { background: #faf8f3; }
+@media (max-width: 760px) { .sj-qgrid { grid-template-columns: 1fr; } }
+
+/* Template guide: JuST box inside the equity considerations */
+.guide-sj { background: #fdf0f4; border-left: 5px solid var(--magenta); border-radius: 12px; padding: 1rem 1.2rem; margin: 1rem 0 .4rem; }
+.guide-sj .gsj-h { font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #9c0b3f; margin: 0 0 .25rem; }
+.guide-sj .gsj-goal { font-weight: 700; margin: 0 0 .4rem; }
+.guide-sj ul { margin: 0 0 .5rem; padding-left: 1.1rem; }
+.guide-sj .gsj-more { margin: 0; font-weight: 600; font-size: .93rem; }
+.guide-sj a { color: #9c0b3f; }
+.ai-card-sj .ai-num, .ai-jump-sj .ai-num { background: var(--magenta); }
+@media (max-width: 1100px) and (min-width: 761px) { .ai-jump { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.focus-addon { margin-top: 1rem; background: #fdf0f4; border: 1px solid #f5cddb; border-left: 5px solid var(--magenta); border-radius: var(--radius); padding: 1.1rem 1.3rem; }
+.prose .focus-addon h3 { margin: 0 0 .4rem; }
+.focus-addon .focus-k { color: #9c0b3f; }
+.focus-addon p:last-child { margin-bottom: 0; }
+.ai-card-sj { border-top-color: var(--magenta); }

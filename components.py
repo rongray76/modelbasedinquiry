@@ -44,6 +44,7 @@ SUPPORT_LABELS = {
     "student-ideas-as-resources": "Student ideas as resources",
     "facilitating-productive-discussions": "Facilitating productive discussions",
     "equity-social-justice": "Equity and social justice",
+    "social-justice-connections": "Social justice connections",
 }
 
 e = html.escape
@@ -210,6 +211,7 @@ SUPPORT = [
     ("purposeful-tasks-and-lesson-outlines", "Purposeful Tasks and Lesson Outlines", "plan", "Sequence tasks so students build and revise ideas over time.", [3]),
     ("assessing-mbi", "Assessing MBI", "plan", "Approaches to formative and summative assessment, with a rubric.", [5]),
     ("equity-social-justice", "Equity and Social Justice", "plan", "Design for inclusive, justice-oriented learning throughout a unit.", [1, 2, 3, 4, 5]),
+    ("social-justice-connections", "Social Justice Connections", "plan", "Add a social justice connection to a unit, stage by stage.", [1, 2, 3, 4, 5]),
     ("models-and-modeling", "Models and Modeling", "teach", "Introduce and support student modeling from first draft to final model.", [1, 2, 4]),
     ("explanation", "Explanation", "teach", "Guide students in constructing evidence-based explanations.", [1, 5]),
     ("public-records", "Public Records", "teach", "Make student thinking visible to support collective knowledge-building.", [2, 3, 4]),
