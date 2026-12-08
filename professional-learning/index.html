@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/modelbasedinquiry/assets/style.css?v=20261207f">
+<link rel="stylesheet" href="/modelbasedinquiry/assets/style.css?v=20261207g">
 </head>
 <body class="inner">
 
@@ -69,6 +69,7 @@
           <ul class="sub">
             <li><a href="/modelbasedinquiry/professional-learning/">Professional learning</a></li>
             <li><a href="/modelbasedinquiry/consulting/">Consulting</a></li>
+            <li><a href="/modelbasedinquiry/presentations/">Presentations</a></li>
             <li><a href="/modelbasedinquiry/about-mbi/mbi-team/">MBI team</a></li>
           </ul>
         </li>
@@ -79,7 +80,7 @@
 
 <main id="main">
 <header class="page-hero"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/modelbasedinquiry/">Home</a><span aria-hidden="true">/</span><a href="/modelbasedinquiry/professional-learning/">Work with us</a></nav><p class="eyebrow">Work with us</p><h1>Professional Learning</h1></div></header>
-<div class="wrap page-layout"><nav class="side-nav" aria-label="Work with us pages"><p class="side-title">Work with us</p><ul><li><a href="/modelbasedinquiry/professional-learning/" aria-current="page">Professional learning</a></li><li><a href="/modelbasedinquiry/consulting/">Consulting</a></li><li><a href="/modelbasedinquiry/about-mbi/mbi-team/">MBI team</a></li></ul></nav>
+<div class="wrap page-layout"><nav class="side-nav" aria-label="Work with us pages"><p class="side-title">Work with us</p><ul><li><a href="/modelbasedinquiry/professional-learning/" aria-current="page">Professional learning</a></li><li><a href="/modelbasedinquiry/consulting/">Consulting</a></li><li><a href="/modelbasedinquiry/presentations/">Presentations</a></li><li><a href="/modelbasedinquiry/about-mbi/mbi-team/">MBI team</a></li></ul></nav>
 <article class="prose">
 <section class="block work-hero">
 <div class="wh-text">
@@ -93,6 +94,8 @@
 </div>
 <figure class="wh-photo"><img src="/modelbasedinquiry/assets/img/work/workshop.jpg" alt="Teachers working together at a table during a professional learning workshop"></figure>
 </section>
+
+<p class="ev-banner" data-event-end="2027-03-20"><span class="ev-note-k">NSTA Boston</span>Try a sample: we are leading a free <b>Designing Your Own MBI Unit</b> workshop at NSTA Boston, March 17&ndash;20, 2027. <a href="/modelbasedinquiry/presentations/#design">Workshop details</a></p>
 
 <section class="block">
 <h2 id="workshop-focus">Two ways to focus a workshop</h2>
@@ -174,6 +177,20 @@
 <script>
   const t=document.querySelector('.menu-toggle'),n=document.getElementById('site-nav');
   t.addEventListener('click',()=>{const o=n.classList.toggle('open');t.setAttribute('aria-expanded',o);});
+  /* Presentations: anything with data-event-end before today is past. Past cards move to
+     "Past presentations"; homepage strip and Books page notes disappear. */
+  (function(){
+    const d=new Date(),p=x=>String(x).padStart(2,'0'),today=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
+    const past=document.querySelector('.ev-past-list');
+    document.querySelectorAll('[data-event-end]').forEach(el=>{
+      if(el.dataset.eventEnd>=today||el.classList.contains('ev-conf'))return;
+      if(el.classList.contains('ev-card')&&past){past.appendChild(el);past.parentNode.hidden=false;}
+      else el.remove();
+    });
+    document.querySelectorAll('.ev-conf').forEach(s=>{if(!s.querySelector('.ev-card'))s.remove();});
+    const none=document.querySelector('.ev-none');
+    if(none&&!document.querySelector('.ev-conf'))none.hidden=false;
+  })();
 </script>
 </body>
 </html>

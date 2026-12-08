@@ -11,6 +11,9 @@ Page files in content/ use them with markers such as:
     <!--mbi:help /support/explanation/-->   question-mark badge linking to a support page
     <!--mbi:help-->                   the same badge, not linked (for the "click this icon" note)
     <!--mbi:grade-legend-->           HS / MS / ES / legacy legend for example units
+    <!--mbi:events-->                 all presentations as full cards (Presentations page)
+    <!--mbi:events-strip-->           compact "See us at..." strip (homepage)
+    <!--mbi:event-note bio-->         one-line note linking a book to its session (Books page)
     <!--mbi:guide-link 3-->           "Planning this stage?" link from the stage overview to the Template guide
 build.py expands the markers when it builds each page.
 """
@@ -188,6 +191,12 @@ def expand(text):
             return model_bridge()
         if name == "guide-link":
             return guide_link(int(arg))
+        if name == "events":
+            return events_full()
+        if name == "events-strip":
+            return events_strip()
+        if name == "event-note":
+            return event_note(arg)
         raise ValueError(f"Unknown component: {name}")
     return re.sub(r"<!--mbi:([\w-]+)(\s[^>]*?)?-->", rep, text)
 
@@ -304,3 +313,135 @@ def guide_tools(n):
     return (f'<aside class="sup-bottom guide-tools"><div class="sup-related"><h2>Teaching tools for Stage {n}</h2>'
             f'<ul>{lis}</ul><a class="text-link" href="/support/">All teaching tools <span aria-hidden="true">&rarr;</span></a>'
             '</div></aside>')
+
+
+# ---------------- Presentations and workshops ----------------
+# One list drives the Presentations page, the homepage strip, and the notes on the Books page.
+# "end" is the last day the event should count as upcoming (YYYY-MM-DD). After that day a
+# small script in templates/layout.html moves it to "Past presentations" and hides the
+# homepage card and Books page note. When the program is out, fill in "when" and "room".
+CONFERENCES = {
+    "nsta-bos27": {
+        "name": "NSTA National Conference on Science Education",
+        "short": "NSTA Boston",
+        "dates": "March 17&ndash;20, 2027",
+        "place": "Boston, Massachusetts",
+        "end": "2027-03-20",
+        "url": "https://www.nsta.org/national-conference-science-education-boston-2027",
+        "ics": "/assets/files/events/nsta-boston-2027.ics",
+    },
+}
+
+EVENTS = [
+    {
+        "id": "bio", "conf": "nsta-bos27", "kind": "Book session",
+        "title": "Model-Based Inquiry in Biology",
+        "short": "Four high school biology units, from General Sherman to the Lampsilis mussel.",
+        "desc": "A tour of the book and its four units: General Sherman, Whale Plumes, Freja&rsquo;s Skin Cancer, and the Evolution of the Lampsilis Mussel. See how each unit moves students from first ideas about an anchoring phenomenon to an explanation the class has built and tested together.",
+        "cover": "/assets/img/books/cover-biology.jpg", "book": "/books-articles/#h.ybwfi7uy9ig6",
+        "presenters": "Ron Gray and Todd Campbell", "teacher": "Audrey Baird", "when": "", "room": "",
+    },
+    {
+        "id": "chem", "conf": "nsta-bos27", "kind": "Book session",
+        "title": "Model-Based Inquiry in Chemistry",
+        "short": "Brinicles, the Hindenburg, pteropod shells, and the Radium Girls.",
+        "desc": "A tour of the book and its four units: Brinicle Formation, The Hindenburg Disaster, Pteropod Shell Composition, and The Radium Girls. See how chemistry students construct, critique, and revise models to explain what happened and why.",
+        "cover": "/assets/img/books/cover-chemistry.jpg", "book": "/books-articles/#h.jw3cmvp2vtd0",
+        "presenters": "Todd Campbell and Ron Gray", "teacher": "Jennifer Askew", "when": "", "room": "",
+    },
+    {
+        "id": "ess", "conf": "nsta-bos27", "kind": "Book session",
+        "title": "Model-Based Inquiry in Earth and Space Sciences",
+        "short": "The newest book: worlds apart, a tsunami, a dam, and a village on the move.",
+        "desc": "A first look at the newest book in the series and its four units: Worlds Apart, The Great Sumatran Tsunami of &rsquo;04, That Dam River!, and The Dislocation of the Alaskan Village of Newtok. Units span Earth&rsquo;s place in the universe, Earth&rsquo;s systems, human activity, and global climate change.",
+        "placeholder": "Earth and Space Sciences", "book": "/books-articles/#h.mfihyc5qe538",
+        "presenters": "Ron Gray and Todd Campbell", "teacher": "Audrey Baird", "when": "", "room": "",
+    },
+    {
+        "id": "design", "conf": "nsta-bos27", "kind": "Workshop",
+        "title": "Designing Your Own MBI Unit",
+        "short": "Bring a topic you teach and start planning a unit of your own.",
+        "desc": "A hands-on workshop for teachers who want to build their own model-based units. Bring a topic you teach. Using the MBI unit template, you will choose an anchoring phenomenon, shape a driving question, and draft the explanation you want students to reach. You will leave with a unit plan underway and the tools to finish it.",
+        "presenters": "Ron Gray and Todd Campbell", "teacher": "Audrey Baird", "when": "", "room": "",
+        "extra": "Open to all conference attendees. No sign-up needed, just come.",
+        "links": [("/template/mbi-template/", "Unit template"),
+                  ("/units-phenomena/phenomena-ideas/", "Phenomena ideas"),
+                  ("/template/designing-with-ai/", "Designing with AI")],
+    },
+]
+
+SOON = "Coming soon"
+
+
+def _ev_visual(e, small=False):
+    if e.get("cover"):
+        return f'<img src="{e["cover"]}" alt="Cover of {e["title"]}" loading="lazy">'
+    if e.get("placeholder"):
+        return (f'<div class="cover-placeholder"><span>Model-Based Inquiry in</span>'
+                f'<b>{e["placeholder"]}</b><em>New book</em></div>')
+    stripes = "".join(f'<i class="s{i}"></i>' for i in range(1, 6))
+    return f'<div class="ev-workshop-art" aria-hidden="true"><span class="ev-stripes">{stripes}</span><b>Design<br>your own</b></div>'
+
+
+def _ev_card(e):
+    c = CONFERENCES[e["conf"]]
+    when = e["when"] or SOON
+    room = e["room"] or SOON
+    links = []
+    if e.get("book"):
+        links.append(f'<a class="btn btn-ghost btn-sm" href="{e["book"]}">About the book</a>')
+    for href, label in e.get("links", []):
+        links.append(f'<a class="btn btn-ghost btn-sm" href="{href}">{label}</a>')
+    extra = f'<p class="ev-extra">{e["extra"]}</p>' if e.get("extra") else ""
+    kind_cls = "ev-kind-w" if e["kind"] == "Workshop" else ""
+    return (f'<article class="ev-card" id="{e["id"]}" data-event-end="{c["end"]}">'
+            f'<div class="ev-visual">{_ev_visual(e)}</div>'
+            f'<div class="ev-info"><p class="ev-kind {kind_cls}">{e["kind"]}</p>'
+            f'<h3>{e["title"]}</h3>'
+            f'<dl class="ev-meta"><div><dt>Conference</dt><dd>{c["short"]}, {c["dates"]}</dd></div>'
+            f'<div><dt>Day and time</dt><dd class="{"" if e["when"] else "ev-soon"}">{when}</dd></div>'
+            f'<div><dt>Room</dt><dd class="{"" if e["room"] else "ev-soon"}">{room}</dd></div>'
+            f'<div><dt>Presenters</dt><dd>{e["presenters"]}, with high school science teacher {e["teacher"]}</dd></div></dl>'
+            f'<p>{e["desc"]}</p>{extra}'
+            f'<div class="actions">{"".join(links)}</div></div></article>')
+
+
+def events_full():
+    confs = []
+    for key, c in CONFERENCES.items():
+        cards = "".join(_ev_card(e) for e in EVENTS if e["conf"] == key)
+        confs.append(
+            f'<section class="block ev-conf" data-event-end="{c["end"]}">'
+            f'<div class="ev-conf-head"><div><p class="eyebrow">{c["dates"]} &middot; {c["place"]}</p>'
+            f'<h2 id="{key}">{c["name"]}</h2>'
+            f'<p>Three book sessions, one for each book in the series, and a hands-on workshop on designing your own units. '
+            f'Session days, times, and rooms will be posted here once NSTA releases the program.</p></div>'
+            f'<div class="ev-conf-actions"><a class="btn btn-primary" href="{c["ics"]}" download>Save the dates</a>'
+            f'<a class="btn btn-ghost" href="{c["url"]}" target="_blank" rel="noopener">Conference site <span aria-hidden="true">&#8599;</span></a></div></div>'
+            f'<div class="ev-list ev-upcoming">{cards}</div></section>')
+    return ("".join(confs)
+            + '<p class="ev-none" hidden>No upcoming presentations are scheduled right now. '
+              'Check back soon, or <a href="/professional-learning/">bring a workshop to your school</a>.</p>'
+            + '<section class="block ev-past" hidden><h2 id="past">Past presentations</h2><div class="ev-list ev-past-list"></div></section>')
+
+
+def events_strip():
+    c = CONFERENCES["nsta-bos27"]
+    cards = "".join(
+        f'<a class="evs-card{" evs-w" if e["kind"] == "Workshop" else ""}" href="/presentations/#{e["id"]}" data-event-end="{c["end"]}">'
+        f'<span class="evs-kind">{e["kind"]}</span><b>{e["title"].replace("Model-Based Inquiry in ", "MBI in ")}</b>'
+        f'<span class="evs-short">{e["short"]}</span></a>'
+        for e in EVENTS if e["conf"] == "nsta-bos27")
+    return (f'<section class="events-strip" aria-labelledby="evs-h" data-event-end="{c["end"]}"><div class="wrap">'
+            f'<div class="evs-head"><div><p class="eyebrow">{c["dates"]} &middot; Boston</p>'
+            f'<h2 id="evs-h">See us at NSTA Boston</h2></div>'
+            f'<a class="evs-all" href="/presentations/">All the details <span aria-hidden="true">&rarr;</span></a></div>'
+            f'<div class="evs-grid">{cards}</div></div></section>')
+
+
+def event_note(eid):
+    e = next(x for x in EVENTS if x["id"] == eid)
+    c = CONFERENCES[e["conf"]]
+    return (f'<p class="ev-note" data-event-end="{c["end"]}"><span class="ev-note-k">{c["short"]}</span>'
+            f'Hear about this book at {c["short"]}, {c["dates"]}. '
+            f'<a href="/presentations/#{eid}">Session details</a></p>')

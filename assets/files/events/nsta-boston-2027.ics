@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Model-Based Inquiry//Presentations//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:nsta-boston-2027@modelbasedinquiry.com
+DTSTAMP:20261208T020000Z
+DTSTART;VALUE=DATE:20270317
+DTEND;VALUE=DATE:20270321
+SUMMARY:NSTA Boston: Model-Based Inquiry sessions and workshop
+LOCATION:Boston\, Massachusetts
+DESCRIPTION:Three MBI book sessions (Biology\, Chemistry\, Earth and Space Sciences) and a Designing Your Own MBI Unit workshop at the NSTA National Conference on Science Education. Session times and rooms: modelbasedinquiry.com/presentations/
+URL:https://www.modelbasedinquiry.com/presentations/
+END:VEVENT
+END:VCALENDAR
