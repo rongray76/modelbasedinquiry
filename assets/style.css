@@ -1070,3 +1070,4 @@ mark.ai-val { background: #dcebfa; color: #0a4f8c; border-radius: 3px; padding: 
   .ex-three .ex-arrow::before { width: 56px; }
 }
 @media (max-width: 1000px) { .ex-three .ex-arrow::before { margin: 1.9rem 0 2.1rem; } }
+.hero-pitch { font-family: var(--display); font-size: clamp(1.4rem, 2.6vw, 1.95rem); line-height: 1.25; font-weight: 500; color: var(--ink); margin: 0 0 .8em; }
