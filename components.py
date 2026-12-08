@@ -12,7 +12,8 @@ Page files in content/ use them with markers such as:
     <!--mbi:help-->                   the same badge, not linked (for the "click this icon" note)
     <!--mbi:grade-legend-->           HS / MS / ES / legacy legend for example units
     <!--mbi:events-->                 all presentations as full cards (Presentations page)
-    <!--mbi:events-strip-->           compact "See us at..." strip (homepage)
+    <!--mbi:events-strip-->           compact "See us at..." strip with cards (no longer on the homepage)
+    <!--mbi:events-line-->            one-line "See us at..." banner (homepage)
     <!--mbi:event-note bio-->         one-line note linking a book to its session (Books page)
     <!--mbi:guide-link 3-->           "Planning this stage?" link from the stage overview to the Template guide
 build.py expands the markers when it builds each page.
@@ -196,6 +197,8 @@ def expand(text):
             return events_full()
         if name == "events-strip":
             return events_strip()
+        if name == "events-line":
+            return events_line()
         if name == "event-note":
             return event_note(arg)
         raise ValueError(f"Unknown component: {name}")
@@ -439,6 +442,20 @@ def events_strip():
             f'<h2 id="evs-h">See us at NSTA Boston</h2></div>'
             f'<a class="evs-all" href="/presentations/">All the details <span aria-hidden="true">&rarr;</span></a></div>'
             f'<div class="evs-grid">{cards}</div></div></section>')
+
+
+def events_line():
+    c = CONFERENCES["nsta-bos27"]
+    n_books = sum(1 for e in EVENTS if e["conf"] == "nsta-bos27" and e["kind"] != "Workshop")
+    n_ws = sum(1 for e in EVENTS if e["conf"] == "nsta-bos27" and e["kind"] == "Workshop")
+    nums = {1: "one", 2: "two", 3: "three", 4: "four"}
+    what = f'{nums.get(n_books, n_books)} book sessions'
+    if n_ws:
+        what += f' and {"a" if n_ws == 1 else nums.get(n_ws, n_ws)} unit design workshop{"s" if n_ws > 1 else ""}'
+    return (f'<aside class="events-line" data-event-end="{c["end"]}" aria-label="Upcoming presentations"><div class="wrap">'
+            f'<a href="/presentations/"><span class="evl-k">{c["short"]}</span>'
+            f'<span class="evl-t">See us at {c["short"]}, {c["dates"]}: {what}.</span>'
+            f'<span class="evl-go">Details <span aria-hidden="true">&rarr;</span></span></a></div></aside>')
 
 
 def event_note(eid):
