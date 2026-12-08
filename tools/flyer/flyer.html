@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Model-Based Inquiry Professional Learning</title>
+<style>
+@font-face { font-family: "Fraunces"; src: url("fonts/fontsource-variable-fraunces-5.3.1/package/files/fraunces-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Public Sans"; src: url("fonts/fontsource-public-sans-5.3.1/package/files/public-sans-latin-400-normal.woff2"); font-weight: 400; }
+@font-face { font-family: "Public Sans"; src: url("fonts/fontsource-public-sans-5.3.1/package/files/public-sans-latin-400-italic.woff2"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Public Sans"; src: url("fonts/fontsource-public-sans-5.3.1/package/files/public-sans-latin-600-normal.woff2"); font-weight: 600; }
+@font-face { font-family: "Public Sans"; src: url("fonts/fontsource-public-sans-5.3.1/package/files/public-sans-latin-700-normal.woff2"); font-weight: 700; }
+@font-face { font-family: "Public Sans"; src: url("fonts/fontsource-public-sans-5.3.1/package/files/public-sans-latin-800-normal.woff2"); font-weight: 800; }
+
+@page { size: 8.5in 11in; margin: 0; }
+:root {
+  --blue: #0b6fc2; --magenta: #d81159; --purple: #9f7ce5; --yellow: #ffb100; --green: #49ba78;
+  --ink: #18202e; --soft: #4a5568; --paper: #fbfaf6; --line: #e4e1d8; --night: #121a2b;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 8.5in; height: 11in; }
+body { font-family: "Public Sans", sans-serif; color: var(--ink); background: var(--paper);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; font-size: 9.6pt; line-height: 1.42; }
+.page { width: 8.5in; height: 11in; display: flex; flex-direction: column; overflow: hidden; }
+
+/* Header */
+header { background: var(--night); color: #fff; padding: 0.32in 0.55in 0.28in; display: flex; gap: 0.35in; align-items: center; position: relative; }
+header .txt { flex: 1; }
+.kicker { font-weight: 800; font-size: 8.4pt; letter-spacing: 0.16em; text-transform: uppercase; color: var(--yellow); margin-bottom: 0.1in; }
+h1 { font-family: "Fraunces", serif; font-weight: 600; font-size: 31pt; line-height: 1.02; letter-spacing: -0.01em; font-variation-settings: "opsz" 144; }
+h1 em { font-style: normal; color: #ffd36b; }
+.sub { margin-top: 0.12in; font-size: 10.5pt; line-height: 1.45; color: #d6dbe6; max-width: 5.5in; }
+header .mark { width: 1.2in; height: 1.2in; flex: none; }
+.stripe { display: flex; height: 0.09in; flex: none; }
+.stripe span { flex: 1; }
+
+/* Photo mosaic */
+.mosaic { display: grid; grid-template-columns: 1.15fr 0.5fr 0.5fr; grid-template-rows: 1.12in 0.94in; gap: 0.05in; padding: 0.05in 0 0; background: var(--paper); flex: none; }
+.mosaic figure { position: relative; overflow: hidden; }
+.mosaic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mosaic .main { grid-row: 1 / 3; }
+.mosaic .wide { grid-column: 2 / 4; }
+.mosaic figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 0.16in 0.1in 0.06in; font-size: 7.4pt; font-weight: 600; color: #fff;
+  background: linear-gradient(to top, rgba(10,15,28,0.82), rgba(10,15,28,0)); line-height: 1.25; }
+.mosaic figcaption b { display: block; font-size: 6.4pt; letter-spacing: 0.12em; text-transform: uppercase; color: #ffd36b; font-weight: 800; }
+
+/* Body */
+main { flex: 1 1 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 0.38in; padding: 0.22in 0.55in 0.1in; align-content: start; }
+h2 { font-family: "Fraunces", serif; font-weight: 600; font-size: 15pt; line-height: 1.15; margin-bottom: 0.1in; }
+.learn { list-style: none; display: grid; gap: 0.07in; }
+.learn li { display: grid; grid-template-columns: 0.27in 1fr; align-items: start; }
+.learn .n { width: 0.21in; height: 0.21in; border-radius: 50%; color: #fff; font-weight: 800; font-size: 8pt; display: grid; place-items: center; margin-top: 0.01in; }
+.learn b { display: block; font-weight: 700; font-size: 9.8pt; }
+.learn span.d { color: var(--soft); font-size: 8.8pt; }
+
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.07in; margin-bottom: 0.13in; }
+.facts div { background: #fff; border: 1px solid var(--line); border-radius: 9px; padding: 0.08in 0.09in; }
+.facts b { display: block; font-family: "Fraunces", serif; font-size: 14pt; font-weight: 600; line-height: 1.1; color: var(--blue); }
+.facts span { font-size: 7.6pt; color: var(--soft); line-height: 1.3; display: block; margin-top: 0.02in; }
+.opt { border-left: 3px solid var(--blue); padding: 0.01in 0 0.01in 0.12in; margin-bottom: 0.08in; }
+.opt.b { border-color: var(--green); }
+.opt .k { font-size: 6.8pt; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); }
+.opt.b .k { color: #2f9e5f; }
+.opt h3 { font-size: 10pt; font-weight: 700; margin: 0.01in 0 0.02in; }
+.opt p { font-size: 8.8pt; color: var(--soft); }
+.addon { background: #fdf0f4; border-radius: 9px; padding: 0.09in 0.12in; }
+.addon .k { font-size: 6.8pt; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #9c0b3f; }
+.addon h3 { font-size: 10pt; font-weight: 700; margin: 0.01in 0 0.02in; color: #9c0b3f; }
+.addon p { font-size: 8.6pt; color: #5b2a3a; }
+
+.quote { margin-top: 0.2in; border-left: 3px solid var(--magenta); padding: 0.02in 0 0.02in 0.14in; }
+.quote p { font-family: "Fraunces", serif; font-size: 12pt; font-style: italic; line-height: 1.32; }
+.quote cite { display: block; font-style: normal; font-size: 7.6pt; color: var(--soft); margin-top: 0.04in; }
+
+/* Footer */
+footer { background: #fff; border-top: 1px solid var(--line); padding: 0.18in 0.55in 0.14in; flex: none; }
+.cta { display: grid; grid-template-columns: 1fr auto auto; gap: 0.3in; align-items: center; }
+.cta h2 { font-size: 17pt; margin-bottom: 0.04in; }
+.cta p { font-size: 9.2pt; color: var(--soft); max-width: 3.7in; }
+.cta .email { display: inline-block; margin-top: 0.08in; background: var(--blue); color: #fff; font-weight: 700; font-size: 10.5pt; padding: 0.06in 0.16in; border-radius: 999px; }
+.qr { text-align: center; font-size: 6.8pt; color: var(--soft); line-height: 1.3; }
+.qr img { width: 0.92in; height: 0.92in; display: block; margin: 0 auto 0.05in; }
+.cstl { width: 1.05in; }
+.fine { margin-top: 0.1in; padding-top: 0.07in; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 0.3in; font-size: 6.2pt; color: #8a909c; line-height: 1.35; }
+.fine .site { font-weight: 700; color: var(--ink); font-size: 7.6pt; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="txt">
+      <p class="kicker">Workshops for K&ndash;12 science teachers</p>
+      <h1>Model-Based Inquiry<br><em>Professional Learning</em></h1>
+      <p class="sub">Hands-on workshops, fit to your school or district, where teachers learn to plan and teach units in which students build and revise models to explain the world.</p>
+    </div>
+    <img class="mark" src="../../assets/img/mbi-mark.png" alt="">
+  </header>
+  <div class="stripe"><span style="background:#0b6fc2"></span><span style="background:#d81159"></span><span style="background:#9f7ce5"></span><span style="background:#ffb100"></span><span style="background:#49ba78"></span></div>
+
+  <section class="mosaic">
+    <figure class="main"><img src="../../assets/img/work/workshop.jpg" alt=""><figcaption><b>In the workshop</b>Teachers plan MBI units together</figcaption></figure>
+    <figure class="wide"><img src="img/sailing.jpg" alt="" style="object-position:50% 55%"><figcaption><b>Physical science</b>Why do rocks slide across Racetrack Playa?</figcaption></figure>
+    <figure><img src="img/mead.jpg" alt=""><figcaption><b>Earth science</b>Lake Mead&rsquo;s bathtub ring</figcaption></figure>
+    <figure><img src="img/elephant.jpg" alt="" style="object-position:40% 50%"><figcaption><b>Life science</b>Tuskless elephants</figcaption></figure>
+  </section>
+
+  <main>
+    <div>
+      <h2>What your teachers will learn</h2>
+      <ol class="learn">
+        <li><span class="n" style="background:#0b6fc2">1</span><div><b>The core principles of MBI</b><span class="d">How five stages move students from first ideas to explanations.</span></div></li>
+        <li><span class="n" style="background:#d81159">2</span><div><b>Adapting or designing MBI units</b><span class="d">Choosing phenomena and planning for their own students.</span></div></li>
+        <li><span class="n" style="background:#9f7ce5">3</span><div><b>Engaging students in science practices</b><span class="d">Modeling, argument, and explanation as daily work.</span></div></li>
+        <li><span class="n" style="background:#e09c00">4</span><div><b>Tracking ideas with public records</b><span class="d">Making students&rsquo; thinking visible as it changes.</span></div></li>
+        <li><span class="n" style="background:#49ba78">5</span><div><b>Assessing student thinking</b><span class="d">Seeing and responding to what students know.</span></div></li>
+      </ol>
+      <blockquote class="quote"><p>&ldquo;I understood the why, but I also left knowing exactly what to do next.&rdquo;</p><cite>Workshop participant</cite></blockquote>
+    </div>
+    <div>
+      <div class="facts">
+        <div><b>1&ndash;3 days</b><span>On-site, on your schedule</span></div>
+        <div><b>K&ndash;12</b><span>All grade levels</span></div>
+        <div><b>Teams</b><span>Teachers, coaches, leaders</span></div>
+      </div>
+      <h2>Two ways to focus</h2>
+      <div class="opt"><p class="k">Option A</p><h3>Teach with our published units</h3><p>Work with units from our NSTA Press books in biology, chemistry, and Earth and space sciences.</p></div>
+      <div class="opt b"><p class="k">Option B</p><h3>Design your own MBI units</h3><p>Use the MBI template to build units around your students, standards, and community.</p></div>
+      <div class="addon"><p class="k">Add to either option</p><h3>Centering justice with JuST</h3><p>Add social justice connections to units, using the Justice-centered ambitious Science Teaching framework.</p></div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="cta">
+      <div>
+        <h2>Plan a workshop</h2>
+        <p>Email us your timeline, goals, and group size, and we&rsquo;ll send a proposal and quote.</p>
+        <span class="email">ron.gray@nau.edu</span>
+      </div>
+      <div class="qr"><img src="qr.svg" alt="">Scan for details</div>
+      <img class="cstl" src="../../assets/img/work/nau-cstl.png" alt="Northern Arizona University Center for STEM Teaching and Learning">
+    </div>
+    <div class="fine">
+      <span class="site">modelbasedinquiry.com/professional-learning</span>
+      <span>Workshops are led by faculty and the professional learning team of the Center for STEM Teaching and Learning at Northern Arizona University. Photos: Daniel Mayer (CC BY-SA 3.0), Christian David (CC BY-SA 4.0), Judy Gallagher (CC BY 2.0), via Wikimedia Commons.</span>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
