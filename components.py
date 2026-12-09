@@ -462,7 +462,8 @@ GUIDE_PARTS = {
         "If I added a social justice connection, it is tied to the science and to something students could do."],
         [("Equity and social justice", "/support/equity-social-justice/"),
          ("Social justice connections", "/support/social-justice-connections/"),
-         ("AI prompt: find a social justice connection", AI + "#social-justice-connection")]),
+         ("AI prompt: find a social justice connection", AI + "#social-justice-connection"),
+         ("Model with the social side (PDF)", "/assets/files/templates/mbi-model-template-social-justice.pdf")]),
     "h.nij5owl4a984": ("C", "Anchoring phenomenon", [
         "My phenomenon is one specific event, with a time and place, not a general topic.",
         "Explaining it takes several science ideas from my DCIs, not just one.",
@@ -485,7 +486,8 @@ GUIDE_PARTS = {
         "It shows the unseen mechanisms at work, not only what can be observed.",
         "It has labels and text boxes.",
         "It lines up with my target explanation in Part D."],
-        [("Models and modeling", "/support/models-and-modeling/")]),
+        [("Models and modeling", "/support/models-and-modeling/"),
+         ("Model templates", "/support/models-and-modeling/#model-templates")]),
     "h.lq8v0akjs6yw": ("F", "Science ideas", [
         "Every science idea comes from my target explanation and example model.",
         "Each idea has at least one task, reading, video, simulation, or investigation."],
@@ -506,13 +508,16 @@ GUIDE_PARTS = {
         "I planned a share-out so groups learn from each other's models."],
         [("Models and modeling", "/support/models-and-modeling/"),
          ("Share-out sessions", "/support/share-out-sessions/"),
+         ("Model templates", "/support/models-and-modeling/#model-templates"),
          ("Models before and after", "/support/models-before-and-after/")]),
     # Stage 3
     "h.kp8aw6lfrp3i": ("A", "Task outline", [
         "Each task names its target DCIs, SEPs, and CCCs.",
         "Each task has the science ideas to reason with, a launch, the main task, and a summary table update.",
         "I planned when groups will revisit and revise their models partway through."],
-        [("Purposeful tasks and lesson outlines", "/support/purposeful-tasks-and-lesson-outlines/")]),
+        [("Purposeful tasks and lesson outlines", "/support/purposeful-tasks-and-lesson-outlines/"),
+         ("Model revision planner (PDF)", "/assets/files/templates/mbi-model-revision-planner.pdf"),
+         ("Revising models", "/support/models-and-modeling/#h.6zvmzxddhdll")]),
     "h.kh1t05c0i7tn": ("B", "Summary table", [
         "There is a row for every task.",
         "Each box is in full sentences, two at most.",
@@ -523,6 +528,8 @@ GUIDE_PARTS = {
         "Groups revise their models using the final tasks and the evidence they collected.",
         "We revisit the Initial Hypotheses List one last time."],
         [("Models and modeling", "/support/models-and-modeling/"),
+         ("Model revision planner (PDF)", "/assets/files/templates/mbi-model-revision-planner.pdf"),
+         ("Model templates", "/support/models-and-modeling/#model-templates"),
          ("Models before and after", "/support/models-before-and-after/")]),
     "h.o7gqeqfa4dgg": ("B", "Consensus discussion", [
         "Groups share and critique each other's final models.",
@@ -597,7 +604,8 @@ def guide_enhance(body, n):
             if tail:
                 end = k
         lis = "".join(f'<li><label><input type="checkbox"><span>{e(c)}</span></label></li>' for c in checks)
-        tl = "".join(f'<a href="{h}">{e(t)}</a>' for t, h in tools)
+        tl = "".join(f'<a href="{h}"' + (' target="_blank" rel="noopener"' if h.endswith(".pdf") else '') + f'>{e(t)}</a>'
+                     for t, h in tools)
         box = (f'<aside class="guide-check s{n}" data-part="{pid}" aria-label="Check your draft: Part {letter}">'
                f'<p class="gc-k">Before you move on &middot; Part {letter}</p><h3>Check your draft</h3>'
                f'<ul class="gc-list">{lis}</ul>'
