@@ -18,6 +18,8 @@ Short Version 2.0. Built December 2026.
 
 Ron accepted all drafts on Dec 9, 2026, so the site PDFs are built with `--final`. Ron's other Dec 9 calls: no "From the original unit" sections (`legacy_spec.py` empties `extras`), no Brinicles appendix, a mid-unit model revision in every unit (`mid_insert`), and no links to Google Drive/Docs items (`noDrive()` in `unit.js` keeps the link text and drops bare Google addresses). Other outside links stay.
 
+After building a spec, run `python3 drivefix.py spec.json` (Ron, Dec 9): it removes references to Google Drive items that are no longer linked ("Slides: ..." lines, the Selecting/Sequencing primer teacher note, and a few sentences listed in the script), keeping activity names in task titles and Part F.
+
 To change a part: edit the text in the map or drafts file, rebuild
 the spec, run `node unit.js spec.json out.docx --final`, convert to PDF, and replace the file in
 `assets/files/units/` with the same name.
