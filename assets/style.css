@@ -1475,3 +1475,42 @@ html[data-guide-grade="hs"] .gu-card:not(.is-on), html[data-guide-grade="ms"] .g
 @media (max-width: 640px) { .gu-strip { padding: 1rem; } .gu-dock { left: .75rem; right: .75rem; justify-content: center; } }
 @media (prefers-reduced-motion: reduce) { .gu-dock, .gu-card { transition: none; } }
 @media print { .gu-dock { display: none; } }
+
+/* ---- Template guide: parts row, grade-colored examples, landing highlight, check boxes ---- */
+.prose [id^="h."] { scroll-margin-top: 6.5rem; }
+.guide-parts { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin: -1rem 0 2.2rem; }
+.guide-parts .gp-k { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-soft); margin-right: .2rem; }
+.guide-parts a { display: inline-flex; align-items: center; gap: .45rem; padding: .3rem .8rem .3rem .3rem; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); text-decoration: none; font-size: .86rem; font-weight: 600; }
+.guide-parts a b { display: grid; place-items: center; width: 1.55rem; height: 1.55rem; border-radius: 50%; background: var(--c, var(--ink)); color: #fff; font-size: .78rem; }
+.guide-parts.s4 a b { color: var(--ink); }
+.guide-parts a:hover { border-color: var(--c, var(--ink)); }
+/* Examples carry their grade band's color and chip */
+.prose [data-gg] { --gc: #00a956; } .prose [data-gg="ms"] { --gc: #1fa3bd; } .prose [data-gg="es"] { --gc: #e0559f; }
+.prose [data-gg] details.collapse { border-left: 5px solid var(--gc); }
+.prose [data-gg] details.collapse > summary::before,
+.prose section.block.band[data-gg] > h2::before { content: "HS"; display: inline-block; vertical-align: .15em; margin-right: .6rem; padding: .12rem .5rem; border-radius: 999px; background: var(--gc); color: #fff; font-family: var(--body); font-size: .68rem; font-weight: 700; letter-spacing: .05em; }
+.prose [data-gg="ms"] details.collapse > summary::before, .prose section.block.band[data-gg="ms"] > h2::before { content: "MS"; }
+.prose [data-gg="es"] details.collapse > summary::before, .prose section.block.band[data-gg="es"] > h2::before { content: "ES"; }
+.prose [data-gg] details.collapse[open] > summary { color: var(--ink); }
+/* Stage 3's grade sections (headed tables) styled to match the other example boxes */
+.prose section.block.band[data-gg]:has(> h2) { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--gc); border-radius: 12px; padding: 1rem 1.25rem 1.2rem; }
+.prose section.block.band[data-gg] > h2 { font-size: 1.15rem; margin: 0 0 .8rem; }
+.prose section.block.band[data-gg] table { font-size: .9rem; }
+/* Where a template link lands */
+@keyframes gg-land { 0%, 55% { box-shadow: 0 0 0 4px var(--c, var(--blue)); background-color: var(--tint, #eef5fc); } 100% { box-shadow: 0 0 0 4px transparent; } }
+.gg-landed { animation: gg-land 2.6s ease-out; border-radius: 12px; }
+@media (prefers-reduced-motion: reduce) { .gg-landed { animation: none; outline: 3px solid var(--c, var(--blue)); outline-offset: 4px; } }
+/* Check your draft */
+.guide-check { margin: 1.6rem 0 2.6rem; padding: 1.1rem 1.3rem 1rem; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--c, var(--ink)); border-radius: 12px; }
+.guide-check .gc-k { margin: 0; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-soft); }
+.guide-check h3 { margin: .15rem 0 .6rem; font-size: 1.15rem; }
+.gc-list { list-style: none; padding: 0; margin: 0; }
+.gc-list li { margin: 0; }
+.gc-list label { display: flex; gap: .65rem; align-items: flex-start; padding: .4rem 0; cursor: pointer; font-size: .95rem; line-height: 1.45; }
+.gc-list input { flex: none; width: 1.1rem; height: 1.1rem; margin-top: .18rem; accent-color: var(--c, var(--blue)); }
+.gc-list input:checked + span { color: var(--ink-soft); text-decoration: line-through; text-decoration-color: rgba(0,0,0,.25); }
+.gc-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .5rem; margin-top: .8rem; padding-top: .8rem; border-top: 1px dashed var(--line); }
+.gc-tools span { font-size: .78rem; font-weight: 700; color: var(--ink-soft); margin-right: .2rem; }
+.gc-tools a { font-size: .85rem; font-weight: 600; padding: .25rem .7rem; border-radius: 999px; background: var(--tint, #f4f2ec); color: var(--ink); text-decoration: none; }
+.gc-tools a:hover { box-shadow: inset 0 0 0 1px var(--c, var(--ink)); }
+@media print { .guide-parts { display: none; } }

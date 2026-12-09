@@ -91,14 +91,10 @@ document.addEventListener('DOMContentLoaded', function () {
   var PAT = { hs: /^\s*High School/i, ms: /^\s*Middle School/i, es: /^\s*Elementary/i };
   function gradeOf(text) { for (var g in PAT) if (PAT[g].test(text || '')) return g; return null; }
   function track(name, params) { try { if (window.gtag) gtag('event', name, params || {}); } catch (e) {} }
+  // Example blocks are tagged with data-gg (hs, ms, es) when the page is built.
   var blocks = [];
-  // Example boxes: collapsible boxes and (on Stage 3) banded sections headed by a grade band.
-  document.querySelectorAll('.prose details.collapse').forEach(function (d) {
-    var s = d.querySelector(':scope > summary'), g = s && gradeOf(s.textContent);
-    if (g) { var b = d.closest('section.block') || d; b.setAttribute('data-gg', g); blocks.push({ el: b, det: d, g: g }); }
-  });
-  document.querySelectorAll('.prose section.block.band > h2').forEach(function (h) {
-    var g = gradeOf(h.textContent); if (g) { h.parentNode.setAttribute('data-gg', g); blocks.push({ el: h.parentNode, det: null, g: g }); }
+  document.querySelectorAll('.prose [data-gg]').forEach(function (el) {
+    blocks.push({ el: el, det: el.querySelector('details.collapse'), g: el.getAttribute('data-gg') });
   });
   var pickers = document.querySelectorAll('[data-gg-pick]');
   if (!document.querySelector('.gu-strip')) return;
@@ -133,8 +129,42 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   apply(get());
   if (hashTarget()) apply('all');
+  // Opening examples above the landing spot pushes it down the page, so go back to it.
+  if (location.hash) {
+    var lt = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (lt) {
+      var de = document.documentElement;
+      var go = function () { var sb = de.style.scrollBehavior; de.style.scrollBehavior = 'auto'; lt.scrollIntoView({ block: 'start' }); de.style.scrollBehavior = sb; };
+      go(); window.addEventListener('load', function () { go(); setTimeout(go, 60); setTimeout(go, 700); }, { once: true });
+    }
+  }
+  // Briefly highlight the part a link lands on (most visitors arrive from a heading in the Word template).
+  function land() {
+    var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!t) return;
+    var sec = t.closest('section') || t;
+    var gp = document.querySelector('.guide-parts'), sc = gp && (gp.className.match(/\bs[1-5]\b/) || [])[0];
+    sec.classList.remove('gg-landed'); void sec.offsetWidth; sec.classList.add('gg-landed');
+    if (sc && !sec.classList.contains(sc)) { sec.classList.add(sc); sec.setAttribute('data-gg-sc', sc); }
+    setTimeout(function () { sec.classList.remove('gg-landed'); var c = sec.getAttribute('data-gg-sc'); if (c) { sec.classList.remove(c); sec.removeAttribute('data-gg-sc'); } }, 2600);
+  }
+  land();
   window.addEventListener('hashchange', function () {
     if (hashTarget()) { apply('all'); var t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView(); }
+    land();
+  });
+  // "Check your draft" ticks are remembered in this browser only.
+  document.querySelectorAll('.guide-check').forEach(function (box) {
+    var k = 'mbi-check-' + box.getAttribute('data-part');
+    var saved = []; try { saved = JSON.parse(localStorage.getItem(k) || '[]'); } catch (e) {}
+    box.querySelectorAll('input[type=checkbox]').forEach(function (cb, i) {
+      cb.checked = saved.indexOf(i) > -1;
+      cb.addEventListener('change', function () {
+        var on = []; box.querySelectorAll('input[type=checkbox]').forEach(function (c, j) { if (c.checked) on.push(j); });
+        try { localStorage.setItem(k, JSON.stringify(on)); } catch (e) {}
+        if (cb.checked) track('guide_check', { part: box.getAttribute('data-part') });
+      });
+    });
   });
   // The floating switch appears once the strip at the top has scrolled away.
   var strip = document.querySelector('.gu-strip'), dock = document.querySelector('.gu-dock');
@@ -143,6 +173,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 });
 </script>
+<nav class="guide-parts s4" aria-label="Parts on this page"><span class="gp-k">Parts</span><a href="#h.s2rtqa9yt0sh"><b>A</b>Final models</a><a href="#h.o7gqeqfa4dgg"><b>B</b>Consensus discussion</a><a href="#h.o8t8o3o0iwgx"><b>C</b>Gotta Have Checklist</a></nav>
 <section class="block"><div class="cols cols-3">
 <div class="col">
 <p><em>The goal of the fourth stage of an MBI unit is to build consensus as a class about the scientific explanation of the anchoring phenomenon and move to the final summative assessment of the unit. This involves, at a minimum, finalizing the student models, building consensus through discussions, and the construction of the final public record.  </em></p>
@@ -181,7 +212,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <p>Provide a description of how the students will construct their final models. See the examples below:</p>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="hs">
 <details class="collapse"><summary>High School (Grades 9-12)</summary>
 <div class="collapse-body">
 <p>Final models:</p>
@@ -189,20 +220,21 @@ document.addEventListener('DOMContentLoaded', function () {
 </div></details>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="ms">
 <details class="collapse"><summary>Middle School (Grades 6-8)</summary>
 <div class="collapse-body">
 <ul><li>Pass out the latest draft of the student group models.</li><li>Remind students that they are incorporating what they have learned about the phenomenon since the last revision. Provide the summary table for reference. <ul><li><ul><li>Teacher note: Consider using the Selecting, Sequencing, and Connecting Primer to plan for facilitating productive whole class discussion</li></ul></li></ul></li><li>Students will work in groups to revise their models for the last time.</li></ul>
 </div></details>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="es">
 <details class="collapse"><summary>Elementary School (Grades 3-5)</summary>
 <div class="collapse-body">
 <ul><li>Encouraged the students to use two colors to represent structural and behavioral adaptations  and elaborate on how these adaptations help the penguin survive, paying close attention to  why these features are so important.</li><li>Encourage students to make the penguins their own by adding details, such as unique  patterns, accessories, or imaginative elements, allowing them to creatively express their understanding of the penguins' adaptations.</li></ul>
 </div></details>
 </section>
 
+<aside class="guide-check s4" data-part="h.s2rtqa9yt0sh" aria-label="Check your draft: Part A"><p class="gc-k">Before you move on &middot; Part A</p><h3>Check your draft</h3><ul class="gc-list"><li><label><input type="checkbox"><span>Groups revise their models using the final tasks and the evidence they collected.</span></label></li><li><label><input type="checkbox"><span>We revisit the Initial Hypotheses List one last time.</span></label></li></ul><div class="gc-tools"><span>Helpful tools</span><a href="/support/models-and-modeling/">Models and modeling</a><a href="/support/models-before-and-after/">Models before and after</a></div></aside>
 <section class="block band">
 <h2 id="h.o7gqeqfa4dgg">Part B. Facilitate A Consensus-Building Discussion</h2>
 <p>Here we build a class-wide consensus.</p>
@@ -213,20 +245,21 @@ document.addEventListener('DOMContentLoaded', function () {
 <p>Describe how you will facilitate a consensus building discussion. See the examples below.</p>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="hs">
 <details class="collapse"><summary>High School (Grades 9-12) and Middle School (Grades 6-8)</summary>
 <div class="collapse-body">
 <ul><li>Facilitate a share out session (e.g., gallery walk) to compare and contrast the groups’ models to help build consensus around the scientific explanation. Or encourage each group to share their models to the whole class; facilitate other groups to share their opinions towards the models.</li><li>In the whole class, discuss any areas of disagreements between the groups’ models.</li></ul>
 </div></details>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="es">
 <details class="collapse"><summary>Elementary School (Grades 3-5)</summary>
 <div class="collapse-body">
 <ul><li>To make sure that everyone knows what to do, talk about using a rubric as a guide so  everyone has a clear idea of what we are aiming for.</li><li>Split into smaller teams of three or four students. Students can choose to draw their own  penguins or use a template to help them draw.</li><li>In groups, students talk about their ideas while they work, deciding what to add, change, or  leave out to make their models just right, using the special checklist to make sure they included everything they had learned.</li><li>When the models are all done, display them on the walls. Students visit each group’s  creations, leaving notes about what we like and how they are similar or different from their own.</li><li>Toward the end of class, students go back to their original models and read the notes their  classmates left. If they want, students can change things on their models based on the  feedback they got.</li></ul>
 </div></details>
 </section>
 
+<aside class="guide-check s4" data-part="h.o7gqeqfa4dgg" aria-label="Check your draft: Part B"><p class="gc-k">Before you move on &middot; Part B</p><h3>Check your draft</h3><ul class="gc-list"><li><label><input type="checkbox"><span>Groups share and critique each other&#x27;s final models.</span></label></li><li><label><input type="checkbox"><span>I planned how to bring the groups&#x27; explanations together into one class consensus.</span></label></li></ul><div class="gc-tools"><span>Helpful tools</span><a href="/support/facilitating-productive-discussions/">Facilitating productive discussions</a><a href="/support/share-out-sessions/">Share-out sessions</a></div></aside>
 <section class="block band"><div class="cols cols-2 icon-last">
 <div class="col">
 <h2 id="h.o8t8o3o0iwgx">Part C. Build the 'Gotta Have Checklist'</h2>
@@ -241,20 +274,21 @@ document.addEventListener('DOMContentLoaded', function () {
 <p>Describe how you will facilitate the construction of the Gotta Have Checklist and map the ideas to the evidence from the tasks. See the examples below.</p>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="hs">
 <details class="collapse"><summary>High School (Grades 9-12) and Middle School (Grades 6-8)</summary>
 <div class="collapse-body">
 <ul><li>Facilitate the construction of a “gotta-have-it checklist”. These are consensus ideas about what must be included in students’ final evidence-based explanation.</li><li>Provide targeted questions and suggestions to finalize the list.</li><li>Map ideas and evidence from activities to the list.</li><li>Using a different color, coordinate the checklist items with the evidence gathered during the tasks to support the claims.</li></ul>
 </div></details>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="es">
 <details class="collapse"><summary>Elementary School (Grades 3-5)</summary>
 <div class="collapse-body">
 <ul><li>Students draw or use the emperor penguin and environment templates in Google Drive to  combine all the structural and behavioral adaptations (necessary for the survival in their  environment). All ideas put forth and discussed as being important to understanding the  phenomenon, generated by the students, will be included in the checklist.</li><li>Use a different color marker to work through the checklist and elicit student responses to share what evidence the students have that supports their thinking in order to ensure that  students have the knowledge necessary to connect their explanation of the phenomenon to  the “Gotta Have Checklist.”</li></ul>
 </div></details>
 </section>
 
+<aside class="guide-check s4" data-part="h.o8t8o3o0iwgx" aria-label="Check your draft: Part C"><p class="gc-k">Before you move on &middot; Part C</p><h3>Check your draft</h3><ul class="gc-list"><li><label><input type="checkbox"><span>It lists the ideas and facts a complete explanation must have.</span></label></li><li><label><input type="checkbox"><span>Each item is tied to evidence from the tasks.</span></label></li><li><label><input type="checkbox"><span>The class builds it together.</span></label></li></ul><div class="gc-tools"><span>Helpful tools</span><a href="/support/public-records/">Public records</a></div></aside>
 <section class="block">
 <p class="center">This concludes Stage 4 of planning your MBI Unit.</p>
 <p class="center">Let's move on to <a href="/template/stage-descriptions/establishing-credibility/">Stage 5: Establishing Credibility</a>.</p>

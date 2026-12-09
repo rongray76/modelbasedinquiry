@@ -91,14 +91,10 @@ document.addEventListener('DOMContentLoaded', function () {
   var PAT = { hs: /^\s*High School/i, ms: /^\s*Middle School/i, es: /^\s*Elementary/i };
   function gradeOf(text) { for (var g in PAT) if (PAT[g].test(text || '')) return g; return null; }
   function track(name, params) { try { if (window.gtag) gtag('event', name, params || {}); } catch (e) {} }
+  // Example blocks are tagged with data-gg (hs, ms, es) when the page is built.
   var blocks = [];
-  // Example boxes: collapsible boxes and (on Stage 3) banded sections headed by a grade band.
-  document.querySelectorAll('.prose details.collapse').forEach(function (d) {
-    var s = d.querySelector(':scope > summary'), g = s && gradeOf(s.textContent);
-    if (g) { var b = d.closest('section.block') || d; b.setAttribute('data-gg', g); blocks.push({ el: b, det: d, g: g }); }
-  });
-  document.querySelectorAll('.prose section.block.band > h2').forEach(function (h) {
-    var g = gradeOf(h.textContent); if (g) { h.parentNode.setAttribute('data-gg', g); blocks.push({ el: h.parentNode, det: null, g: g }); }
+  document.querySelectorAll('.prose [data-gg]').forEach(function (el) {
+    blocks.push({ el: el, det: el.querySelector('details.collapse'), g: el.getAttribute('data-gg') });
   });
   var pickers = document.querySelectorAll('[data-gg-pick]');
   if (!document.querySelector('.gu-strip')) return;
@@ -133,8 +129,42 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   apply(get());
   if (hashTarget()) apply('all');
+  // Opening examples above the landing spot pushes it down the page, so go back to it.
+  if (location.hash) {
+    var lt = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (lt) {
+      var de = document.documentElement;
+      var go = function () { var sb = de.style.scrollBehavior; de.style.scrollBehavior = 'auto'; lt.scrollIntoView({ block: 'start' }); de.style.scrollBehavior = sb; };
+      go(); window.addEventListener('load', function () { go(); setTimeout(go, 60); setTimeout(go, 700); }, { once: true });
+    }
+  }
+  // Briefly highlight the part a link lands on (most visitors arrive from a heading in the Word template).
+  function land() {
+    var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!t) return;
+    var sec = t.closest('section') || t;
+    var gp = document.querySelector('.guide-parts'), sc = gp && (gp.className.match(/\bs[1-5]\b/) || [])[0];
+    sec.classList.remove('gg-landed'); void sec.offsetWidth; sec.classList.add('gg-landed');
+    if (sc && !sec.classList.contains(sc)) { sec.classList.add(sc); sec.setAttribute('data-gg-sc', sc); }
+    setTimeout(function () { sec.classList.remove('gg-landed'); var c = sec.getAttribute('data-gg-sc'); if (c) { sec.classList.remove(c); sec.removeAttribute('data-gg-sc'); } }, 2600);
+  }
+  land();
   window.addEventListener('hashchange', function () {
     if (hashTarget()) { apply('all'); var t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView(); }
+    land();
+  });
+  // "Check your draft" ticks are remembered in this browser only.
+  document.querySelectorAll('.guide-check').forEach(function (box) {
+    var k = 'mbi-check-' + box.getAttribute('data-part');
+    var saved = []; try { saved = JSON.parse(localStorage.getItem(k) || '[]'); } catch (e) {}
+    box.querySelectorAll('input[type=checkbox]').forEach(function (cb, i) {
+      cb.checked = saved.indexOf(i) > -1;
+      cb.addEventListener('change', function () {
+        var on = []; box.querySelectorAll('input[type=checkbox]').forEach(function (c, j) { if (c.checked) on.push(j); });
+        try { localStorage.setItem(k, JSON.stringify(on)); } catch (e) {}
+        if (cb.checked) track('guide_check', { part: box.getAttribute('data-part') });
+      });
+    });
   });
   // The floating switch appears once the strip at the top has scrolled away.
   var strip = document.querySelector('.gu-strip'), dock = document.querySelector('.gu-dock');
@@ -143,6 +173,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 });
 </script>
+<nav class="guide-parts s2" aria-label="Parts on this page"><span class="gp-k">Parts</span><a href="#h.i1m3h8nqyxsp"><b>A</b>Introduce the phenomenon</a><a href="#h.qso6n9b6196u"><b>B</b>Initial hypotheses</a><a href="#h.dcdcfm5ub3tw"><b>C</b>Initial models</a></nav>
 <section class="block"><div class="cols cols-3">
 <div class="col">
 <p><em>The second stage of MBI is the first enacted in the classroom with students. It involves introducing the anchoring phenomenon and driving question, eliciting and making public students' initial ideas and experiences that may help them develop initial explanations of the phenomenon through the creation of an initial public record, and the construction and sharing of initial models of the phenomenon based on those current ideas. This stage usually takes the first one or two days of the unit. </em></p>
@@ -178,10 +209,10 @@ document.addEventListener('DOMContentLoaded', function () {
 </div></section>
 
 <section class="block">
-<p>The followings are examples:</p>
+<p>The following are examples:</p>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="hs">
 <details class="collapse"><summary>High School (Grades 9-12)</summary>
 <div class="collapse-body">
 <p>Bring in experience:</p>
@@ -191,14 +222,14 @@ document.addEventListener('DOMContentLoaded', function () {
 </div></details>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="ms">
 <details class="collapse"><summary>Middle School (Grades 6-8)</summary>
 <div class="collapse-body">
 <ul><li>Show photos of what our current city looks like now and work backwards through time. Compare recent vs. deep time. Prompt thinking: What evidence do we have of our local history? (memories, pictures, maps, stories, etc.)</li><li>Introduce the Colorado Plateau and the Grand Staircase (Grand Canyon, Zion, and Bryce)</li><li>Explain how the 3 canyons reveal the history of the earth far further back in time.</li><li>Show short video clips of the 3 canyons (fly throughs) (Nova - Making North America) <ul><li><ul><li>Ask students who has been to these places and what they already know, and personal stories.</li></ul></li></ul></li><li>Summarize phenomenon</li><li>Introduce driving question: <em>Why are there different rock layers across the canyons of the Grand Staircase and how can these layers help us understand reveal about the deep history of the Colorado Plateau? </em><ul><li><ul><li>Have it written on a poster paper to display for remainder of unit.</li></ul></li></ul></li></ul>
 </div></details>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="es">
 <details class="collapse"><summary>Elementary School (Grades 3-5)</summary>
 <div class="collapse-body">
 <ul><li>Lesson Driving Question: What do you know about emperor penguins?</li><li>Students explore the behavioral and structural traits of emperor penguins, identifying observable  phenomena.</li><li>Students are introduced the unit Driving Question, <em>With the extreme weather conditions in Antarctica,  how do</em> <em>emperor penguins survive? </em></li><li>With the class, come up with a definition for evidence.<ul><li>“What you see, what others have seen in your learning community, and how it supports what you say.”</li></ul></li></ul>
@@ -206,6 +237,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </div></details>
 </section>
 
+<aside class="guide-check s2" data-part="h.i1m3h8nqyxsp" aria-label="Check your draft: Part A"><p class="gc-k">Before you move on &middot; Part A</p><h3>Check your draft</h3><ul class="gc-list"><li><label><input type="checkbox"><span>My introduction leaves students curious to find out the answer.</span></label></li><li><label><input type="checkbox"><span>I end by posing the driving question to frame the unit.</span></label></li></ul><div class="gc-tools"><span>Helpful tools</span><a href="/support/phenomena-and-driving-questions/">Phenomena and driving questions</a></div></aside>
 <section class="block band"><div class="cols cols-2 icon-last">
 <div class="col">
 <h2 id="h.qso6n9b6196u">Part B. Elicit Students' Initial Ideas, Experiences, and Hypotheses While Creating an 'Initial Hypotheses List' Public Record</h2>
@@ -217,17 +249,17 @@ document.addEventListener('DOMContentLoaded', function () {
 </div></section>
 
 <section class="block">
-<p>Ask the students to develop initial hypotheses (initial explanations) and keep track of these with a public record. The followings are examples:</p>
+<p>Ask the students to develop initial hypotheses (initial explanations) and keep track of these with a public record. The following are examples:</p>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="hs">
 <details class="collapse"><summary>High School (Grades 9-12)</summary>
 <div class="collapse-body">
 <ul><li>Create groups for students to work in throughout the unit (3-4 students per group).</li><li>In small groups, ask students to come up with an initial hypothesis to answer the driving questions. <ul><li>Prompt: Based on what you’ve seen so far and your experience with Lyme disease or perhaps diseases in general, what do you think is causing cases of Lyme disease to increase? And why do you think it may be experienced differently for different groups of people?</li><li>Provide students a “mini-structure” for constructing sentences.</li></ul></li><li>Facilitate a whole class share out of groups’ initial hypotheses and write them on the ‘Initial Hypothesis’ public record.</li></ul>
 </div></details>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="ms">
 <details class="collapse"><summary>Middle School (Grades 6-8)</summary>
 <div class="collapse-body">
 <ul><li>Ask questions about what the canyons can show us about earth’s history. <ul><li><ul><li>Prompt: Why is the Grand Staircase in different layers? What do these different layers reveal?</li></ul></li></ul></li></ul>
@@ -236,7 +268,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </div></details>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="es">
 <details class="collapse"><summary>Elementary School (Grades 3-5)</summary>
 <div class="collapse-body">
 <ul><li>Elicit hypotheses about &quot;what might be going on&quot; - whole class, small groups, or one to one,  whichever works best for your classroom setting and student needs.</li><li>Provide each student with a copy of Emperor Penguins: Alone Zone. Show the YouTube video clip,  Expedition Emperor Penguin (starting at 10:36 to 11:46)  <ul><li>Students record their observations by completing a see, think, wonder brainstorm, making three types  of observation. Instruct students to leave these on their desks. (15-20 minutes)  <ul><li>https://www.youtube.com/watch?v=zZFHDFq_axk</li><li>In the “See” section students write what they directly observed about the emperor penguins in the  video, such as their physical appearance, behavior, or interactions.</li><li>For “Think” the students write what they inferred or thought about their observations, including any assumptions or ideas about  why the penguins behave a certain way or survive in severe weather conditions.</li><li>In the “Wonder” section, students record their questions or curiosities that arose from their observations and  inferences on sticky notes.</li></ul></li></ul></li><li>Press for possible explanations (have them work in small groups for part of this).</li><li>In advance, using three large sheets of white post-it paper, write the following: See, Think, and Wonder. <ul><li>Teacher may need to make two copies of each poster for larger classes.</li></ul></li></ul>
@@ -244,6 +276,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </div></details>
 </section>
 
+<aside class="guide-check s2" data-part="h.qso6n9b6196u" aria-label="Check your draft: Part B"><p class="gc-k">Before you move on &middot; Part B</p><h3>Check your draft</h3><ul class="gc-list"><li><label><input type="checkbox"><span>Students share ideas and experiences with this or a related phenomenon.</span></label></li><li><label><input type="checkbox"><span>Students&#x27; initial hypotheses go on a public record we will come back to.</span></label></li></ul><div class="gc-tools"><span>Helpful tools</span><a href="/support/student-ideas-as-resources/">Student ideas as resources</a><a href="/support/public-records/">Public records</a></div></aside>
 <section class="block band"><div class="cols cols-2 icon-last">
 <div class="col">
 <h2 id="h.dcdcfm5ub3tw">Part C. Construct and Share Initial Group Models</h2>
@@ -255,10 +288,10 @@ document.addEventListener('DOMContentLoaded', function () {
 </div></section>
 
 <section class="block">
-<p>In this part, the students choose an initial hypothesis to work on through creating an initial model as a group. As in all modeling, the most important part is the discussion about what will be in the model and why. We end with the vital step of sharing out the groups' models for others to learn from in a <a href="/support/share-out-sessions/">share-out session</a>. The followings are examples:</p>
+<p>In this part, the students choose an initial hypothesis to work on through creating an initial model as a group. As in all modeling, the most important part is the discussion about what will be in the model and why. We end with the vital step of sharing out the groups' models for others to learn from in a <a href="/support/share-out-sessions/">share-out session</a>. The following are examples:</p>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="hs">
 <details class="collapse"><summary>High School (Grades 9-12)</summary>
 <div class="collapse-body">
 <p>Introduce scientific modeling (as necessary):</p>
@@ -270,20 +303,21 @@ document.addEventListener('DOMContentLoaded', function () {
 </div></details>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="ms">
 <details class="collapse"><summary>Middle School (Grades 6-8)</summary>
 <div class="collapse-body">
 <ul><li>Give students guidelines about what a model is and how to make a model.<ul><li>Draw relationships with arrows and labels.</li><li>Represent ‘unseen’ processes through magnified snapshots.</li><li>Be sure to include mechanisms for how things formed over time.</li></ul></li><li>Work in groups to construct their first model that answers the driving question using their initial hypothesis.</li><li>Facilitate share out session - ask each group to quickly show their model and share in 2-3 sentences what they chose to include. Comment on interesting ideas and patterns between models.</li></ul>
 </div></details>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="es">
 <details class="collapse"><summary>Elementary School (Grades 3-5)</summary>
 <div class="collapse-body">
 <ul><li>Wrap up the lesson by completing, L1: What Do We Know About Emperor Penguins, with the class.</li><li>Record the information that the students have grouped on the presentation using What, Evidence, and  Question. (See, Think, Wonder)  <ul><li>Optional: construct an initial model in the whole class by displaying students’ initial ideas in a pre-printed picture.</li></ul></li><li>To conclude, prompt students to free write or draw in their science notebooks, reflecting on what they  have learned today. Encourage students to use the lenses of cause and effect and provide a prompt for  students to think.</li></ul>
 </div></details>
 </section>
 
+<aside class="guide-check s2" data-part="h.dcdcfm5ub3tw" aria-label="Check your draft: Part C"><p class="gc-k">Before you move on &middot; Part C</p><h3>Check your draft</h3><ul class="gc-list"><li><label><input type="checkbox"><span>Each group picks an initial hypothesis to model.</span></label></li><li><label><input type="checkbox"><span>Groups talk about what goes in the model and why.</span></label></li><li><label><input type="checkbox"><span>I planned a share-out so groups learn from each other&#x27;s models.</span></label></li></ul><div class="gc-tools"><span>Helpful tools</span><a href="/support/models-and-modeling/">Models and modeling</a><a href="/support/share-out-sessions/">Share-out sessions</a><a href="/support/models-before-and-after/">Models before and after</a></div></aside>
 <section class="block">
 <p class="center">This concludes Stage 2 of planning your MBI Unit.</p>
 <p class="center">Let's move on to <a href="/template/stage-descriptions/negotiating-ideas-and-evidence-through-tasks/">Stage 3: Negotiating Ideas and Evidence Through Tasks</a>.</p>

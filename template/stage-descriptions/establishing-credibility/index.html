@@ -91,14 +91,10 @@ document.addEventListener('DOMContentLoaded', function () {
   var PAT = { hs: /^\s*High School/i, ms: /^\s*Middle School/i, es: /^\s*Elementary/i };
   function gradeOf(text) { for (var g in PAT) if (PAT[g].test(text || '')) return g; return null; }
   function track(name, params) { try { if (window.gtag) gtag('event', name, params || {}); } catch (e) {} }
+  // Example blocks are tagged with data-gg (hs, ms, es) when the page is built.
   var blocks = [];
-  // Example boxes: collapsible boxes and (on Stage 3) banded sections headed by a grade band.
-  document.querySelectorAll('.prose details.collapse').forEach(function (d) {
-    var s = d.querySelector(':scope > summary'), g = s && gradeOf(s.textContent);
-    if (g) { var b = d.closest('section.block') || d; b.setAttribute('data-gg', g); blocks.push({ el: b, det: d, g: g }); }
-  });
-  document.querySelectorAll('.prose section.block.band > h2').forEach(function (h) {
-    var g = gradeOf(h.textContent); if (g) { h.parentNode.setAttribute('data-gg', g); blocks.push({ el: h.parentNode, det: null, g: g }); }
+  document.querySelectorAll('.prose [data-gg]').forEach(function (el) {
+    blocks.push({ el: el, det: el.querySelector('details.collapse'), g: el.getAttribute('data-gg') });
   });
   var pickers = document.querySelectorAll('[data-gg-pick]');
   if (!document.querySelector('.gu-strip')) return;
@@ -133,8 +129,42 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   apply(get());
   if (hashTarget()) apply('all');
+  // Opening examples above the landing spot pushes it down the page, so go back to it.
+  if (location.hash) {
+    var lt = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (lt) {
+      var de = document.documentElement;
+      var go = function () { var sb = de.style.scrollBehavior; de.style.scrollBehavior = 'auto'; lt.scrollIntoView({ block: 'start' }); de.style.scrollBehavior = sb; };
+      go(); window.addEventListener('load', function () { go(); setTimeout(go, 60); setTimeout(go, 700); }, { once: true });
+    }
+  }
+  // Briefly highlight the part a link lands on (most visitors arrive from a heading in the Word template).
+  function land() {
+    var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!t) return;
+    var sec = t.closest('section') || t;
+    var gp = document.querySelector('.guide-parts'), sc = gp && (gp.className.match(/\bs[1-5]\b/) || [])[0];
+    sec.classList.remove('gg-landed'); void sec.offsetWidth; sec.classList.add('gg-landed');
+    if (sc && !sec.classList.contains(sc)) { sec.classList.add(sc); sec.setAttribute('data-gg-sc', sc); }
+    setTimeout(function () { sec.classList.remove('gg-landed'); var c = sec.getAttribute('data-gg-sc'); if (c) { sec.classList.remove(c); sec.removeAttribute('data-gg-sc'); } }, 2600);
+  }
+  land();
   window.addEventListener('hashchange', function () {
     if (hashTarget()) { apply('all'); var t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView(); }
+    land();
+  });
+  // "Check your draft" ticks are remembered in this browser only.
+  document.querySelectorAll('.guide-check').forEach(function (box) {
+    var k = 'mbi-check-' + box.getAttribute('data-part');
+    var saved = []; try { saved = JSON.parse(localStorage.getItem(k) || '[]'); } catch (e) {}
+    box.querySelectorAll('input[type=checkbox]').forEach(function (cb, i) {
+      cb.checked = saved.indexOf(i) > -1;
+      cb.addEventListener('change', function () {
+        var on = []; box.querySelectorAll('input[type=checkbox]').forEach(function (c, j) { if (c.checked) on.push(j); });
+        try { localStorage.setItem(k, JSON.stringify(on)); } catch (e) {}
+        if (cb.checked) track('guide_check', { part: box.getAttribute('data-part') });
+      });
+    });
   });
   // The floating switch appears once the strip at the top has scrolled away.
   var strip = document.querySelector('.gu-strip'), dock = document.querySelector('.gu-dock');
@@ -143,6 +173,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 });
 </script>
+<nav class="guide-parts s5" aria-label="Parts on this page"><span class="gp-k">Parts</span><a href="#h.3sy3bpkt13f9"><b>A</b>Final explanations</a><a href="#h.my7asmrhb6go"><b>B</b>Example explanation</a><a href="#h.fqqckpxe9yxj"><b>C</b>Peer review</a><a href="#h.ue95mmrki1sq"><b>D</b>Revise</a><a href="#h.tt8znqt3jpl7"><b>E</b>Rubric</a></nav>
 <section class="block"><div class="cols cols-3">
 <div class="col">
 <p><em>In the final stage, students argue for their ideas in writing to convince their peers and the teacher that their explanation of the anchoring phenomenon is scientifically valid. They do this through peer review and revision. Students engage in conversations with peers about the strengths and weaknesses of their arguments as they work to improve their final products. In this way, the revisions provide another opportunity for students to learn from one another as they consider and critique their peers’ explanations. </em></p>
@@ -181,20 +212,21 @@ document.addEventListener('DOMContentLoaded', function () {
 <p>Describe how you will facilitate and scaffold the writing of the evidence-based explanations. See below for examples.</p>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="hs">
 <details class="collapse"><summary>High School (Grades 9-12) and Middle School (Grades 6-8)</summary>
 <div class="collapse-body">
 <ul><li>If needed, describe the evidence-based explanation and provide an example of an explanation of another topic as an example. Point out the following: <ul><li>The first paragraph describes the phenomenon.</li><li>The explanation is a ‘why’ explanation and not a ‘how’ explanation.</li><li>Each important idea from our tasks (and described on the summary table) is used. ○ Each claim has supporting evidence taken from our tasks.</li></ul></li><li>Individual students will begin writing their final evidence-based explanation. Students will be given sentence stems to help guide their thinking and to make sure they are using evidence if needed. <ul><li>For example: “I learned _______ because in class we did _____ which showed that _____.</li></ul></li><li>Students will have all of the public records to reference and will have the remainder of class period to write their explanations.</li></ul>
 </div></details>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="es">
 <details class="collapse"><summary>Elementary School (Grades 3-5)</summary>
 <div class="collapse-body">
 <ul><li>After this group discussion, students communicate their explanations by developing an  argument for how the evidence collected supports the group’s explanation of how behavioral  and structural adaptations help increase the emperor penguins survival rates in Antarctica.</li><li>Provide sentence stems for students to aid in their construction of their argument. For  example, “I learned that <strong>the behavioral/structural adaptation of _______ helps the emperor penguin survive in extreme temperatures </strong>because in class we did  ______________ which helped me understand that ______________________. &quot;</li><li>Students will have access to all of the work that they completed during this Model-Based  Inquiry unit to use when constructing their argument and in communicating their findings.</li><li>For students who have academic accommodations, break the assignments in Days 9 and 10  into smaller pieces.</li><li>For students who need an extension, have them research and present examples of other  animals that have behavioral/structural adaptations to survive in their environment.</li></ul>
 </div></details>
 </section>
 
+<aside class="guide-check s5" data-part="h.3sy3bpkt13f9" aria-label="Check your draft: Part A"><p class="gc-k">Before you move on &middot; Part A</p><h3>Check your draft</h3><ul class="gc-list"><li><label><input type="checkbox"><span>Each student writes their own explanation.</span></label></li><li><label><input type="checkbox"><span>I planned scaffolds that point students to the Gotta Have Checklist and Summary Table.</span></label></li></ul><div class="gc-tools"><span>Helpful tools</span><a href="/support/explanation/">Explanation</a></div></aside>
 <section class="block band"><div class="cols cols-2 icon-last">
 <div class="col">
 <h2 id="h.my7asmrhb6go">Part B. Provide an Example Final Evidence-Based Explanation</h2>
@@ -208,7 +240,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <p>Provide a final evidence-based explanation at a level you would expect from your students at the end of the unit. The evidence-based explanation builds on the target explanation by including specific evidence from the tasks. See below for examples.</p>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="hs">
 <details class="collapse"><summary>High School (Grades 9-12)</summary>
 <div class="collapse-body">
 <p>Lyme disease is one of the fastest-growing infectious diseases in the US, and has spread to more and more places. Although infections mainly occur in summer, now it is reported even in winter months. Lyme disease usually causes symptoms such as a rash, fever, headache, and fatigue. But if it is not treated early, the infection can spread to your joints, heart, and nervous system creating long-term and chronic health problems.</p>
@@ -225,11 +257,11 @@ document.addEventListener('DOMContentLoaded', function () {
 </div></details>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="ms">
 <details class="collapse"><summary>Middle School (Grades 6-8)</summary>
 <div class="collapse-body">
 <p>The Colorado Plateau is a formation that covers parts of Colorado, Utah, Arizona, and New Mexico. This area has been uplifted over a mile in elevation. Canyons were formed throughout the entire plateau through weathering and erosion by wind and water. This is how the canyons formed. The exposed walls of these canyons help us understand the history of the earth. Different layers of rock in the walls represent different eras in geologic and biologic history of the earth. The canyons Bryce, Zion, and the Grand Canyon represent “stair steps” of the Grand Staircase of the Colorado Plateau. In the geologic timeline activity, we saw that the Grand Staircase shows geological history from 1.77 billion years ago to the present. This covers the time multicellular life has been around.</p>
-<p>Starting at the bottom of the Grand Staircase places us at the very bottom of the Grand Canyon. In the Build a Canyon activity, we saw that the Grand Canyon allows us to see back in time because it uncovered rock layers from when the Colorado Plateau was still part of the ocean. The Grand Canyon was formed by erosion of the Colorado River. We know from the principle of superposition that the lower rock layers are older than the newer ones layed on top. We saw this in the Who’s on First activity. This helps us date the rock layers and is called relative dating. Example layers include the Vishnu Schist, Bright Angel Shale, Kaibab Limestone, and the Coconino Sandstone.</p>
+<p>Starting at the bottom of the Grand Staircase places us at the very bottom of the Grand Canyon. In the Build a Canyon activity, we saw that the Grand Canyon allows us to see back in time because it uncovered rock layers from when the Colorado Plateau was still part of the ocean. The Grand Canyon was formed by erosion of the Colorado River. We know from the principle of superposition that the lower rock layers are older than the newer ones laid on top. We saw this in the Who’s on First activity. This helps us date the rock layers and is called relative dating. Example layers include the Vishnu Schist, Bright Angel Shale, Kaibab Limestone, and the Coconino Sandstone.</p>
 <p>The Build a Canyon activity showed us the ages, depositional environments, and common fossils of each layer. The oldest rock layer in the Grand Canyon is 1.7 billion years old. This is called the Vishnu Schist and it formed from cooling magma. No fossils are found in this layer because of the extreme heat and pressure during the rock formation. The Bright Angel Shale and the Kaibab Limestone layers are the next rock layers up. They were both formed at different times when the area was covered in a warm, shallow sea. The Bright Angel Shale is between 543 and 490 million years old and contains fossils of worm-like creatures and trilobites. The Kaibab Limestone is around 150 million years old and contains fossils of sponges, corals, fish and sharks. Next up is the Coconino Sandstone layer, which was formed during a period of desert landscape and is around 260 million years old. The fossils here include insects, spiders, and scorpions.</p>
 <p>The Grand Canyon has a lot of fossils in each layer. Some are index fossils that help us understand the geologic history of the Colorado Plateau because they are widespread, abundant, and limited in geologic time like we saw in the Who’s on First activity. There are different types of organisms found within the different rock layers. Some of these organisms were on land and some of them lived in water. This shows that there were different environments at different times that created these different rock layers. Since some fossils are different between the rock layers, we know that there must have been several extinctions throughout history.</p>
 <p>Further north is Zion Canyon. Zion Canyon was formed by river erosion. Zion shows the next few rock layers in geologic time. For example, the Moenkopi Formation is between 248 and 206 million years old. It contains layers of sandstone and limestone and has fossil footprints of reptiles and amphibians. This layer was formed by shallow seas. The Kayenta Formation is around 206 million years old and contains fossils of dinosaur tracks. The Kayenta Formation was formed by rivers and lakes.</p>
@@ -238,7 +270,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </div></details>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="es">
 <details class="collapse"><summary>Elementary School (Grades 3-5)</summary>
 <div class="collapse-body">
 <p>(This is optional for 3-5 grade students. They can do oral presentations with their models  instead)</p>
@@ -254,6 +286,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </div></details>
 </section>
 
+<aside class="guide-check s5" data-part="h.my7asmrhb6go" aria-label="Check your draft: Part B"><p class="gc-k">Before you move on &middot; Part B</p><h3>Check your draft</h3><ul class="gc-list"><li><label><input type="checkbox"><span>It is written at the level I expect from students at the end of the unit.</span></label></li><li><label><input type="checkbox"><span>It builds on my target explanation with specific evidence from the tasks.</span></label></li></ul><div class="gc-tools"><span>Helpful tools</span><a href="/support/explanation/">Explanation</a></div></aside>
 <section class="block band"><div class="cols cols-2 icon-last">
 <div class="col">
 <h2 id="h.fqqckpxe9yxj">Part C. Facilitate Peer Review</h2>
@@ -268,13 +301,14 @@ document.addEventListener('DOMContentLoaded', function () {
 <p>Describe how you will facilitate and scaffold the peer review process. See below for an example.</p>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="hs">
 <details class="collapse"><summary>High School (Grades 9-12), Middle School (Grades 6-8), and Elementary School (Grades 3-5)</summary>
 <div class="collapse-body">
 <ul><li>Ask each student to provide specific feedback to peers.</li><li>Provide explanation rubrics for each peer review and describe how to evaluate an explanation using it.</li><li>Coordinate students sharing written explanations and feedback. Pair students, provide 15 minutes to read and provide feedback, and meet to discuss each other’s work. Then move to the second pairing if time.</li></ul>
 </div></details>
 </section>
 
+<aside class="guide-check s5" data-part="h.fqqckpxe9yxj" aria-label="Check your draft: Part C"><p class="gc-k">Before you move on &middot; Part C</p><h3>Check your draft</h3><ul class="gc-list"><li><label><input type="checkbox"><span>Students give feedback using specific criteria.</span></label></li><li><label><input type="checkbox"><span>I planned how to support students in giving useful feedback.</span></label></li></ul><div class="gc-tools"><span>Helpful tools</span><a href="/support/peer-review/">Peer review</a></div></aside>
 <section class="block band">
 <h2 id="h.ue95mmrki1sq">Part D. Finalize Evidence-Based Explanations</h2>
 </section>
@@ -284,13 +318,14 @@ document.addEventListener('DOMContentLoaded', function () {
 <p>Describe how you will facilitate the students’ reflection on the peer review feedback and the revision of their written explanations. See below for an example.</p>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="hs">
 <details class="collapse"><summary>High School (Grades 9-12), Middle School (Grades 6-8), and Elementary School (Grades 3-5)</summary>
 <div class="collapse-body">
 <ul><li>Provide time for students to evaluate peer feedback and choose what to change in their second draft.</li><li>Prompt: Three things I plan to change are…</li><li>Students will have all of the public records to reference and will have the remainder of class period to work on a second draft of written explanation to turn in.</li></ul>
 </div></details>
 </section>
 
+<aside class="guide-check s5" data-part="h.ue95mmrki1sq" aria-label="Check your draft: Part D"><p class="gc-k">Before you move on &middot; Part D</p><h3>Check your draft</h3><ul class="gc-list"><li><label><input type="checkbox"><span>Students have time to read and reflect on the feedback they got.</span></label></li><li><label><input type="checkbox"><span>Students revise their explanations based on it.</span></label></li></ul><div class="gc-tools"><span>Helpful tools</span><a href="/support/peer-review/">Peer review</a></div></aside>
 <section class="block band"><div class="cols cols-2 icon-last">
 <div class="col">
 <h2 id="h.tt8znqt3jpl7">Part E. Evaluate the Final Evidence-Based Explanation</h2>
@@ -305,10 +340,11 @@ document.addEventListener('DOMContentLoaded', function () {
 </section>
 
 <section class="block">
-<div class="doc-embed"><iframe src="/assets/files/guides/mbi-rubric.pdf#view=FitH" title="Embedded document" loading="lazy"></iframe></div>
+<div class="doc-embed"><iframe src="/assets/files/guides/mbi-rubric.pdf#view=FitH" title="Embedded document"></iframe></div>
 <p class="doc-open"><a href="/assets/files/guides/mbi-rubric.pdf" target="_blank" rel="noopener">Open PDF <span aria-hidden="true">&#8599;</span></a></p>
 </section>
 
+<aside class="guide-check s5" data-part="h.tt8znqt3jpl7" aria-label="Check your draft: Part E"><p class="gc-k">Before you move on &middot; Part E</p><h3>Check your draft</h3><ul class="gc-list"><li><label><input type="checkbox"><span>My rubric fits the explanation I expect (Part B).</span></label></li><li><label><input type="checkbox"><span>Its criteria match the ideas and evidence on the Gotta Have Checklist.</span></label></li></ul><div class="gc-tools"><span>Helpful tools</span><a href="/support/assessing-mbi/">Assessing MBI</a></div></aside>
 <section class="block">
 <p class="center">This concludes the planning of your MBI Unit! Feel free to explore this website for additional ideas and resources.</p>
 </section>

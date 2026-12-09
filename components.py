@@ -330,14 +330,10 @@ document.addEventListener('DOMContentLoaded', function () {
   var PAT = { hs: /^\s*High School/i, ms: /^\s*Middle School/i, es: /^\s*Elementary/i };
   function gradeOf(text) { for (var g in PAT) if (PAT[g].test(text || '')) return g; return null; }
   function track(name, params) { try { if (window.gtag) gtag('event', name, params || {}); } catch (e) {} }
+  // Example blocks are tagged with data-gg (hs, ms, es) when the page is built.
   var blocks = [];
-  // Example boxes: collapsible boxes and (on Stage 3) banded sections headed by a grade band.
-  document.querySelectorAll('.prose details.collapse').forEach(function (d) {
-    var s = d.querySelector(':scope > summary'), g = s && gradeOf(s.textContent);
-    if (g) { var b = d.closest('section.block') || d; b.setAttribute('data-gg', g); blocks.push({ el: b, det: d, g: g }); }
-  });
-  document.querySelectorAll('.prose section.block.band > h2').forEach(function (h) {
-    var g = gradeOf(h.textContent); if (g) { h.parentNode.setAttribute('data-gg', g); blocks.push({ el: h.parentNode, det: null, g: g }); }
+  document.querySelectorAll('.prose [data-gg]').forEach(function (el) {
+    blocks.push({ el: el, det: el.querySelector('details.collapse'), g: el.getAttribute('data-gg') });
   });
   var pickers = document.querySelectorAll('[data-gg-pick]');
   if (!document.querySelector('.gu-strip')) return;
@@ -372,8 +368,42 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   apply(get());
   if (hashTarget()) apply('all');
+  // Opening examples above the landing spot pushes it down the page, so go back to it.
+  if (location.hash) {
+    var lt = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (lt) {
+      var de = document.documentElement;
+      var go = function () { var sb = de.style.scrollBehavior; de.style.scrollBehavior = 'auto'; lt.scrollIntoView({ block: 'start' }); de.style.scrollBehavior = sb; };
+      go(); window.addEventListener('load', function () { go(); setTimeout(go, 60); setTimeout(go, 700); }, { once: true });
+    }
+  }
+  // Briefly highlight the part a link lands on (most visitors arrive from a heading in the Word template).
+  function land() {
+    var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!t) return;
+    var sec = t.closest('section') || t;
+    var gp = document.querySelector('.guide-parts'), sc = gp && (gp.className.match(/\bs[1-5]\b/) || [])[0];
+    sec.classList.remove('gg-landed'); void sec.offsetWidth; sec.classList.add('gg-landed');
+    if (sc && !sec.classList.contains(sc)) { sec.classList.add(sc); sec.setAttribute('data-gg-sc', sc); }
+    setTimeout(function () { sec.classList.remove('gg-landed'); var c = sec.getAttribute('data-gg-sc'); if (c) { sec.classList.remove(c); sec.removeAttribute('data-gg-sc'); } }, 2600);
+  }
+  land();
   window.addEventListener('hashchange', function () {
     if (hashTarget()) { apply('all'); var t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView(); }
+    land();
+  });
+  // "Check your draft" ticks are remembered in this browser only.
+  document.querySelectorAll('.guide-check').forEach(function (box) {
+    var k = 'mbi-check-' + box.getAttribute('data-part');
+    var saved = []; try { saved = JSON.parse(localStorage.getItem(k) || '[]'); } catch (e) {}
+    box.querySelectorAll('input[type=checkbox]').forEach(function (cb, i) {
+      cb.checked = saved.indexOf(i) > -1;
+      cb.addEventListener('change', function () {
+        var on = []; box.querySelectorAll('input[type=checkbox]').forEach(function (c, j) { if (c.checked) on.push(j); });
+        try { localStorage.setItem(k, JSON.stringify(on)); } catch (e) {}
+        if (cb.checked) track('guide_check', { part: box.getAttribute('data-part') });
+      });
+    });
   });
   // The floating switch appears once the strip at the top has scrolled away.
   var strip = document.querySelector('.gu-strip'), dock = document.querySelector('.gu-dock');
@@ -412,6 +442,173 @@ def guide_units(full=False):
             '<div class="gu-foot"><p class="gu-status" aria-live="polite"></p>'
             '<button type="button" class="gu-all" data-gg-pick="all" aria-pressed="false">Show all three</button></div>'
             f'</section>{dock}{GUIDE_UNITS_JS}')
+
+
+# Template guide parts, keyed by the section anchor the Word template links to (never change these ids).
+# (letter, short label, "Check your draft" items, helpful tools as (label, href)).
+# The check items restate the guide's own instructions and the teaching-tool pages; Ron to review.
+AI = "/template/designing-with-ai/"
+GUIDE_PARTS = {
+    # Stage 1
+    "h.klrwkic0xfal": ("A", "Unpack the standards", [
+        "I named the DCIs and sub-DCIs from the NGSS chart for my grade band.",
+        "I noted the progression: what students met in the grade band before and what comes next.",
+        "My summary is in my own words and says why these are core ideas.",
+        "I listed the performance expectations the unit works toward."],
+        [("Unpacking the standards", "/support/unpacking-the-standards/")]),
+    "h.c4iuky4w1i2a": ("B", "Equity approaches", [
+        "I named specific community, cultural, and individual resources my students bring.",
+        "I described how students' experiences will come into the unit, not just that they will.",
+        "If I added a social justice connection, it is tied to the science and to something students could do."],
+        [("Equity and social justice", "/support/equity-social-justice/"),
+         ("Social justice connections", "/support/social-justice-connections/"),
+         ("AI prompt: find a social justice connection", AI + "#social-justice-connection")]),
+    "h.nij5owl4a984": ("C", "Anchoring phenomenon", [
+        "My phenomenon is one specific event, with a time and place, not a general topic.",
+        "Explaining it takes several science ideas from my DCIs, not just one.",
+        "There is data or evidence students can work with, firsthand or secondhand.",
+        "My resources list includes sources I can share with students.",
+        "My driving question is about this phenomenon, isn't easy to answer, and asks why or how."],
+        [("Phenomena ideas", "/units-phenomena/phenomena-ideas/"),
+         ("AI prompt: find a phenomenon", AI + "#find-a-phenomenon"),
+         ("AI prompt: refine your driving question", AI + "#refine-driving-question"),
+         ("Driving question makeover", "/template/driving-question-makeover/")]),
+    "h.l10dfx55yk4s": ("D", "Target explanation", [
+        "It explains why or how the event happened, not just what happened.",
+        "It shows how the science ideas work together to cause the event.",
+        "It is written at a level my students could reach by the end of the unit.",
+        "It answers my driving question."],
+        [("Explanation", "/support/explanation/"),
+         ("AI prompt: draft a target explanation", AI + "#target-explanation")]),
+    "h.rfb61oyn751k": ("E", "Example model", [
+        "It shows the system boundaries, the components, and the connections between them.",
+        "It shows the unseen mechanisms at work, not only what can be observed.",
+        "It has labels and text boxes.",
+        "It lines up with my target explanation in Part D."],
+        [("Models and modeling", "/support/models-and-modeling/")]),
+    "h.lq8v0akjs6yw": ("F", "Science ideas", [
+        "Every science idea comes from my target explanation and example model.",
+        "Each idea has at least one task, reading, video, simulation, or investigation."],
+        [("Identifying science ideas", "/support/identifying-science-ideas/")]),
+    # Stage 2
+    "h.i1m3h8nqyxsp": ("A", "Introduce the phenomenon", [
+        "My introduction leaves students curious to find out the answer.",
+        "I end by posing the driving question to frame the unit."],
+        [("Phenomena and driving questions", "/support/phenomena-and-driving-questions/")]),
+    "h.qso6n9b6196u": ("B", "Initial hypotheses", [
+        "Students share ideas and experiences with this or a related phenomenon.",
+        "Students' initial hypotheses go on a public record we will come back to."],
+        [("Student ideas as resources", "/support/student-ideas-as-resources/"),
+         ("Public records", "/support/public-records/")]),
+    "h.dcdcfm5ub3tw": ("C", "Initial models", [
+        "Each group picks an initial hypothesis to model.",
+        "Groups talk about what goes in the model and why.",
+        "I planned a share-out so groups learn from each other's models."],
+        [("Models and modeling", "/support/models-and-modeling/"),
+         ("Share-out sessions", "/support/share-out-sessions/"),
+         ("Models before and after", "/support/models-before-and-after/")]),
+    # Stage 3
+    "h.kp8aw6lfrp3i": ("A", "Task outline", [
+        "Each task names its target DCIs, SEPs, and CCCs.",
+        "Each task has the science ideas to reason with, a launch, the main task, and a summary table update.",
+        "I planned when groups will revisit and revise their models partway through."],
+        [("Purposeful tasks and lesson outlines", "/support/purposeful-tasks-and-lesson-outlines/")]),
+    "h.kh1t05c0i7tn": ("B", "Summary table", [
+        "There is a row for every task.",
+        "Each box is in full sentences, two at most.",
+        "Each row says how the task helps explain the phenomenon."],
+        [("Public records", "/support/public-records/")]),
+    # Stage 4
+    "h.s2rtqa9yt0sh": ("A", "Final models", [
+        "Groups revise their models using the final tasks and the evidence they collected.",
+        "We revisit the Initial Hypotheses List one last time."],
+        [("Models and modeling", "/support/models-and-modeling/"),
+         ("Models before and after", "/support/models-before-and-after/")]),
+    "h.o7gqeqfa4dgg": ("B", "Consensus discussion", [
+        "Groups share and critique each other's final models.",
+        "I planned how to bring the groups' explanations together into one class consensus."],
+        [("Facilitating productive discussions", "/support/facilitating-productive-discussions/"),
+         ("Share-out sessions", "/support/share-out-sessions/")]),
+    "h.o8t8o3o0iwgx": ("C", "Gotta Have Checklist", [
+        "It lists the ideas and facts a complete explanation must have.",
+        "Each item is tied to evidence from the tasks.",
+        "The class builds it together."],
+        [("Public records", "/support/public-records/")]),
+    # Stage 5
+    "h.3sy3bpkt13f9": ("A", "Final explanations", [
+        "Each student writes their own explanation.",
+        "I planned scaffolds that point students to the Gotta Have Checklist and Summary Table."],
+        [("Explanation", "/support/explanation/")]),
+    "h.my7asmrhb6go": ("B", "Example explanation", [
+        "It is written at the level I expect from students at the end of the unit.",
+        "It builds on my target explanation with specific evidence from the tasks."],
+        [("Explanation", "/support/explanation/")]),
+    "h.fqqckpxe9yxj": ("C", "Peer review", [
+        "Students give feedback using specific criteria.",
+        "I planned how to support students in giving useful feedback."],
+        [("Peer review", "/support/peer-review/")]),
+    "h.ue95mmrki1sq": ("D", "Revise", [
+        "Students have time to read and reflect on the feedback they got.",
+        "Students revise their explanations based on it."],
+        [("Peer review", "/support/peer-review/")]),
+    "h.tt8znqt3jpl7": ("E", "Rubric", [
+        "My rubric fits the explanation I expect (Part B).",
+        "Its criteria match the ideas and evidence on the Gotta Have Checklist."],
+        [("Assessing MBI", "/support/assessing-mbi/")]),
+}
+
+_GRADE_PAT = (("hs", "High School"), ("ms", "Middle School"), ("es", "Elementary"))
+
+
+def _grade(text):
+    for g, w in _GRADE_PAT:
+        if text.lstrip().startswith(w):
+            return g
+    return None
+
+
+def guide_enhance(body, n):
+    """Template guide stage pages: tag example blocks by grade band, add the Parts jump row,
+    and close each part with a 'Check your draft' box. Ids and anchors are left untouched."""
+    # Tag each banded example block with its grade band.
+    out, pos = [], 0
+    for m in re.finditer(r'<section class="block band">', body):
+        rest = body[m.end():m.end() + 400]
+        s = re.match(r'\s*<details class="collapse"><summary>([^<]*)', rest) or re.match(r'\s*<h2 id="h\.[^"]*">([^<]*)', rest)
+        g = _grade(s.group(1)) if s else None
+        if g:
+            out.append(body[pos:m.start()] + f'<section class="block band" data-gg="{g}">')
+            pos = m.end()
+    body = "".join(out) + body[pos:]
+    # Find the parts on this page, in order.
+    heads = [(body.rfind('<section', 0, m.start()), m.group(1))
+             for m in re.finditer(r'<h2 id="([^"]+)"', body) if m.group(1) in GUIDE_PARTS]
+    if not heads:
+        return body
+    # Check boxes go just before the next part (or at the end of the page).
+    for i in range(len(heads) - 1, -1, -1):
+        pid = heads[i][1]
+        letter, short, checks, tools = GUIDE_PARTS[pid]
+        end = heads[i + 1][0] if i + 1 < len(heads) else len(body)
+        if i + 1 == len(heads):
+            # keep the "This concludes Stage N" note after the last box
+            k = body.rfind('<section class="block"', heads[i][0])
+            tail = body[k:] if k > -1 and "This concludes" in body[k:] else ""
+            if tail:
+                end = k
+        lis = "".join(f'<li><label><input type="checkbox"><span>{e(c)}</span></label></li>' for c in checks)
+        tl = "".join(f'<a href="{h}">{e(t)}</a>' for t, h in tools)
+        box = (f'<aside class="guide-check s{n}" data-part="{pid}" aria-label="Check your draft: Part {letter}">'
+               f'<p class="gc-k">Before you move on &middot; Part {letter}</p><h3>Check your draft</h3>'
+               f'<ul class="gc-list">{lis}</ul>'
+               + (f'<div class="gc-tools"><span>Helpful tools</span>{tl}</div>' if tools else '')
+               + '</aside>\n')
+        body = body[:end] + box + body[end:]
+    # Load the few guide images up front, so a link deep into the page isn't pushed down as they arrive.
+    body = body.replace(' loading="lazy"', '')
+    chips = "".join(f'<a href="#{pid}"><b>{GUIDE_PARTS[pid][0]}</b>{e(GUIDE_PARTS[pid][1])}</a>' for _, pid in heads)
+    nav = f'<nav class="guide-parts s{n}" aria-label="Parts on this page"><span class="gp-k">Parts</span>{chips}</nav>\n'
+    return nav + body
 
 
 def guide_tools(n):

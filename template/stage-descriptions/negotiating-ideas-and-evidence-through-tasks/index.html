@@ -91,14 +91,10 @@ document.addEventListener('DOMContentLoaded', function () {
   var PAT = { hs: /^\s*High School/i, ms: /^\s*Middle School/i, es: /^\s*Elementary/i };
   function gradeOf(text) { for (var g in PAT) if (PAT[g].test(text || '')) return g; return null; }
   function track(name, params) { try { if (window.gtag) gtag('event', name, params || {}); } catch (e) {} }
+  // Example blocks are tagged with data-gg (hs, ms, es) when the page is built.
   var blocks = [];
-  // Example boxes: collapsible boxes and (on Stage 3) banded sections headed by a grade band.
-  document.querySelectorAll('.prose details.collapse').forEach(function (d) {
-    var s = d.querySelector(':scope > summary'), g = s && gradeOf(s.textContent);
-    if (g) { var b = d.closest('section.block') || d; b.setAttribute('data-gg', g); blocks.push({ el: b, det: d, g: g }); }
-  });
-  document.querySelectorAll('.prose section.block.band > h2').forEach(function (h) {
-    var g = gradeOf(h.textContent); if (g) { h.parentNode.setAttribute('data-gg', g); blocks.push({ el: h.parentNode, det: null, g: g }); }
+  document.querySelectorAll('.prose [data-gg]').forEach(function (el) {
+    blocks.push({ el: el, det: el.querySelector('details.collapse'), g: el.getAttribute('data-gg') });
   });
   var pickers = document.querySelectorAll('[data-gg-pick]');
   if (!document.querySelector('.gu-strip')) return;
@@ -133,8 +129,42 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   apply(get());
   if (hashTarget()) apply('all');
+  // Opening examples above the landing spot pushes it down the page, so go back to it.
+  if (location.hash) {
+    var lt = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (lt) {
+      var de = document.documentElement;
+      var go = function () { var sb = de.style.scrollBehavior; de.style.scrollBehavior = 'auto'; lt.scrollIntoView({ block: 'start' }); de.style.scrollBehavior = sb; };
+      go(); window.addEventListener('load', function () { go(); setTimeout(go, 60); setTimeout(go, 700); }, { once: true });
+    }
+  }
+  // Briefly highlight the part a link lands on (most visitors arrive from a heading in the Word template).
+  function land() {
+    var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!t) return;
+    var sec = t.closest('section') || t;
+    var gp = document.querySelector('.guide-parts'), sc = gp && (gp.className.match(/\bs[1-5]\b/) || [])[0];
+    sec.classList.remove('gg-landed'); void sec.offsetWidth; sec.classList.add('gg-landed');
+    if (sc && !sec.classList.contains(sc)) { sec.classList.add(sc); sec.setAttribute('data-gg-sc', sc); }
+    setTimeout(function () { sec.classList.remove('gg-landed'); var c = sec.getAttribute('data-gg-sc'); if (c) { sec.classList.remove(c); sec.removeAttribute('data-gg-sc'); } }, 2600);
+  }
+  land();
   window.addEventListener('hashchange', function () {
     if (hashTarget()) { apply('all'); var t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView(); }
+    land();
+  });
+  // "Check your draft" ticks are remembered in this browser only.
+  document.querySelectorAll('.guide-check').forEach(function (box) {
+    var k = 'mbi-check-' + box.getAttribute('data-part');
+    var saved = []; try { saved = JSON.parse(localStorage.getItem(k) || '[]'); } catch (e) {}
+    box.querySelectorAll('input[type=checkbox]').forEach(function (cb, i) {
+      cb.checked = saved.indexOf(i) > -1;
+      cb.addEventListener('change', function () {
+        var on = []; box.querySelectorAll('input[type=checkbox]').forEach(function (c, j) { if (c.checked) on.push(j); });
+        try { localStorage.setItem(k, JSON.stringify(on)); } catch (e) {}
+        if (cb.checked) track('guide_check', { part: box.getAttribute('data-part') });
+      });
+    });
   });
   // The floating switch appears once the strip at the top has scrolled away.
   var strip = document.querySelector('.gu-strip'), dock = document.querySelector('.gu-dock');
@@ -143,6 +173,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 });
 </script>
+<nav class="guide-parts s3" aria-label="Parts on this page"><span class="gp-k">Parts</span><a href="#h.kp8aw6lfrp3i"><b>A</b>Task outline</a><a href="#h.kh1t05c0i7tn"><b>B</b>Summary table</a></nav>
 <section class="block"><div class="cols cols-3">
 <div class="col">
 <p><em>The goal of the third stage is to support the students' on-going changes in thinking by providing learning experiences that help coordinate their ideas with powerful ideas in science to build a scientific explanation of the anchoring phenomenon. This involves designing or adapting a number of purposeful tasks, coordinated with the important science ideas identified earlier, and the construction and use of public records such as a Summary Table to help keep track of ideas over time. Important in this stage is the revision and testing of the students' models. This stage makes up the majority of the unit as the class works to develop their explanations of the phenomenon through engagement in the practices of science. </em></p>
@@ -178,10 +209,10 @@ document.addEventListener('DOMContentLoaded', function () {
 </div></section>
 
 <section class="block">
-<p>Provide the outline of each purposeful task that includes the introduction or highlighting of science ideas to reason with, the task launch, the procedures for the main task, and how the summary table will be updated. Each task may take one or more days. For each task, identify target Disciplinary Core Ideas (DCIs), Science and Engineering Practices (SEPs), and Crosscutting Concepts (CCCs) that will guide student sensemaking in that task. Also include an outline of how you will facilitate the mid-unit model revision. The followings are examples:</p>
+<p>Provide the outline of each purposeful task that includes the introduction or highlighting of science ideas to reason with, the task launch, the procedures for the main task, and how the summary table will be updated. Each task may take one or more days. For each task, identify target Disciplinary Core Ideas (DCIs), Science and Engineering Practices (SEPs), and Crosscutting Concepts (CCCs) that will guide student sensemaking in that task. Also include an outline of how you will facilitate the mid-unit model revision. The following are examples:</p>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="hs">
 <h2 id="h.vdt3qqrkmkv">High School (Grades 9-12)</h2>
 <div class="embed-html">
 <style>
@@ -284,7 +315,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </div>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="ms">
 <h2 id="h.hpxgj03m5yek">Middle School (Grades 6-8)</h2>
 <div class="embed-html">
 <style>
@@ -475,7 +506,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </div>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="es">
 <h2 id="h.b4rff0vsqllj">Elementary School (Grades 3-5)</h2>
 <div class="embed-html">
 <style>
@@ -633,6 +664,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </div>
 </section>
 
+<aside class="guide-check s3" data-part="h.kp8aw6lfrp3i" aria-label="Check your draft: Part A"><p class="gc-k">Before you move on &middot; Part A</p><h3>Check your draft</h3><ul class="gc-list"><li><label><input type="checkbox"><span>Each task names its target DCIs, SEPs, and CCCs.</span></label></li><li><label><input type="checkbox"><span>Each task has the science ideas to reason with, a launch, the main task, and a summary table update.</span></label></li><li><label><input type="checkbox"><span>I planned when groups will revisit and revise their models partway through.</span></label></li></ul><div class="gc-tools"><span>Helpful tools</span><a href="/support/purposeful-tasks-and-lesson-outlines/">Purposeful tasks and lesson outlines</a></div></aside>
 <section class="block band"><div class="cols cols-2 icon-last">
 <div class="col">
 <h2 id="h.kh1t05c0i7tn">Part B. Draft Summary Table</h2>
@@ -647,7 +679,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <p>Construct a draft Summary Table that includes each task, the intended understandings from the task, and how the task helps develop an explanation for the anchoring phenomenon. We suggest that responses are written as full sentences and no more than two sentences are included in each box. Adapt the table based on the number of tasks in the unit. While the goal is for students to come to consensus statements to be included on the table, having already thought through possible responses will make facilitating the discussion easier. The following are examples:</p>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="hs">
 <h2 id="h.vmc75yp7jv1o">High School (Grades 9-12)</h2>
 <div class="embed-html">
 <style>
@@ -789,7 +821,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </div>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="ms">
 <h2 id="h.vdwron3kv20">Middle School (Grades 6-8)</h2>
 <div class="embed-html">
 <style>
@@ -869,7 +901,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </div>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="es">
 <h2 id="h.1rlazcx7d7iz">Elementary School (Grades 3-5)</h2>
 <div class="embed-html">
 <style>
@@ -948,6 +980,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </div>
 </section>
 
+<aside class="guide-check s3" data-part="h.kh1t05c0i7tn" aria-label="Check your draft: Part B"><p class="gc-k">Before you move on &middot; Part B</p><h3>Check your draft</h3><ul class="gc-list"><li><label><input type="checkbox"><span>There is a row for every task.</span></label></li><li><label><input type="checkbox"><span>Each box is in full sentences, two at most.</span></label></li><li><label><input type="checkbox"><span>Each row says how the task helps explain the phenomenon.</span></label></li></ul><div class="gc-tools"><span>Helpful tools</span><a href="/support/public-records/">Public records</a></div></aside>
 <section class="block">
 <p class="center">This concludes Stage 3 of planning your MBI Unit.</p>
 <p class="center">Let's move on to <a href="/template/stage-descriptions/building-consensus/">Stage 4: Building Consensus</a>.</p>

@@ -217,7 +217,8 @@ def build_page(path, section_name, section_url, pages):
               + (f'{sep}<a href="/template/stage-descriptions/">Template guide</a>' if stage else "")
               + '</nav>')
     if stage:
-        body = (components.guide_top(stage) + "\n" + components.guide_units() + "\n" + body
+        body = (components.guide_top(stage) + "\n" + components.guide_units() + "\n"
+                + components.guide_enhance(body, stage)
                 + "\n" + components.guide_tools(stage))
     hero = (f'<header class="page-hero{f" stage-hero s{stage}" if stage else ""}"><div class="wrap">{crumbs}'
             f'<p class="eyebrow">{esc(kicker)}</p><h1>{esc(title)}</h1>{sub}</div></header>')

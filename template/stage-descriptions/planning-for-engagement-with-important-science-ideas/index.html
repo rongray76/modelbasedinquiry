@@ -91,14 +91,10 @@ document.addEventListener('DOMContentLoaded', function () {
   var PAT = { hs: /^\s*High School/i, ms: /^\s*Middle School/i, es: /^\s*Elementary/i };
   function gradeOf(text) { for (var g in PAT) if (PAT[g].test(text || '')) return g; return null; }
   function track(name, params) { try { if (window.gtag) gtag('event', name, params || {}); } catch (e) {} }
+  // Example blocks are tagged with data-gg (hs, ms, es) when the page is built.
   var blocks = [];
-  // Example boxes: collapsible boxes and (on Stage 3) banded sections headed by a grade band.
-  document.querySelectorAll('.prose details.collapse').forEach(function (d) {
-    var s = d.querySelector(':scope > summary'), g = s && gradeOf(s.textContent);
-    if (g) { var b = d.closest('section.block') || d; b.setAttribute('data-gg', g); blocks.push({ el: b, det: d, g: g }); }
-  });
-  document.querySelectorAll('.prose section.block.band > h2').forEach(function (h) {
-    var g = gradeOf(h.textContent); if (g) { h.parentNode.setAttribute('data-gg', g); blocks.push({ el: h.parentNode, det: null, g: g }); }
+  document.querySelectorAll('.prose [data-gg]').forEach(function (el) {
+    blocks.push({ el: el, det: el.querySelector('details.collapse'), g: el.getAttribute('data-gg') });
   });
   var pickers = document.querySelectorAll('[data-gg-pick]');
   if (!document.querySelector('.gu-strip')) return;
@@ -133,8 +129,42 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   apply(get());
   if (hashTarget()) apply('all');
+  // Opening examples above the landing spot pushes it down the page, so go back to it.
+  if (location.hash) {
+    var lt = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (lt) {
+      var de = document.documentElement;
+      var go = function () { var sb = de.style.scrollBehavior; de.style.scrollBehavior = 'auto'; lt.scrollIntoView({ block: 'start' }); de.style.scrollBehavior = sb; };
+      go(); window.addEventListener('load', function () { go(); setTimeout(go, 60); setTimeout(go, 700); }, { once: true });
+    }
+  }
+  // Briefly highlight the part a link lands on (most visitors arrive from a heading in the Word template).
+  function land() {
+    var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!t) return;
+    var sec = t.closest('section') || t;
+    var gp = document.querySelector('.guide-parts'), sc = gp && (gp.className.match(/\bs[1-5]\b/) || [])[0];
+    sec.classList.remove('gg-landed'); void sec.offsetWidth; sec.classList.add('gg-landed');
+    if (sc && !sec.classList.contains(sc)) { sec.classList.add(sc); sec.setAttribute('data-gg-sc', sc); }
+    setTimeout(function () { sec.classList.remove('gg-landed'); var c = sec.getAttribute('data-gg-sc'); if (c) { sec.classList.remove(c); sec.removeAttribute('data-gg-sc'); } }, 2600);
+  }
+  land();
   window.addEventListener('hashchange', function () {
     if (hashTarget()) { apply('all'); var t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView(); }
+    land();
+  });
+  // "Check your draft" ticks are remembered in this browser only.
+  document.querySelectorAll('.guide-check').forEach(function (box) {
+    var k = 'mbi-check-' + box.getAttribute('data-part');
+    var saved = []; try { saved = JSON.parse(localStorage.getItem(k) || '[]'); } catch (e) {}
+    box.querySelectorAll('input[type=checkbox]').forEach(function (cb, i) {
+      cb.checked = saved.indexOf(i) > -1;
+      cb.addEventListener('change', function () {
+        var on = []; box.querySelectorAll('input[type=checkbox]').forEach(function (c, j) { if (c.checked) on.push(j); });
+        try { localStorage.setItem(k, JSON.stringify(on)); } catch (e) {}
+        if (cb.checked) track('guide_check', { part: box.getAttribute('data-part') });
+      });
+    });
   });
   // The floating switch appears once the strip at the top has scrolled away.
   var strip = document.querySelector('.gu-strip'), dock = document.querySelector('.gu-dock');
@@ -143,6 +173,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 });
 </script>
+<nav class="guide-parts s1" aria-label="Parts on this page"><span class="gp-k">Parts</span><a href="#h.klrwkic0xfal"><b>A</b>Unpack the standards</a><a href="#h.c4iuky4w1i2a"><b>B</b>Equity approaches</a><a href="#h.nij5owl4a984"><b>C</b>Anchoring phenomenon</a><a href="#h.l10dfx55yk4s"><b>D</b>Target explanation</a><a href="#h.rfb61oyn751k"><b>E</b>Example model</a><a href="#h.lq8v0akjs6yw"><b>F</b>Science ideas</a></nav>
 <section class="block"><div class="cols cols-3">
 <div class="col">
 <p><em>This first stage of MBI focuses on doing the intellectually rigorous work of unpacking standards, developing an anchoring phenomenon and driving question, and identifying the important science ideas students will need to build a scientific explanation of the phenomenon. In addition, we plan &quot;with the end in mind&quot; by constructing a draft model and target explanation to use as learning targets throughout the unit. </em></p>
@@ -171,7 +202,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <p>Use the <a href="https://www.nextgenscience.org/sites/default/files/Handout%2004%20-%20NSTA%20DCIs%20Matrix.pdf" target="_blank" rel="noopener">NGSS Disciplinary Core Ideas (DCI) chart</a> to identify the DCIs and applicable sub-DCIs for your subject and academic level.  Below are examples of DCIs across different grade levels:</p>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="hs">
 <details class="collapse"><summary>High School (Grades 9-12)</summary>
 <div class="collapse-body">
 <p><strong>HS-LS2: Ecosystems: Interactions, Energy, and Dynamics</strong></p>
@@ -180,7 +211,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </div></details>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="ms">
 <details class="collapse"><summary>Middle School (Grades 6-8)</summary>
 <div class="collapse-body">
 <p><strong>MS-ESS1.C: The History of Planet Earth</strong></p>
@@ -188,7 +219,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </div></details>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="es">
 <details class="collapse"><summary>Elementary School (Grades 3-5)</summary>
 <div class="collapse-body">
 <p><strong>LS4: Biological Evolution: Unity and Diversity</strong></p>
@@ -202,7 +233,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <p>Identify the <a href="https://www.nextgenscience.org/sites/default/files/Handout%2004%20-%20NSTA%20DCIs%20Matrix.pdf" target="_blank" rel="noopener">DCI grade band progressions</a> for each of your DCIs. These will serve as resources for helping you draw on past student learning to connect to current learning and help you understand how this will be useful for future learning. In other words, what does the progression say about your DCI(s) in the grade bands just before and after your grade band? Continuing with the previous examples:</p>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="hs">
 <details class="collapse"><summary>High School (Grades 9-12)</summary>
 <div class="collapse-body">
 <p><strong>Previous Grade Band (if applicable):</strong></p>
@@ -220,7 +251,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </div></details>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="ms">
 <details class="collapse"><summary>Middle School (Grades 6-8)</summary>
 <div class="collapse-body">
 <p><strong>Previous Grade Band (if applicable):</strong></p>
@@ -238,7 +269,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </div></details>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="es">
 <details class="collapse"><summary>Elementary School (Grades 3-5)</summary>
 <div class="collapse-body">
 <p><strong>Previous Grade Band (if applicable):</strong></p>
@@ -261,21 +292,21 @@ document.addEventListener('DOMContentLoaded', function () {
 <p>Summarize the disciplinary core ideas. Using the available resources, write a brief summary in your own words that describes why these are core ideas in science, along with the individual pieces of the core ideas that are most important for students to understand. Continuing with the previous examples:</p>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="hs">
 <details class="collapse"><summary>High School (Grades 9-12)</summary>
 <div class="collapse-body">
-<p>There exists an intricate web of consequential interactions that happen within ecosystems. When conditions like climate and land use, as two examples, remail relatively stable, populations sizes and habitats within ecosystems and their interactions are more predictable. However, when conditions change, especially abruptly in relatively short periods of time, more unpredictable interactions occur that have implications for populations (i.e., both human and more than) within the ecosystem.</p>
+<p>There exists an intricate web of consequential interactions that happen within ecosystems. When conditions like climate and land use, as two examples, remain relatively stable, population sizes and habitats within ecosystems and their interactions are more predictable. However, when conditions change, especially abruptly in relatively short periods of time, more unpredictable interactions occur that have implications for populations (i.e., both human and more than) within the ecosystem.</p>
 </div></details>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="ms">
 <details class="collapse"><summary>Middle School (Grades 6-8)</summary>
 <div class="collapse-body">
 <p>Understanding geologic time is a core idea in science that has deep connections to other areas of geology (e.g., plate tectonics), biology (e.g., evolution), and astronomy (e.g., planetary science). The topic, however, is challenging for students to understand because of the enormous timescale of the Earth. Therefore, students need to make sense of the 4.6 billion year history of Earth as well as the history of life on Earth. This requires an understanding of the depositional environments that create rock strata for us to read, relative dating ideas such as the principle of superposition and the use of index fossils, and absolute dating techniques such as radiometric dating. Taken together, these topics provide students not only an understanding of the history of the Earth, but an understanding of how we have pieced this history together with multiple forms of evidence.</p>
 </div></details>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="es">
 <details class="collapse"><summary>Elementary School (Grades 3-5)</summary>
 <div class="collapse-body">
 <p>At the upper elementary level, Grades 3-5 students are expected to understand that offspring look  similar to their parents because they share genetic information. This information is important  because it will later be used toward understanding what genetic information specifies about our traits.  Students in this grade band are also expected to notice, but not explain, the effects of environments  on traits. Many behaviors of animals have both genetic and learned components. Students in Grades  3-5 should be able to attend to and notice important aspects of genetic phenomena such as  environmental effects.</p>
@@ -288,7 +319,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <p>Using the previous examples:</p>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="hs">
 <details class="collapse"><summary>High School (Grades 9-12)</summary>
 <div class="collapse-body">
 <p><strong>HS-LS2-1.</strong></p>
@@ -300,7 +331,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </div></details>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="ms">
 <details class="collapse"><summary>Middle School (Grades 6-8)</summary>
 <div class="collapse-body">
 <p><strong>MS-ESS1-4</strong></p>
@@ -308,7 +339,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </div></details>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="es">
 <details class="collapse"><summary>Elementary School (Grades 3-5)</summary>
 <div class="collapse-body">
 <p><strong>3-LS4-2</strong></p>
@@ -316,6 +347,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </div></details>
 </section>
 
+<aside class="guide-check s1" data-part="h.klrwkic0xfal" aria-label="Check your draft: Part A"><p class="gc-k">Before you move on &middot; Part A</p><h3>Check your draft</h3><ul class="gc-list"><li><label><input type="checkbox"><span>I named the DCIs and sub-DCIs from the NGSS chart for my grade band.</span></label></li><li><label><input type="checkbox"><span>I noted the progression: what students met in the grade band before and what comes next.</span></label></li><li><label><input type="checkbox"><span>My summary is in my own words and says why these are core ideas.</span></label></li><li><label><input type="checkbox"><span>I listed the performance expectations the unit works toward.</span></label></li></ul><div class="gc-tools"><span>Helpful tools</span><a href="/support/unpacking-the-standards/">Unpacking the standards</a></div></aside>
 <section class="block band"><div class="cols cols-2 icon-last">
 <div class="col">
 <h2 id="h.c4iuky4w1i2a">Part B. Equity Approaches</h2>
@@ -331,21 +363,21 @@ document.addEventListener('DOMContentLoaded', function () {
 <p>Describe how your unit will draw on and celebrate the strengths, knowledge, and experiences that your students bring from their communities and cultures. You might consider partnering with local organizations (e.g., museums, libraries, parks), inviting guest speakers, or incorporating multicultural texts and resources. You could also integrate other ways of knowing—such as indigenous knowledge systems or lived experiences—by selecting a phenomenon that makes space for multiple perspectives. Where possible, plan for student-led activities that highlight diverse traditions, languages, or histories.</p>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="hs">
 <details class="collapse"><summary>High School (Grades 9-12)</summary>
 <div class="collapse-body">
 <p>This unit centers students’ community knowledge and lived experiences by engaging them in exploring how Lyme disease intersects with climate, ecology, and social systems they may already be connected to—such as local parks, outdoor work, or family health narratives. Students begin by sharing their experiences with ticks, illness, or outdoor activities, anchoring the unit in familiar and personal contexts. As they investigate the rise and spread of Lyme disease, they are invited to consider how their own communities might be affected differently based on occupation, healthcare access, or environmental exposure. Through discussions, storytelling, and analysis of real-world data, students’ cultural knowledge, linguistic backgrounds, and awareness of health disparities become vital resources for understanding both ecological patterns and social inequities.</p>
 </div></details>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="ms">
 <details class="collapse"><summary>Middle School (Grades 6-8)</summary>
 <div class="collapse-body">
 <p>This unit centers students’ cultural and community resources by connecting the geologic history of the Colorado Plateau to students’ lived experiences and local environments. Many local students may have personal or family connections to the Grand Canyon or nearby landscapes, and the unit begins by inviting them to share stories, photos, or memories of these places. We will also incorporate Indigenous perspectives—such as oral histories and traditional ecological knowledge—through guest speakers or curated media, especially from tribal communities connected to the Colorado Plateau. These perspectives offer complementary ways of understanding land and time. Throughout the unit, students will engage in place-based learning activities that value their identities, languages, and knowledge systems as central to making sense of Earth’s deep history.</p>
 </div></details>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="es">
 <details class="collapse"><summary>Elementary School (Grades 3-5)</summary>
 <div class="collapse-body">
 <p>This unit draws on students’ cultural knowledge, creativity, and experiences with animals and survival to make science personally meaningful and inclusive. Students begin by sharing what they know about animals that live in extreme environments, building on family stories, books, or documentaries they’ve encountered. The unit supports multiple ways of expressing ideas—through drawing, storytelling, and collaborative modeling—which allows all students, including emergent multilingual learners and those with diverse learning needs, to contribute meaningfully. Activities invite students to compare how animals in their own regions adapt to their environments, encouraging them to bring their home languages and knowledge into classroom discussions. Throughout, the unit celebrates students’ ideas and identities as essential resources for understanding how emperor penguins thrive in harsh conditions.</p>
@@ -358,14 +390,14 @@ document.addEventListener('DOMContentLoaded', function () {
 <div class="guide-sj"><p class="gsj-h">Adding a social justice connection? (JuST framework)</p><p class="gsj-goal">JuST 1: Planning toward a meaningful purpose that centers justice</p><ul><li>Collaborate with community: talk your phenomenon ideas over with a few parents, colleagues, community members, and students.</li><li>Interrogate the role of power and justice: who benefits from the phenomenon, who is harmed, and whose voices have been heard?</li><li>Plan for students to take action with science: decide early what students will make and who they will share it with.</li><li>Write the justice into the driving question (Part C), the target explanation (Part D), and the list of important ideas (Part F).</li></ul><p class="gsj-more"><a href="/units-phenomena/phenomena-ideas/?focus=justice">Phenomena with a social justice connection</a> &middot; <a href="/support/social-justice-connections/#stage-1">More ideas for this stage</a> &middot; <a href="/support/equity-social-justice/#just-framework">About the JuST framework</a></p></div>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="hs">
 <details class="collapse"><summary>High School (Grades 9-12)</summary>
 <div class="collapse-body">
 <p>In the United States, the incidence of Lyme disease is considered to be disproportionately high among Whites because of risk exposure. However,  the CDC points out that Hispanics are at a greater risk of contracting Lyme Disease due to occupational exposure, which is not reflected in the CDC surveillance numbers. Meanwhile, a UCLA study found that approximately 34% of Black patients had later-stage neurological complications when they were diagnosed, compared with 9% of White patients. Reasons that the surveillance numbers may underreport the true incidence among some racial and ethnic groups include inadequate healthcare access, language barriers, and lack of awareness. Study also suggests that many physicians may not have the knowledge or training to properly recognize how Lyme disease appears on dark skin, which could cause both underdiagnosis and delays in diagnosis.</p>
 </div></details>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="ms">
 <details class="collapse"><summary>Middle School (Grades 6-8)</summary>
 <div class="collapse-body">
 <p><em>The Grand Staircase unit we've been working with does not include connections to social justice issues, so below is an example from the middle school Baking Cookies unit , which looks at the &quot;physics and inequities of a warming world.&quot; </em></p>
@@ -377,6 +409,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <p>NOTE: We believe that engaging in different equity approaches at different times is essential for supporting students in navigating the current educational system and society. In connection to Approach #4, we believe that students and society will benefit if we can identify at least one or two units throughout the year where Approach #4 can be elevated as a central aim of instructional units, so that students see science as part of social justice movements that support their dreaming of and involvement in creating more just and thriving futures.</p>
 </section>
 
+<aside class="guide-check s1" data-part="h.c4iuky4w1i2a" aria-label="Check your draft: Part B"><p class="gc-k">Before you move on &middot; Part B</p><h3>Check your draft</h3><ul class="gc-list"><li><label><input type="checkbox"><span>I named specific community, cultural, and individual resources my students bring.</span></label></li><li><label><input type="checkbox"><span>I described how students&#x27; experiences will come into the unit, not just that they will.</span></label></li><li><label><input type="checkbox"><span>If I added a social justice connection, it is tied to the science and to something students could do.</span></label></li></ul><div class="gc-tools"><span>Helpful tools</span><a href="/support/equity-social-justice/">Equity and social justice</a><a href="/support/social-justice-connections/">Social justice connections</a><a href="/template/designing-with-ai/#social-justice-connection">AI prompt: find a social justice connection</a></div></aside>
 <section class="block band"><div class="cols cols-2 icon-last">
 <div class="col">
 <h2 id="h.nij5owl4a984">Part C. Identify a Scientifically Rich, Complex Anchoring Phenomenon</h2>
@@ -388,13 +421,13 @@ document.addEventListener('DOMContentLoaded', function () {
 </div></section>
 
 <section class="block">
-<h4>Step 1: Describe a Scientifically Rich, Complex Phenomena</h4>
-<p>Using the following guidelines, describe in one paragraph a scientifically rich, complex phenomena that will require students to use multiple science ideas that are central to the DCI(s). Our <a href="/units-phenomena/phenomena-ideas/">phenomena page</a> contains resources for learning about phenomena as well as example anchoring phenomena.</p>
+<h4>Step 1: Describe a Scientifically Rich, Complex Phenomenon</h4>
+<p>Using the guidelines in the Using the following guidelines, describeldquo;Check your draftUsing the following guidelines, describerdquo; box at the end of this part, describe in one paragraph a scientifically rich, complex phenomenon that will require students to use multiple science ideas that are central to the DCI(s). Our <a href="/units-phenomena/phenomena-ideas/">phenomena page</a> contains resources for learning about phenomena as well as example anchoring phenomena.</p>
 <p>NOTE: As you're identifying the anchoring phenomenon, consider what role social justice and equity might play in engaging students around this phenomenon. On the phenomena page, turn on <a href="/units-phenomena/phenomena-ideas/?focus=justice">Social justice connection</a> to see phenomena with a justice connection.</p>
 <p>For example:</p>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="hs">
 <details class="collapse"><summary>High School (Grades 9-12)</summary>
 <div class="collapse-body">
 <p>In July 2018, Quest Diagnostics released a report finding that Lyme disease has been detected in each of the 50 states in the United States and the District of Columbia. Lyme disease usually causes symptoms such as a rash, fever, headache, and fatigue. If not treated early, however, the infection can spread to joints, heart, and nervous system creating long-term health problems. Among the findings of the report, Lyme disease, an infectious disease transmitted to humans through ticks’ bites, was detected and prevalent in northeastern US. Surprisingly, it's now found in states including Arizona which are not historically associated with significant rates of Lyme disease. Additionally, California and Florida saw the largest absolute increases in positive Lyme disease test results in this latest report.</p>
@@ -403,14 +436,14 @@ document.addEventListener('DOMContentLoaded', function () {
 </div></details>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="ms">
 <details class="collapse"><summary>Middle School (Grades 6-8)</summary>
 <div class="collapse-body">
 <p>The Colorado Plateau encompasses an area of approximately 140,000 square miles in the four corners region of Utah, Colorado, Arizona and New Mexico. Uplifted over a mile above the surrounding area, the plateau contains a number of canyons and other geologic features. The Grand Staircase refers to an immense sequence of sedimentary rock layers that stretch south from Bryce Canyon National Park, through Zion National Park, and into the Grand Canyon National Park. These canyons provide a unique opportunity as they reveal nearly 1.7 billion years of Earth’s history between them including the first multicellular organisms, the rise and fall of dinosaurs, and the rise of mammals.</p>
 </div></details>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="es">
 <details class="collapse"><summary>Elementary School (Grades 3-5)</summary>
 <div class="collapse-body">
 <p>Emperor penguins living in Antarctica experience and survive freezing temperatures,  averaging around -20℃ falling as low as -50℃. In 2021, the average temperature recorded at the  Amundsen-Scott South Pole Station between April and September was -61℃, the coldest temperature  recorded since 1957. Emperor penguins are often in contact with snow and ice, and yet somehow, they  escape frostbite, a cold injury to the skin. Emperor penguins must adapt both structurally and  behaviorally to their environment. With these extreme weather conditions, how do emperor penguins  survive in Antarctica?</p>
@@ -419,10 +452,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
 <section class="block">
 <h4>Step 2: List Resources</h4>
-<p>List resources (websites, articles, books, etc.) that help you (i.e., the teacher) better understand the anchoring phenomenon. The followings are examples:</p>
+<p>List resources (websites, articles, books, etc.) that help you (i.e., the teacher) better understand the anchoring phenomenon. The following are examples:</p>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="hs">
 <details class="collapse"><summary>High School (Grades 9-12)</summary>
 <div class="collapse-body">
 <p><strong>[Lyme Disease] </strong></p>
@@ -477,7 +510,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </div></details>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="ms">
 <details class="collapse"><summary>Middle School (Grades 6-8)</summary>
 <div class="collapse-body">
 <p>Grand Staircase (Wikipedia)</p>
@@ -489,7 +522,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </div></details>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="es">
 <details class="collapse"><summary>Elementary School (Grades 3-5)</summary>
 <div class="collapse-body">
 <p>Why Don’t Penguins Feet Freeze? https://www.univ.ox.ac.uk/book/why-dont-penguins-feet freeze/#:~:text=Why%20don't%20penguins%20feet,them%20sticking%20to%20the%20ice.</p>
@@ -512,27 +545,28 @@ document.addEventListener('DOMContentLoaded', function () {
 <p>The following are examples:</p>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="hs">
 <details class="collapse"><summary>High School (Grades 9-12)</summary>
 <div class="collapse-body">
 <p><strong>Why are cases of Lyme disease increasing in the US and being experienced differently among some racial and ethnic groups?</strong></p>
 </div></details>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="ms">
 <details class="collapse"><summary>Middle School (Grades 6-8)</summary>
 <div class="collapse-body">
 <p><strong>Why are there different rock layers across the canyons of the Grand Staircase and how can these layers help us understand the deep history of the Colorado Plateau? </strong></p>
 </div></details>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="es">
 <details class="collapse"><summary>Elementary School (Grades 3-5)</summary>
 <div class="collapse-body">
 <p><strong>With the extreme weather conditions in Antarctica, how do emperor penguins survive?</strong></p>
 </div></details>
 </section>
 
+<aside class="guide-check s1" data-part="h.nij5owl4a984" aria-label="Check your draft: Part C"><p class="gc-k">Before you move on &middot; Part C</p><h3>Check your draft</h3><ul class="gc-list"><li><label><input type="checkbox"><span>My phenomenon is one specific event, with a time and place, not a general topic.</span></label></li><li><label><input type="checkbox"><span>Explaining it takes several science ideas from my DCIs, not just one.</span></label></li><li><label><input type="checkbox"><span>There is data or evidence students can work with, firsthand or secondhand.</span></label></li><li><label><input type="checkbox"><span>My resources list includes sources I can share with students.</span></label></li><li><label><input type="checkbox"><span>My driving question is about this phenomenon, isn&#x27;t easy to answer, and asks why or how.</span></label></li></ul><div class="gc-tools"><span>Helpful tools</span><a href="/units-phenomena/phenomena-ideas/">Phenomena ideas</a><a href="/template/designing-with-ai/#find-a-phenomenon">AI prompt: find a phenomenon</a><a href="/template/designing-with-ai/#refine-driving-question">AI prompt: refine your driving question</a><a href="/template/driving-question-makeover/">Driving question makeover</a></div></aside>
 <section class="block band"><div class="cols cols-2 icon-last">
 <div class="col">
 <h2 id="h.l10dfx55yk4s">Part D. Provide a Target Written Explanation</h2>
@@ -549,10 +583,10 @@ document.addEventListener('DOMContentLoaded', function () {
 <p>The following are examples for each grade band:</p>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="hs">
 <details class="collapse"><summary>High School (Grades 9-12)</summary>
 <div class="collapse-body">
-<p>Lyme disease is one of the fastest-growing infectious diseases in the US, and has spread to more and more places during the past years. Although infections used to mainly occur in summer, now it isreported even in winter months. As a vector-borne disease, Lyme disease is transmitted to humans through the bite of infected ticks that carry the Borrelia burgdorferi bacteria. In the eastern part of the US, ticks that carry Lyme disease – black-legged ticks, also known as deer ticks, Ixodes scapularis – can transmit at least six diseases. Over the past two decades, the range of ticks has expanded substantially in the upper Midwest, northeast and mid-Atlantic states, and they are now found in each state in the U.S. Increases of the geographic range of ticks and the number of Lyme disease cases may derive from climate change and land use.</p>
+<p>Lyme disease is one of the fastest-growing infectious diseases in the US, and has spread to more and more places during the past years. Although infections used to mainly occur in summer, now it is reported even in winter months. As a vector-borne disease, Lyme disease is transmitted to humans through the bite of infected ticks that carry the Borrelia burgdorferi bacteria. In the eastern part of the US, ticks that carry Lyme disease – black-legged ticks, also known as deer ticks, Ixodes scapularis – can transmit at least six diseases. Over the past two decades, the range of ticks has expanded substantially in the upper Midwest, northeast and mid-Atlantic states, and they are now found in each state in the U.S. Increases of the geographic range of ticks and the number of Lyme disease cases may derive from climate change and land use.</p>
 <p>The most important factors of ticks’ activity are temperature and moisture. Ticks are ectotherms that cannot control their internal body temperature but instead adapt to the outside temperature, so they are sensitive to the environment. Ticks prefer warmer temperatures and more precipitation, especially immature ticks – nymphs – through whose bites most humans are infected, because they are smaller and consequently less likely to be detected after a bite. Nowadays, global warming has extended the period of time that is warm enough for tick activity, thus lengthening the season that ticks actively seek new hosts in a year, creating more opportunity for disease transmission, and leading to more cases of disease. Besides, cold winter temperatures in the northern and higher altitude areas used to kill ticks. Because of increasing global temperatures in connection to climate change, however, these areas have become warmer. Global warming also contributes to increasing precipitation in the east and northeastern parts of the US, increasing the range of places with suitable habitats for tick survival.</p>
 <p>Furthermore, sensitivity to temperature impacts the tick life cycle. Global warming accelerates the developmental rates of ticks, thus quickens reproduction for the bacteria-bearing ticks, and also leads to an increase of tick populations.</p>
 <p>In addition to global warming, human activity is influencing the wildlife populations that act as hosts for ticks, thus affecting the prevalence of Lyme disease in forests. Since not all hosts are able to carry the bacterial disease, when a variety of potential hosts exists, the chance that a tick will feed on an infected animal is reduced or diluted, which, in turn, reduces the chance that a tick bite will transmit Lyme disease. The more potential hosts that exist in an ecosystem, the less likely the infected hosts are able to transmit the bacteria. Human activities including habitat fragmentation from roadways and suburban development, however, has decreased the diversity of tick hosts. For example, forest fragmentation causes a decrease in populations of predators like foxes, owls, hawks, and other predators who typically feed on small hosts like mice. This contributes to the possibility of white-footed mice numbers subsequently exploding while populations of other hosts declining, increasing the possibility of mice serving as tick hosts and infecting ticks with Lyme disease, and in turn increasing the risk of human exposure to Lyme disease. Besides, human risk of exposure to disease is higher in more fragmented forest habitats than in more contiguous forest habitats. With more buildings (e.g., homes, shopping centers) built beside fragmented forests, more people are living near the animals that carry ticks. Humans are also more likely to spend more time outdoors in warmer seasons, increasing the time of human exposure to tick bites and Lyme disease.</p>
@@ -560,11 +594,11 @@ document.addEventListener('DOMContentLoaded', function () {
 </div></details>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="ms">
 <details class="collapse"><summary>Middle School (Grades 6-8)</summary>
 <div class="collapse-body">
 <p>The Colorado Plateau is a formation that covers parts of Colorado, Utah, Arizona, and New Mexico. This area has been uplifted over a mile in elevation. Canyons were formed throughout the entire plateau through weathering and erosion by wind and water. This is how the canyons formed. The exposed walls of these canyons help us understand the history of the earth. Different layers of rock in the walls represent different eras in geologic and biologic history of the earth. The canyons Bryce, Zion, and the Grand Canyon represent “stair steps” of the Grand Staircase of the Colorado Plateau. The Grand Staircase shows geological history from 1.77 billion years ago to the present.</p>
-<p>Starting at the bottom of the Grand Staircase places us at the very bottom of the Grand Canyon. The Grand Canyon allows us to see back in time because it uncovered rock layers from when the Colorado Plateau was still part of the ocean. The Grand Canyon was formed by erosion of the Colorado River. The lower rock layers are older than the newer ones layed on top. This helps us date the rock layers and is called relative dating. Example layers include the Vishnu Schist, Bright Angel Shale, Kaibab Limestone, and the Coconino Sandstone.</p>
+<p>Starting at the bottom of the Grand Staircase places us at the very bottom of the Grand Canyon. The Grand Canyon allows us to see back in time because it uncovered rock layers from when the Colorado Plateau was still part of the ocean. The Grand Canyon was formed by erosion of the Colorado River. The lower rock layers are older than the newer ones laid on top. This helps us date the rock layers and is called relative dating. Example layers include the Vishnu Schist, Bright Angel Shale, Kaibab Limestone, and the Coconino Sandstone.</p>
 <p>The oldest rock layer in the Grand Canyon is 1.7 billion years old. This is called the Vishnu Schist and it formed from cooling magma. No fossils are found in this layer because of the extreme heat and pressure during the rock formation. The Bright Angel Shale and the Kaibab Limestone layers are the next rock layers up. They were both formed at different times when the area was covered in a warm, shallow sea. The Bright Angel Shale is between 543 and 490 million years old and contains fossils of worm-like creatures and trilobites. The Kaibab Limestone is around 150 million years old and contains fossils of sponges, corals, fish and sharks. Next up is the Coconino Sandstone layer, which was formed during a period of desert landscape and is around 260 million years old. The fossils here include insects, spiders, and scorpions.</p>
 <p>The Grand Canyon has a lot of fossils in each layer. Some are index fossils that help us understand the geologic history of the Colorado Plateau because they are widespread, abundant, and limited in geologic time. There are different types of organisms found within the different rock layers. Some of these organisms were on land and some of them lived in water. This shows that there were different environments at different times that created these different rock layers. Since some fossils are different between the rock layers, we know that there must have been several extinctions throughout history.</p>
 <p>Further north is Zion Canyon. Zion Canyon was formed by river erosion. Zion shows the next few rock layers in geologic time. For example, the Moenkopi Formation is between 248 and 206 million years old. It contains layers of sandstone and limestone and has fossil footprints of reptiles and amphibians. This layer was formed by shallow seas. The Kayenta Formation is around 206 million years old and contains fossils of dinosaur tracks. The Kayenta Formation was formed by rivers and lakes.</p>
@@ -573,7 +607,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </div></details>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="es">
 <details class="collapse"><summary>Elementary School (Grades 3-5)</summary>
 <div class="collapse-body">
 <p>Structural adaptations protect animals in extreme temperatures. An emperor penguin has a  thick coat of fat under their skin called blubber to trap heat from leaving their bodies. In addition to  having blubber, penguins have other adaptations that prevent their bodies from losing too much heat.  This helps the penguin keep a normal body temperature. Humans also have a normal body  temperature. A normal body temperature for humans is 98.6℉ or 37℃. This is necessary for survival,  just like penguins. Their normal body temperature is 40℃. Since their feet are exposed to the  elements quite often, they cannot be covered with blubber or feathers to help them stay warm.</p>
@@ -585,6 +619,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </div></details>
 </section>
 
+<aside class="guide-check s1" data-part="h.l10dfx55yk4s" aria-label="Check your draft: Part D"><p class="gc-k">Before you move on &middot; Part D</p><h3>Check your draft</h3><ul class="gc-list"><li><label><input type="checkbox"><span>It explains why or how the event happened, not just what happened.</span></label></li><li><label><input type="checkbox"><span>It shows how the science ideas work together to cause the event.</span></label></li><li><label><input type="checkbox"><span>It is written at a level my students could reach by the end of the unit.</span></label></li><li><label><input type="checkbox"><span>It answers my driving question.</span></label></li></ul><div class="gc-tools"><span>Helpful tools</span><a href="/support/explanation/">Explanation</a><a href="/template/designing-with-ai/#target-explanation">AI prompt: draft a target explanation</a></div></aside>
 <section class="block band"><div class="cols cols-2 icon-last">
 <div class="col">
 <h2 id="h.rfb61oyn751k">Part E. Construct an Example Model</h2>
@@ -597,30 +632,31 @@ document.addEventListener('DOMContentLoaded', function () {
 
 <section class="block">
 <p>Construct an example final model that you would expect your students to develop over the course of the unit. Be sure to include the system boundaries, components of the system, connections between those components, the “unseen” mechanisms at work, labels, and text boxes. Be sure to consider the alignment between your target explanation (above) and your final model.</p>
-<p>The followings are examples:</p>
+<p>The following are examples:</p>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="hs">
 <details class="collapse"><summary>High School (Grades 9-12)</summary>
 <div class="collapse-body">
-<figure class="img"><img src="/assets/img/template-stage-descriptions-planning-for-engagement-with-important-science-ideas/07.jpg" alt="" loading="lazy"></figure>
+<figure class="img"><img src="/assets/img/template-stage-descriptions-planning-for-engagement-with-important-science-ideas/07.jpg" alt=""></figure>
 </div></details>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="ms">
 <details class="collapse"><summary>Middle School (Grades 6-8)</summary>
 <div class="collapse-body">
-<figure class="img"><img src="/assets/img/template-stage-descriptions-planning-for-engagement-with-important-science-ideas/08.png" alt="" loading="lazy"></figure>
+<figure class="img"><img src="/assets/img/template-stage-descriptions-planning-for-engagement-with-important-science-ideas/08.png" alt=""></figure>
 </div></details>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="es">
 <details class="collapse"><summary>Elementary School (Grades 3-5)</summary>
 <div class="collapse-body">
-<figure class="img"><img src="/assets/img/template-stage-descriptions-planning-for-engagement-with-important-science-ideas/09.png" alt="" loading="lazy"></figure>
+<figure class="img"><img src="/assets/img/template-stage-descriptions-planning-for-engagement-with-important-science-ideas/09.png" alt=""></figure>
 </div></details>
 </section>
 
+<aside class="guide-check s1" data-part="h.rfb61oyn751k" aria-label="Check your draft: Part E"><p class="gc-k">Before you move on &middot; Part E</p><h3>Check your draft</h3><ul class="gc-list"><li><label><input type="checkbox"><span>It shows the system boundaries, the components, and the connections between them.</span></label></li><li><label><input type="checkbox"><span>It shows the unseen mechanisms at work, not only what can be observed.</span></label></li><li><label><input type="checkbox"><span>It has labels and text boxes.</span></label></li><li><label><input type="checkbox"><span>It lines up with my target explanation in Part D.</span></label></li></ul><div class="gc-tools"><span>Helpful tools</span><a href="/support/models-and-modeling/">Models and modeling</a></div></aside>
 <section class="block band"><div class="cols cols-2 icon-last">
 <div class="col">
 <h2 id="h.lq8v0akjs6yw">Part F. Identify Science Ideas</h2>
@@ -633,10 +669,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
 <section class="block">
 <h4>Step 1: Identify Science Ideas</h4>
-<p>From your target explanation and example final model, identify the science ideas within the explanation that are central to students explaining the phenomenon. The followings are examples:</p>
+<p>From your target explanation and example final model, identify the science ideas within the explanation that are central to students explaining the phenomenon. The following are examples:</p>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="hs">
 <details class="collapse"><summary>High School (Grades 9-12)</summary>
 <div class="collapse-body">
 <p><strong>Science Idea A</strong>: Pathogens - Bacteria/Viruses</p>
@@ -649,7 +685,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </div></details>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="ms">
 <details class="collapse"><summary>Middle School (Grades 6-8)</summary>
 <div class="collapse-body">
 <p><strong>Science Idea A</strong>: Geologic time</p>
@@ -658,7 +694,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </div></details>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="es">
 <details class="collapse"><summary>Elementary School (Grades 3-5)</summary>
 <div class="collapse-body">
 <p><strong>Science Idea A</strong>: Structural Adaptation (I)</p>
@@ -669,10 +705,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
 <section class="block">
 <h4>Step 2: Provide an Activity for Each Science Idea</h4>
-<p>For each science idea identified above, choose one task, reading, video, simulation, or investigation that will help students understand this important idea and begin to see its usefulness in explaining the anchoring phenomenon. Do this for each science idea below. The followings are examples:</p>
+<p>For each science idea identified above, choose one task, reading, video, simulation, or investigation that will help students understand this important idea and begin to see its usefulness in explaining the anchoring phenomenon. Do this for each science idea below. The following are examples:</p>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="hs">
 <details class="collapse"><summary>High School (Grades 9-12)</summary>
 <div class="collapse-body">
 <p><strong>Science Idea A</strong>: Pathogens - Bacteria and Viruses</p>
@@ -692,7 +728,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </div></details>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="ms">
 <details class="collapse"><summary>Middle School (Grades 6-8)</summary>
 <div class="collapse-body">
 <p><strong>Science Idea A</strong>: Geologic time</p>
@@ -704,7 +740,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </div></details>
 </section>
 
-<section class="block band">
+<section class="block band" data-gg="es">
 <details class="collapse"><summary>Elementary School (Grades 3-5)</summary>
 <div class="collapse-body">
 <p><strong>Science Idea A</strong>: Structural Adaptation (I)</p>
@@ -716,6 +752,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </div></details>
 </section>
 
+<aside class="guide-check s1" data-part="h.lq8v0akjs6yw" aria-label="Check your draft: Part F"><p class="gc-k">Before you move on &middot; Part F</p><h3>Check your draft</h3><ul class="gc-list"><li><label><input type="checkbox"><span>Every science idea comes from my target explanation and example model.</span></label></li><li><label><input type="checkbox"><span>Each idea has at least one task, reading, video, simulation, or investigation.</span></label></li></ul><div class="gc-tools"><span>Helpful tools</span><a href="/support/identifying-science-ideas/">Identifying science ideas</a></div></aside>
 <section class="block">
 <p class="center">This concludes Stage 1 of planning your MBI Unit.</p>
 <p class="center">Let's move on to <a href="/template/stage-descriptions/eliciting-ideas-about-the-phenomenon/">Stage 2: Eliciting Ideas About the Phenomenon</a>.</p>
