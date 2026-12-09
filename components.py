@@ -185,6 +185,8 @@ def expand(text):
             return task_compare()
         if name == "help":
             return help_badge(arg or None)
+        if name == "guide-units":
+            return guide_units(full=(arg == "full"))
         if name == "grade-legend":
             return grade_legend()
         if name == "support-hub":
@@ -310,6 +312,106 @@ def guide_top(n):
             f'<a href="{OVERVIEW}#stage-{n}">overview of Stage {n}</a> first, with a short video.'
             + (' Need an anchoring phenomenon? <a href="/units-phenomena/phenomena-ideas/">Browse phenomena ideas</a>.' if n == 1 else '')
             + '</span><a href="/template/mbi-template/">Download the unit template</a></div>')
+
+
+# The three units the Template guide's examples come from, one per grade band.
+GUIDE_UNITS = [
+    ("hs", "High school", "Lyme disease", "lyme.jpg", "/assets/files/units/hs-lyme-disease.pdf",
+     "Why are cases of Lyme disease increasing in the US and being experienced differently among some racial and ethnic groups?"),
+    ("ms", "Middle school", "The Grand Staircase", "grand-staircase.jpg", "/assets/files/units/ms-grand-staircase.pdf",
+     "Why are there different rock layers across the canyons of the Grand Staircase, and how can these layers help us understand the deep history of the Colorado Plateau?"),
+    ("es", "Elementary", "Emperor penguins", "penguins.jpg", "/assets/files/units/elem-penguin-adaptations.pdf",
+     "With the extreme weather conditions in Antarctica, how do emperor penguins survive?"),
+]
+
+GUIDE_UNITS_JS = r"""<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var KEY = 'mbi-guide-grade', GRADES = ['hs', 'ms', 'es'];
+  var PAT = { hs: /^\s*High School/i, ms: /^\s*Middle School/i, es: /^\s*Elementary/i };
+  function gradeOf(text) { for (var g in PAT) if (PAT[g].test(text || '')) return g; return null; }
+  function track(name, params) { try { if (window.gtag) gtag('event', name, params || {}); } catch (e) {} }
+  var blocks = [];
+  // Example boxes: collapsible boxes and (on Stage 3) banded sections headed by a grade band.
+  document.querySelectorAll('.prose details.collapse').forEach(function (d) {
+    var s = d.querySelector(':scope > summary'), g = s && gradeOf(s.textContent);
+    if (g) { var b = d.closest('section.block') || d; b.setAttribute('data-gg', g); blocks.push({ el: b, det: d, g: g }); }
+  });
+  document.querySelectorAll('.prose section.block.band > h2').forEach(function (h) {
+    var g = gradeOf(h.textContent); if (g) { h.parentNode.setAttribute('data-gg', g); blocks.push({ el: h.parentNode, det: null, g: g }); }
+  });
+  var pickers = document.querySelectorAll('[data-gg-pick]');
+  if (!document.querySelector('.gu-strip')) return;
+  function get() { try { var v = localStorage.getItem(KEY); return GRADES.indexOf(v) > -1 ? v : 'all'; } catch (e) { return 'all'; } }
+  function save(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  var NAMES = { hs: 'high school', ms: 'middle school', es: 'elementary' };
+  function apply(v) {
+    document.documentElement.setAttribute('data-guide-grade', v);
+    blocks.forEach(function (b) {
+      var hide = v !== 'all' && b.g !== v;
+      b.el.classList.toggle('gg-hide', hide);
+      if (b.det) {
+        if (v === b.g) { if (!b.det.open) { b.det.open = true; b.det.setAttribute('data-gg-auto', ''); } }
+        else if (v === 'all' && b.det.hasAttribute('data-gg-auto')) { b.det.open = false; b.det.removeAttribute('data-gg-auto'); }
+      }
+    });
+    pickers.forEach(function (p) { p.setAttribute('aria-pressed', p.getAttribute('data-gg-pick') === v ? 'true' : 'false'); });
+    document.querySelectorAll('.gu-card').forEach(function (c) { c.classList.toggle('is-on', c.getAttribute('data-g') === v); });
+    var st = document.querySelector('.gu-status');
+    if (st) st.textContent = v === 'all' ? 'Showing examples for all three grade bands.' : 'Showing only the ' + NAMES[v] + ' examples, opened. Your choice carries to every stage.';
+  }
+  pickers.forEach(function (p) {
+    p.addEventListener('click', function () {
+      var v = p.getAttribute('data-gg-pick'); save(v); apply(v); track('guide_grade', { grade: v });
+    });
+  });
+  // A link (from the Word template or this page) that points at a hidden grade band's example:
+  // show all three for now, without changing the saved choice.
+  function hashTarget() {
+    var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    return t && t.closest('.gg-hide');
+  }
+  apply(get());
+  if (hashTarget()) apply('all');
+  window.addEventListener('hashchange', function () {
+    if (hashTarget()) { apply('all'); var t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView(); }
+  });
+  // The floating switch appears once the strip at the top has scrolled away.
+  var strip = document.querySelector('.gu-strip'), dock = document.querySelector('.gu-dock');
+  if (strip && dock && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { dock.classList.toggle('show', !es[0].isIntersecting); }).observe(strip);
+  }
+});
+</script>"""
+
+
+def guide_units(full=False):
+    """The three example units, which double as the grade-band switch on Template guide pages."""
+    cards = ""
+    for g, band, name, img, pdf, dq in GUIDE_UNITS:
+        cards += (f'<div class="gu-card" data-g="{g}">'
+                  f'<button type="button" class="gu-pick" data-gg-pick="{g}" aria-pressed="false">'
+                  f'<span class="gu-img"><img src="/assets/img/units/{img}" alt="" loading="lazy"></span>'
+                  f'<span class="gu-body"><span class="gb {g}">{e(band)}</span>'
+                  f'<span class="gu-name">{e(name)}</span>'
+                  + (f'<span class="gu-dq">{e(dq)}</span>' if full else '')
+                  + f'<span class="gu-cta"><span class="gu-off">Show only these examples</span><span class="gu-on">&#10003; Showing these examples</span></span></span></button>'
+                  f'<a class="gu-pdf" href="{pdf}" target="_blank" rel="noopener">Full unit (PDF) <span aria-hidden="true">&#8599;</span></a>'
+                  '</div>')
+    head = ("Meet the example units" if full else "Examples on this page")
+    lead = ("Every example in the guide comes from one of these three units, so you can follow a single unit "
+            "from Stage 1 to Stage 5. Pick your grade band to see only that unit&rsquo;s examples, already opened."
+            if full else
+            "Each section shows how one of these three units filled it out. Pick a grade band to see only that unit&rsquo;s examples, opened.")
+    dock = ('<div class="gu-dock" role="group" aria-label="Show examples for"><span class="gu-dock-k">Examples</span>'
+            + "".join(f'<button type="button" data-gg-pick="{g}" aria-pressed="false">{t}</button>'
+                      for g, t in (("hs", "HS"), ("ms", "MS"), ("es", "ES"), ("all", "All")))
+            + '</div>') if not full else ""
+    return (f'<section class="gu-strip{" gu-full" if full else ""}" aria-labelledby="gu-h">'
+            f'<div class="gu-head"><h2 id="gu-h">{head}</h2><p>{lead}</p></div>'
+            f'<div class="gu-cards">{cards}</div>'
+            '<div class="gu-foot"><p class="gu-status" aria-live="polite"></p>'
+            '<button type="button" class="gu-all" data-gg-pick="all" aria-pressed="false">Show all three</button></div>'
+            f'</section>{dock}{GUIDE_UNITS_JS}')
 
 
 def guide_tools(n):

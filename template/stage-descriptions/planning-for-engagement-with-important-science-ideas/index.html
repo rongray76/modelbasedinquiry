@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=20261208i">
+<link rel="stylesheet" href="/assets/style.css?v=20261209a">
 </head>
 <body class="inner stage-1">
 
@@ -85,6 +85,64 @@
 <div class="wrap page-layout"><nav class="side-nav" aria-label="Plan a unit pages"><p class="side-title">Plan a unit</p><ul><li><a href="/template/mbi-template/">Unit template</a></li><li><a href="/template/stage-descriptions/">Template guide</a></li><li class="nav-stage s1"><a href="/template/stage-descriptions/planning-for-engagement-with-important-science-ideas/" aria-current="page">1. Planning for engagement</a></li><li class="nav-stage s2"><a href="/template/stage-descriptions/eliciting-ideas-about-the-phenomenon/">2. Eliciting ideas</a></li><li class="nav-stage s3"><a href="/template/stage-descriptions/negotiating-ideas-and-evidence-through-tasks/">3. Negotiating ideas and evidence</a></li><li class="nav-stage s4"><a href="/template/stage-descriptions/building-consensus/">4. Building consensus</a></li><li class="nav-stage s5"><a href="/template/stage-descriptions/establishing-credibility/">5. Establishing credibility</a></li><li><a href="/units-phenomena/phenomena-ideas/">Phenomena ideas</a></li><li><a href="/template/designing-with-ai/">Designing with AI</a></li><li><a href="/template/driving-question-makeover/">Driving question makeover</a></li></ul></nav>
 <article class="prose">
 <div class="guide-top s1"><span>New to this stage? Read the <a href="/about-mbi/stages-of-mbi/#stage-1">overview of Stage 1</a> first, with a short video. Need an anchoring phenomenon? <a href="/units-phenomena/phenomena-ideas/">Browse phenomena ideas</a>.</span><a href="/template/mbi-template/">Download the unit template</a></div>
+<section class="gu-strip" aria-labelledby="gu-h"><div class="gu-head"><h2 id="gu-h">Examples on this page</h2><p>Each section shows how one of these three units filled it out. Pick a grade band to see only that unit&rsquo;s examples, opened.</p></div><div class="gu-cards"><div class="gu-card" data-g="hs"><button type="button" class="gu-pick" data-gg-pick="hs" aria-pressed="false"><span class="gu-img"><img src="/assets/img/units/lyme.jpg" alt="" loading="lazy"></span><span class="gu-body"><span class="gb hs">High school</span><span class="gu-name">Lyme disease</span><span class="gu-cta"><span class="gu-off">Show only these examples</span><span class="gu-on">&#10003; Showing these examples</span></span></span></button><a class="gu-pdf" href="/assets/files/units/hs-lyme-disease.pdf" target="_blank" rel="noopener">Full unit (PDF) <span aria-hidden="true">&#8599;</span></a></div><div class="gu-card" data-g="ms"><button type="button" class="gu-pick" data-gg-pick="ms" aria-pressed="false"><span class="gu-img"><img src="/assets/img/units/grand-staircase.jpg" alt="" loading="lazy"></span><span class="gu-body"><span class="gb ms">Middle school</span><span class="gu-name">The Grand Staircase</span><span class="gu-cta"><span class="gu-off">Show only these examples</span><span class="gu-on">&#10003; Showing these examples</span></span></span></button><a class="gu-pdf" href="/assets/files/units/ms-grand-staircase.pdf" target="_blank" rel="noopener">Full unit (PDF) <span aria-hidden="true">&#8599;</span></a></div><div class="gu-card" data-g="es"><button type="button" class="gu-pick" data-gg-pick="es" aria-pressed="false"><span class="gu-img"><img src="/assets/img/units/penguins.jpg" alt="" loading="lazy"></span><span class="gu-body"><span class="gb es">Elementary</span><span class="gu-name">Emperor penguins</span><span class="gu-cta"><span class="gu-off">Show only these examples</span><span class="gu-on">&#10003; Showing these examples</span></span></span></button><a class="gu-pdf" href="/assets/files/units/elem-penguin-adaptations.pdf" target="_blank" rel="noopener">Full unit (PDF) <span aria-hidden="true">&#8599;</span></a></div></div><div class="gu-foot"><p class="gu-status" aria-live="polite"></p><button type="button" class="gu-all" data-gg-pick="all" aria-pressed="false">Show all three</button></div></section><div class="gu-dock" role="group" aria-label="Show examples for"><span class="gu-dock-k">Examples</span><button type="button" data-gg-pick="hs" aria-pressed="false">HS</button><button type="button" data-gg-pick="ms" aria-pressed="false">MS</button><button type="button" data-gg-pick="es" aria-pressed="false">ES</button><button type="button" data-gg-pick="all" aria-pressed="false">All</button></div><script>
+document.addEventListener('DOMContentLoaded', function () {
+  var KEY = 'mbi-guide-grade', GRADES = ['hs', 'ms', 'es'];
+  var PAT = { hs: /^\s*High School/i, ms: /^\s*Middle School/i, es: /^\s*Elementary/i };
+  function gradeOf(text) { for (var g in PAT) if (PAT[g].test(text || '')) return g; return null; }
+  function track(name, params) { try { if (window.gtag) gtag('event', name, params || {}); } catch (e) {} }
+  var blocks = [];
+  // Example boxes: collapsible boxes and (on Stage 3) banded sections headed by a grade band.
+  document.querySelectorAll('.prose details.collapse').forEach(function (d) {
+    var s = d.querySelector(':scope > summary'), g = s && gradeOf(s.textContent);
+    if (g) { var b = d.closest('section.block') || d; b.setAttribute('data-gg', g); blocks.push({ el: b, det: d, g: g }); }
+  });
+  document.querySelectorAll('.prose section.block.band > h2').forEach(function (h) {
+    var g = gradeOf(h.textContent); if (g) { h.parentNode.setAttribute('data-gg', g); blocks.push({ el: h.parentNode, det: null, g: g }); }
+  });
+  var pickers = document.querySelectorAll('[data-gg-pick]');
+  if (!document.querySelector('.gu-strip')) return;
+  function get() { try { var v = localStorage.getItem(KEY); return GRADES.indexOf(v) > -1 ? v : 'all'; } catch (e) { return 'all'; } }
+  function save(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  var NAMES = { hs: 'high school', ms: 'middle school', es: 'elementary' };
+  function apply(v) {
+    document.documentElement.setAttribute('data-guide-grade', v);
+    blocks.forEach(function (b) {
+      var hide = v !== 'all' && b.g !== v;
+      b.el.classList.toggle('gg-hide', hide);
+      if (b.det) {
+        if (v === b.g) { if (!b.det.open) { b.det.open = true; b.det.setAttribute('data-gg-auto', ''); } }
+        else if (v === 'all' && b.det.hasAttribute('data-gg-auto')) { b.det.open = false; b.det.removeAttribute('data-gg-auto'); }
+      }
+    });
+    pickers.forEach(function (p) { p.setAttribute('aria-pressed', p.getAttribute('data-gg-pick') === v ? 'true' : 'false'); });
+    document.querySelectorAll('.gu-card').forEach(function (c) { c.classList.toggle('is-on', c.getAttribute('data-g') === v); });
+    var st = document.querySelector('.gu-status');
+    if (st) st.textContent = v === 'all' ? 'Showing examples for all three grade bands.' : 'Showing only the ' + NAMES[v] + ' examples, opened. Your choice carries to every stage.';
+  }
+  pickers.forEach(function (p) {
+    p.addEventListener('click', function () {
+      var v = p.getAttribute('data-gg-pick'); save(v); apply(v); track('guide_grade', { grade: v });
+    });
+  });
+  // A link (from the Word template or this page) that points at a hidden grade band's example:
+  // show all three for now, without changing the saved choice.
+  function hashTarget() {
+    var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    return t && t.closest('.gg-hide');
+  }
+  apply(get());
+  if (hashTarget()) apply('all');
+  window.addEventListener('hashchange', function () {
+    if (hashTarget()) { apply('all'); var t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView(); }
+  });
+  // The floating switch appears once the strip at the top has scrolled away.
+  var strip = document.querySelector('.gu-strip'), dock = document.querySelector('.gu-dock');
+  if (strip && dock && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { dock.classList.toggle('show', !es[0].isIntersecting); }).observe(strip);
+  }
+});
+</script>
 <section class="block"><div class="cols cols-3">
 <div class="col">
 <p><em>This first stage of MBI focuses on doing the intellectually rigorous work of unpacking standards, developing an anchoring phenomenon and driving question, and identifying the important science ideas students will need to build a scientific explanation of the phenomenon. In addition, we plan &quot;with the end in mind&quot; by constructing a draft model and target explanation to use as learning targets throughout the unit. </em></p>
@@ -288,7 +346,7 @@
 </section>
 
 <section class="block band">
-<details class="collapse"><summary>Elementary School (Grades 9-12)</summary>
+<details class="collapse"><summary>Elementary School (Grades 3-5)</summary>
 <div class="collapse-body">
 <p>This unit draws on students’ cultural knowledge, creativity, and experiences with animals and survival to make science personally meaningful and inclusive. Students begin by sharing what they know about animals that live in extreme environments, building on family stories, books, or documentaries they’ve encountered. The unit supports multiple ways of expressing ideas—through drawing, storytelling, and collaborative modeling—which allows all students, including emergent multilingual learners and those with diverse learning needs, to contribute meaningfully. Activities invite students to compare how animals in their own regions adapt to their environments, encouraging them to bring their home languages and knowledge into classroom discussions. Throughout, the unit celebrates students’ ideas and identities as essential resources for understanding how emperor penguins thrive in harsh conditions.</p>
 </div></details>
@@ -469,7 +527,7 @@
 </section>
 
 <section class="block band">
-<details class="collapse"><summary>Elementary School (Grades 9-12)</summary>
+<details class="collapse"><summary>Elementary School (Grades 3-5)</summary>
 <div class="collapse-body">
 <p><strong>With the extreme weather conditions in Antarctica, how do emperor penguins survive?</strong></p>
 </div></details>

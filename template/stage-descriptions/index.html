@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=20261208i">
+<link rel="stylesheet" href="/assets/style.css?v=20261209a">
 </head>
 <body class="inner">
 
@@ -102,6 +102,67 @@
 <div class="stage-chips"><a class="stage-chip s1" href="/template/stage-descriptions/planning-for-engagement-with-important-science-ideas/"><span class="chip-num">1</span><span class="chip-text"><span class="chip-kicker">Stage 1</span>Planning for Engagement with Important Science Ideas</span></a><a class="stage-chip s2" href="/template/stage-descriptions/eliciting-ideas-about-the-phenomenon/"><span class="chip-num">2</span><span class="chip-text"><span class="chip-kicker">Stage 2</span>Eliciting Ideas About the Phenomenon</span></a><a class="stage-chip s3" href="/template/stage-descriptions/negotiating-ideas-and-evidence-through-tasks/"><span class="chip-num">3</span><span class="chip-text"><span class="chip-kicker">Stage 3</span>Negotiating Ideas and Evidence Through Tasks</span></a><a class="stage-chip s4" href="/template/stage-descriptions/building-consensus/"><span class="chip-num">4</span><span class="chip-text"><span class="chip-kicker">Stage 4</span>Building Consensus</span></a><a class="stage-chip s5" href="/template/stage-descriptions/establishing-credibility/"><span class="chip-num">5</span><span class="chip-text"><span class="chip-kicker">Stage 5</span>Establishing Credibility</span></a></div>
 </div>
 </div></section>
+
+<section class="block">
+<section class="gu-strip gu-full" aria-labelledby="gu-h"><div class="gu-head"><h2 id="gu-h">Meet the example units</h2><p>Every example in the guide comes from one of these three units, so you can follow a single unit from Stage 1 to Stage 5. Pick your grade band to see only that unit&rsquo;s examples, already opened.</p></div><div class="gu-cards"><div class="gu-card" data-g="hs"><button type="button" class="gu-pick" data-gg-pick="hs" aria-pressed="false"><span class="gu-img"><img src="/assets/img/units/lyme.jpg" alt="" loading="lazy"></span><span class="gu-body"><span class="gb hs">High school</span><span class="gu-name">Lyme disease</span><span class="gu-dq">Why are cases of Lyme disease increasing in the US and being experienced differently among some racial and ethnic groups?</span><span class="gu-cta"><span class="gu-off">Show only these examples</span><span class="gu-on">&#10003; Showing these examples</span></span></span></button><a class="gu-pdf" href="/assets/files/units/hs-lyme-disease.pdf" target="_blank" rel="noopener">Full unit (PDF) <span aria-hidden="true">&#8599;</span></a></div><div class="gu-card" data-g="ms"><button type="button" class="gu-pick" data-gg-pick="ms" aria-pressed="false"><span class="gu-img"><img src="/assets/img/units/grand-staircase.jpg" alt="" loading="lazy"></span><span class="gu-body"><span class="gb ms">Middle school</span><span class="gu-name">The Grand Staircase</span><span class="gu-dq">Why are there different rock layers across the canyons of the Grand Staircase, and how can these layers help us understand the deep history of the Colorado Plateau?</span><span class="gu-cta"><span class="gu-off">Show only these examples</span><span class="gu-on">&#10003; Showing these examples</span></span></span></button><a class="gu-pdf" href="/assets/files/units/ms-grand-staircase.pdf" target="_blank" rel="noopener">Full unit (PDF) <span aria-hidden="true">&#8599;</span></a></div><div class="gu-card" data-g="es"><button type="button" class="gu-pick" data-gg-pick="es" aria-pressed="false"><span class="gu-img"><img src="/assets/img/units/penguins.jpg" alt="" loading="lazy"></span><span class="gu-body"><span class="gb es">Elementary</span><span class="gu-name">Emperor penguins</span><span class="gu-dq">With the extreme weather conditions in Antarctica, how do emperor penguins survive?</span><span class="gu-cta"><span class="gu-off">Show only these examples</span><span class="gu-on">&#10003; Showing these examples</span></span></span></button><a class="gu-pdf" href="/assets/files/units/elem-penguin-adaptations.pdf" target="_blank" rel="noopener">Full unit (PDF) <span aria-hidden="true">&#8599;</span></a></div></div><div class="gu-foot"><p class="gu-status" aria-live="polite"></p><button type="button" class="gu-all" data-gg-pick="all" aria-pressed="false">Show all three</button></div></section><script>
+document.addEventListener('DOMContentLoaded', function () {
+  var KEY = 'mbi-guide-grade', GRADES = ['hs', 'ms', 'es'];
+  var PAT = { hs: /^\s*High School/i, ms: /^\s*Middle School/i, es: /^\s*Elementary/i };
+  function gradeOf(text) { for (var g in PAT) if (PAT[g].test(text || '')) return g; return null; }
+  function track(name, params) { try { if (window.gtag) gtag('event', name, params || {}); } catch (e) {} }
+  var blocks = [];
+  // Example boxes: collapsible boxes and (on Stage 3) banded sections headed by a grade band.
+  document.querySelectorAll('.prose details.collapse').forEach(function (d) {
+    var s = d.querySelector(':scope > summary'), g = s && gradeOf(s.textContent);
+    if (g) { var b = d.closest('section.block') || d; b.setAttribute('data-gg', g); blocks.push({ el: b, det: d, g: g }); }
+  });
+  document.querySelectorAll('.prose section.block.band > h2').forEach(function (h) {
+    var g = gradeOf(h.textContent); if (g) { h.parentNode.setAttribute('data-gg', g); blocks.push({ el: h.parentNode, det: null, g: g }); }
+  });
+  var pickers = document.querySelectorAll('[data-gg-pick]');
+  if (!document.querySelector('.gu-strip')) return;
+  function get() { try { var v = localStorage.getItem(KEY); return GRADES.indexOf(v) > -1 ? v : 'all'; } catch (e) { return 'all'; } }
+  function save(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  var NAMES = { hs: 'high school', ms: 'middle school', es: 'elementary' };
+  function apply(v) {
+    document.documentElement.setAttribute('data-guide-grade', v);
+    blocks.forEach(function (b) {
+      var hide = v !== 'all' && b.g !== v;
+      b.el.classList.toggle('gg-hide', hide);
+      if (b.det) {
+        if (v === b.g) { if (!b.det.open) { b.det.open = true; b.det.setAttribute('data-gg-auto', ''); } }
+        else if (v === 'all' && b.det.hasAttribute('data-gg-auto')) { b.det.open = false; b.det.removeAttribute('data-gg-auto'); }
+      }
+    });
+    pickers.forEach(function (p) { p.setAttribute('aria-pressed', p.getAttribute('data-gg-pick') === v ? 'true' : 'false'); });
+    document.querySelectorAll('.gu-card').forEach(function (c) { c.classList.toggle('is-on', c.getAttribute('data-g') === v); });
+    var st = document.querySelector('.gu-status');
+    if (st) st.textContent = v === 'all' ? 'Showing examples for all three grade bands.' : 'Showing only the ' + NAMES[v] + ' examples, opened. Your choice carries to every stage.';
+  }
+  pickers.forEach(function (p) {
+    p.addEventListener('click', function () {
+      var v = p.getAttribute('data-gg-pick'); save(v); apply(v); track('guide_grade', { grade: v });
+    });
+  });
+  // A link (from the Word template or this page) that points at a hidden grade band's example:
+  // show all three for now, without changing the saved choice.
+  function hashTarget() {
+    var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    return t && t.closest('.gg-hide');
+  }
+  apply(get());
+  if (hashTarget()) apply('all');
+  window.addEventListener('hashchange', function () {
+    if (hashTarget()) { apply('all'); var t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView(); }
+  });
+  // The floating switch appears once the strip at the top has scrolled away.
+  var strip = document.querySelector('.gu-strip'), dock = document.querySelector('.gu-dock');
+  if (strip && dock && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { dock.classList.toggle('show', !es[0].isIntersecting); }).observe(strip);
+  }
+});
+</script>
+</section>
 
 
 </article></div>
