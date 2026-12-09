@@ -216,6 +216,7 @@ SUPPORT = [
     ("equity-social-justice", "Equity and Social Justice", "plan", "Design for inclusive, justice-oriented learning throughout a unit.", [1, 2, 3, 4, 5]),
     ("social-justice-connections", "Social Justice Connections", "plan", "Add a social justice connection to a unit, stage by stage.", [1, 2, 3, 4, 5]),
     ("models-and-modeling", "Models and Modeling", "teach", "Introduce and support student modeling from first draft to final model.", [1, 2, 4]),
+    ("models-before-and-after", "Models Before and After", "teach", "Slide between one group's first and revised models to see what changed and why.", [2, 3, 4]),
     ("explanation", "Explanation", "teach", "Guide students in constructing evidence-based explanations.", [1, 5]),
     ("public-records", "Public Records", "teach", "Make student thinking visible to support collective knowledge-building.", [2, 3, 4]),
     ("facilitating-productive-discussions", "Facilitating Productive Discussions", "teach", "Talk moves and discussion types for sensemaking and consensus.", [2, 3, 4]),

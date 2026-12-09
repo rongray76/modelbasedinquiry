@@ -71,6 +71,7 @@ SECTIONS = [
         ("support/equity-social-justice", "Equity and social justice"),
         ("support/social-justice-connections", "Social justice connections"),
         ("support/models-and-modeling", "Models and modeling"),
+        ("support/models-before-and-after", "Models before and after"),
         ("support/explanation", "Explanation"),
         ("support/public-records", "Public records"),
         ("support/facilitating-productive-discussions", "Facilitating productive discussions"),
