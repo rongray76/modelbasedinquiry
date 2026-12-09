@@ -48,3 +48,5 @@ U = dict(
     s4=[('Student supports and materials (Day 7)', 'L214-217')],
     s5=[('Formative assessment', 'L221-225')]),
 )
+
+U['s3']['mid_insert'] = dict(after=2, days='After Task 2 (part of a class period)', topics='DNA structure and protein synthesis', note='Using sticky notes in three colors (add, change, remove), groups revise their initial models to show how John’s and Bob’s DNA could lead to a protein that makes their bones denser.')

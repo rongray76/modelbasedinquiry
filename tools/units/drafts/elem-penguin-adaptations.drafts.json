@@ -17,5 +17,11 @@
  "s1": {
   "Bacc": "!Students can show their ideas by drawing, talking, or writing, with preprinted penguin pictures for anyone who doesn’t want to draw. The teacher models how to label features with arrows and close-ups, and students record questions on sticky notes. Home languages are welcome in discussions.",
   "Bid": "!Polar scientists and wildlife biologists who study emperor penguins in Antarctica. Students also bring in what their families know about animals that survive cold or heat where they live, so the class sees local knowledge as part of the science."
+ },
+ "mid_insert": {
+  "after": 2,
+  "days": "After Task 2 (part of a class period)",
+  "hyp": "- Bring back the Initial Hypotheses List from Day 1.\n- Ask: Now that we have learned about emperor penguins’ body features and behaviors, which of our ideas have evidence behind them, which should we change, and which should we cross out?\n- Mark the changes on the class chart in a new color so students can see how their thinking has moved.",
+  "models": "- Groups look back at the Summary Table so far.\n- Using sticky notes in two colors (one for body features, one for behaviors), groups add to or change their first penguin models.\n- Each group shares one change and how they know.\n- Ask: What can we explain now? What do we still want to find out? Use the answers to launch the survival research in Task 3."
  }
 }

@@ -42,3 +42,5 @@ U = dict(
     s3=[('How students will test their models', 'L184')],
     s5=[('Formative assessment', 'L204')]),
 )
+
+U['s3']['hyp_topics'] = 'greenhouse gases, carbon dioxide data, and life zones'

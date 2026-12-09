@@ -192,6 +192,20 @@ def head(i):
     days = m.group(1).strip() if m else ''
     rest = t[m.end():] if m else t
     return days, rest.strip()
+HYP = ("- Bring back the Initial Hypotheses List from Day 1.\n"
+       "- Ask: Now that we have learned about {t}, which of our hypotheses have evidence behind them, which should we change, and which should we cross out?\n"
+       "- Mark the changes on the public record in a new color so students can see how their thinking has moved.")
+MODELS = ("- Groups review the Summary Table so far.\n- {n}\n- Each group shares one change and the evidence behind it.\n"
+          "- Ask: What can we explain now? What do we still need to figure out? Use the answers to launch the next task.")
+mi = M['s3'].get('mid_insert')
+if mi:
+    pos = next(k for k, t in enumerate(M['s3']['tasks']) if t.get('num') == mi['after']) + 1
+    M['s3']['tasks'].insert(pos, dict(mid=True, days=mi['days'], hyp=HYP.format(t=mi['topics']), models=MODELS.format(n=mi['note'])))
+if M['s3'].get('hyp_topics'):
+    for t in M['s3']['tasks']:
+        if t.get('mid') and t.get('hyp') == NOT: t['hyp'] = HYP.format(t=M['s3']['hyp_topics'])
+spec['s3']['note'] = None
+spec['extras'] = {}
 for ri, rng in SUMIMG.items():
     spec['s3']['summary'][ri]['task'] += val(rng)
 for ri, adds in M['s3'].get('summary_add', {}).items():

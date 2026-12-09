@@ -132,10 +132,31 @@ function mkRuns(runs, base = {}) {
   return out;
 }
 function pxFromPt(pt) { return Math.round(pt * 96 / 72); }
+// Google Drive/Docs items are not linked from the example units (Ron, Dec 9).
+const GDRIVE = /^https?:\/\/(drive|docs)\.google\.com\//i;
+function noDrive(runs) {
+  const out = [];
+  for (const r0 of runs) {
+    const r = { ...r0 };
+    r.t = r.t.replace(/https?:\/\/(drive|docs)\.google\.com\/\S*/gi, '');
+    if (r.link && GDRIVE.test(r.link)) {
+      delete r.link;
+      if (/^\S+$/.test(r.t.trim()) && /[\/.?=]/.test(r.t)) r.t = '';
+    }
+    if (r.t) out.push(r);
+  }
+  return out;
+}
 function rb(blocks, width, ctx = {}) {
   const out = [];
   let prevNum = false;
-  for (const b of blocks) {
+  for (const b0 of blocks) {
+    let b = b0;
+    if (b.p) {
+      const p = noDrive(b.p);
+      if (!p.map(r => r.t).join('').replace(/[\s:;,.()\-]/g, '')) continue;
+      b = { ...b, p };
+    }
     if (b.p) {
       const opts = { children: mkRuns(b.p, ctx.run || {}), spacing: { after: b.li !== undefined ? 40 : 80 } };
       if (b.c) opts.alignment = AlignmentType.CENTER;

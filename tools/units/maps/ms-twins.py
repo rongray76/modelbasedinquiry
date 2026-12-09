@@ -30,10 +30,11 @@ U = dict(
     dict(num=2, title='[Human Reproduction and Menstruation](https://docs.google.com/a/uconn.edu/document/d/1dcEvoqBIpyVsqCmylHbfLcFLCFCbFBM1ln3nKA37OHo/edit?usp=sharing)', days='5-7 (Day 5 can start at the end of Day 4)',
          intro='L140-144', main='L146-147', summary='L148', extra=[('Student supports', 'L149-151'), ('Materials and resources', 'L152-161')],
          dci='!LS1.B', sep='!Analyzing and interpreting data; Developing and using models', ccc='!Cause and effect'),
+    dict(mid=True, days='After Task 2 (part of a class period)', hyp='- Bring back the Initial Hypotheses List from Day 1.\n- Ask: Now that we have learned about meiosis, crossing over, and how twins form, which of our hypotheses have evidence behind them, which should we change, and which should we cross out?\n- Mark the changes on the public record in a new color so students can see how their thinking has moved.', models='- Groups review the Summary Table so far.\n- Using sticky notes in three colors (add, change, remove), groups revise their initial models to show how meiosis and fertilization could give Lucy and Maria different combinations of genes.\n- Each group shares one change and the evidence behind it.\n- Ask: What can we explain now? What do we still need to figure out? Use the answers to launch the next task.'),
     dict(num=3, title='[Inheritance and Polygenic Traits](https://docs.google.com/a/uconn.edu/document/d/1ZydHBskkIQ0UFdrZYnm8LkZN8XXgY3ARkf7wikRPpVY/edit?usp=sharing)', days='8-9',
          intro='L163-166', main='L167', summary='The Summary Table is updated on Day 9 (last row of the lesson plan above).', extra=[('Student supports', 'L168-169'), ('Materials and resources', 'L170-175')],
          dci='!LS3.A, LS3.B', sep='!Developing and using models; Using mathematics and computational thinking', ccc='!Patterns; Cause and effect'),
-  ], summary='T177', note='The original unit does not include a separate mid-unit model revision.'),
+  ], summary='T177'),
   s4=dict(A='L186-192', B='The consensus discussion is the last row of the Day 10 to 11 lesson plan in Part A.', C='The class revisits and revises the Gotta Have List on Day 10 (see the lesson plan in Part A).'),
   s5=dict(
     A='!After the final models, each student writes an individual evidence-based explanation of why Lucy and Maria look so different. Students use the Gotta Have List, the Summary Table, and their group’s final model, with a sentence stem such as “We learned ______ when we ______, which showed that ______.”',

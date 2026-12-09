@@ -42,3 +42,5 @@ U = dict(
     s3=[('How students will test their models', 'L168-170')],
     s5=[('Formative assessment', 'L189-192')]),
 )
+
+U['s3']['hyp_topics'] = 'how pressure changes with volume and with the amount of gas'

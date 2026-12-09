@@ -16,6 +16,8 @@ Short Version 2.0. Built December 2026.
 - Fonts: Public Sans and Fraunces must be installed (see `tools/template/README.md`). PDFs are made with
   `soffice --headless --convert-to pdf`.
 
-To change a drafted part: edit the text in the map or drafts file (drop the `!` once approved), rebuild
+Ron accepted all drafts on Dec 9, 2026, so the site PDFs are built with `--final`. Ron's other Dec 9 calls: no "From the original unit" sections (`legacy_spec.py` empties `extras`), no Brinicles appendix, a mid-unit model revision in every unit (`mid_insert`), and no links to Google Drive/Docs items (`noDrive()` in `unit.js` keeps the link text and drops bare Google addresses). Other outside links stay.
+
+To change a part: edit the text in the map or drafts file, rebuild
 the spec, run `node unit.js spec.json out.docx --final`, convert to PDF, and replace the file in
 `assets/files/units/` with the same name.

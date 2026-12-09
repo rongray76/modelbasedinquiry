@@ -42,3 +42,5 @@ U = dict(
     s3=[('How students will test their models', 'L154')],
     s5=[('Formative assessment', 'L174')]),
 )
+
+U['s3']['hyp_topics'] = 'how Earth moves and whether distance from the sun explains the seasons'

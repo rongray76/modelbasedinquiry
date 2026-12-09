@@ -220,5 +220,10 @@ for sk in ('s2', 's4', 's5'):
         if not v: spec[sk][k] = NOT
 for k in ('A1', 'A3', 'A4', 'B1', 'C1', 'C2', 'C3', 'D', 'E'):
     if not s1[k]: s1[k] = NOT
+mi = dr.get('mid_insert')
+if mi:
+    pos = next(k for k, t in enumerate(spec['s3']['tasks']) if t.get('num') == str(mi['after'])) + 1
+    tb = lambda x: [{'p': [{'t': l[2:]}], 'li': 0} if l.startswith('- ') else {'p': [{'t': l}]} for l in x.split('\n')]
+    spec['s3']['tasks'].insert(pos, {'mid': True, 'days': [{'p': [{'t': mi['days']}]}], 'hyp': tb(mi['hyp']), 'models': tb(mi['models']), 'extra': []})
 json.dump(spec, open(out_path, 'w'), indent=1, ensure_ascii=False)
 print('ok', out_path, 'tasks', len(spec['s3']['tasks']), 'summary', len(spec['s3']['summary']), 'F', len(s1['F']))

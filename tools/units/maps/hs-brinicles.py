@@ -46,3 +46,5 @@ U = dict(
     s4=[('Student supports and materials (Day 10)', 'L236-242')],
     s5=[('Formative assessment', 'L245-249'), ('Appendix 1: Freezing Point Depression Lab', 'L258-273')]),
 )
+
+U['s3']['mid_insert'] = dict(after=2, days='After Task 2 (part of a class period)', topics='phase changes, solubility, and concentration', note='Using sticky notes in three colors (add, change, remove), groups revise their initial models to show what happens to the salt when seawater freezes and how salty the water just under the ice becomes.')
