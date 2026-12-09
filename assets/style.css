@@ -1514,3 +1514,61 @@ html[data-guide-grade="hs"] .gu-card:not(.is-on), html[data-guide-grade="ms"] .g
 .gc-tools a { font-size: .85rem; font-weight: 600; padding: .25rem .7rem; border-radius: 999px; background: var(--tint, #f4f2ec); color: var(--ink); text-decoration: none; }
 .gc-tools a:hover { box-shadow: inset 0 0 0 1px var(--c, var(--ink)); }
 @media print { .guide-parts { display: none; } }
+
+/* Models and modeling page (.mm-) */
+.mm-elements { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.mm-tpl { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.mm-tpl .tpl-thumb img { height: 140px; }
+.mm-cycle { margin-top: 1rem; }
+.mm-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; margin-bottom: 1rem; }
+.mm-tabs button { font: inherit; text-align: left; cursor: pointer; background: #fff; color: var(--ink); border: 1px solid var(--line); border-top: 5px solid var(--c); border-radius: 10px; padding: .6rem .8rem .65rem; display: grid; grid-template-columns: auto 1fr; column-gap: .55rem; align-items: center; }
+.mm-tabs button:hover { border-color: var(--c); }
+.mm-tabs .mm-n { grid-row: span 2; width: 1.9rem; height: 1.9rem; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: .95rem; background: color-mix(in srgb, var(--c) 16%, #fff); color: var(--ink); }
+.mm-tabs b { font-family: var(--display); font-size: 1.02rem; line-height: 1.2; }
+.mm-tabs small { font-size: .76rem; color: var(--ink-soft); }
+.mm-tabs button[aria-selected="true"] { background: color-mix(in srgb, var(--c) 12%, #fff); border-color: var(--c); box-shadow: 0 2px 8px rgba(0,0,0,.07); }
+.mm-tabs button[aria-selected="true"] .mm-n { background: var(--c); color: #fff; }
+.mm-tabs button[aria-selected="true"][style*="yellow"] .mm-n { color: var(--ink); }
+.mm-cycle:not(.mm-js) .mm-tabs { display: none; }
+.mm-panel { background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--c); border-radius: var(--radius); padding: 1.3rem 1.5rem 1.4rem; margin-bottom: 1rem; }
+.mm-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.6rem; align-items: start; }
+.mm-k { margin: 0 0 .2rem; font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .09em; color: var(--ink-soft); }
+.mm-k a { color: inherit; }
+.mm-panel h3 { margin: 0 0 .5rem; }
+.mm-moves { padding-left: 1.15rem; margin: .4rem 0 .9rem; }
+.mm-moves li { margin-bottom: .35rem; }
+.mm-moves li::marker { color: var(--c); }
+.mm-qs { background: color-mix(in srgb, var(--c) 9%, #fff); border-radius: 10px; padding: .8rem 1rem; margin: .5rem 0 .9rem; }
+.mm-qh { margin: 0 0 .3rem; font-weight: 700; }
+.mm-qh span { font-weight: 400; color: var(--ink-soft); font-size: .9rem; }
+.mm-qs ul { margin: 0 0 .4rem; padding-left: 1.1rem; }
+.mm-qs li { margin-bottom: .25rem; }
+.mm-qlink { margin: 0; font-size: .92rem; }
+.mm-steps { border-top: 1px solid var(--line); padding-top: .6rem; }
+.mm-steps > summary { cursor: pointer; font-weight: 700; color: var(--blue); }
+.mm-steps > summary:hover { color: var(--magenta); }
+.mm-steps ol { margin: .6rem 0 0; padding-left: 1.3rem; }
+.mm-steps li { margin-bottom: .4rem; }
+.mm-fig { margin: 0; }
+.mm-fig img { width: 100%; height: auto; max-height: 440px; object-fit: contain; display: block; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.mm-fig figcaption { font-size: .9rem; font-style: italic; color: var(--ink-soft); margin-top: .4rem; text-align: center; }
+.mm-fig .ba-callout { margin: .8rem 0 0; }
+.mm-tests { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 0; }
+.mm-reading { list-style: none; padding: 0; margin: .6rem 0 0; display: grid; gap: .1rem; }
+.mm-reading li { padding: .7rem 0; border-bottom: 1px solid var(--line); display: grid; gap: .1rem; }
+.mm-reading li:last-child { border-bottom: 0; }
+.mm-reading a { font-weight: 700; text-decoration: none; }
+.mm-reading a:hover { text-decoration: underline; }
+.mm-reading cite { font-style: normal; }
+.mm-reading .mm-src { font-size: .85rem; color: var(--ink-soft); }
+.mm-reading span:last-child { font-size: .95rem; }
+@media (max-width: 1000px) {
+  .mm-elements { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mm-tpl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .mm-elements { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mm-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mm-grid, .mm-tests { grid-template-columns: 1fr; }
+  .mm-panel { padding: 1.1rem 1.1rem 1.2rem; }
+}
