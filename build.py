@@ -58,6 +58,7 @@ SECTIONS = [
     ]),
     ("Example units", "/units-phenomena/example-units/", [
         ("units-phenomena/example-units", "Example units"),
+        ("units-phenomena/example-units/cookies-in-a-hot-car", "Annotated: Cookies in a hot car"),
     ]),
     ("Teaching tools", "/support/", [
         ("support", "All teaching tools"),
