@@ -55,6 +55,7 @@ SECTIONS = [
         ("template/stage-descriptions/establishing-credibility", "5. Establishing credibility"),
         ("units-phenomena/phenomena-ideas", "Phenomena ideas"),
         ("template/designing-with-ai", "Designing with AI"),
+        ("template/driving-question-makeover", "Driving question makeover"),
     ]),
     ("Example units", "/units-phenomena/example-units/", [
         ("units-phenomena/example-units", "Example units"),
