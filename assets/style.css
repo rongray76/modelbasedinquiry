@@ -1093,3 +1093,30 @@ mark.ai-val { background: #dcebfa; color: #0a4f8c; border-radius: 3px; padding: 
 .lb-prev { left: .9rem; top: 50%; transform: translateY(-50%); }
 .lb-next { right: .9rem; top: 50%; transform: translateY(-50%); }
 @media (max-width: 640px) { .lb { padding: 3.5rem .6rem 4.5rem; } .lb-prev, .lb-next { top: auto; bottom: .8rem; transform: none; } .lb-prev { left: calc(50% - 56px); } .lb-next { right: calc(50% - 56px); } }
+
+/* MBI team page */
+.team-head { font-family: var(--display); text-align: center; margin: 0 0 1.4rem; }
+.team-leads { display: grid; gap: 1.5rem; }
+.team-lead, .team-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); border-top: 5px solid var(--tc, var(--blue)); }
+.team-c1 { --tc: #0b6fc2; } .team-c2 { --tc: #d81159; } .team-c3 { --tc: #9f7ce5; } .team-c4 { --tc: #ffb100; } .team-c5 { --tc: #49ba78; }
+.team-lead { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 1.8rem; padding: 1.6rem 1.8rem; align-items: start; }
+.team-photo { display: block; aspect-ratio: 1; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 4px #fff, 0 0 0 6px var(--tc, var(--blue)); }
+.team-photo img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 0; margin: 0; max-height: none; }
+.team-lead .team-photo { width: 170px; margin-top: .3rem; }
+.team-name { font-family: var(--display); font-size: 1.35rem; margin: 0 0 .15rem; text-align: left; }
+.team-name a { color: inherit; text-decoration: none; }
+.team-name a:hover { text-decoration: underline; }
+.team-role { margin: 0 0 .9rem; font-size: .92rem; font-weight: 600; color: var(--ink-soft); }
+.team-body p:last-child, .team-card p:last-child { margin-bottom: 0; }
+.team-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.team-card { padding: 1.6rem 1.4rem 1.4rem; font-size: .95rem; }
+.team-card .team-photo { width: 132px; margin: 0 auto 1.1rem; }
+.team-card .team-name, .team-card .team-role { text-align: center; }
+.team-card .team-name { font-size: 1.2rem; }
+@media (max-width: 1000px) { .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 680px) {
+  .team-grid { grid-template-columns: 1fr; }
+  .team-lead { grid-template-columns: 1fr; padding: 1.4rem; gap: 1rem; }
+  .team-lead .team-photo { width: 140px; margin: 0 auto; }
+  .team-lead .team-name, .team-lead .team-role { text-align: center; }
+}
