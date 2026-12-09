@@ -1,0 +1,71 @@
+{
+ "kind": "short",
+ "slug": "hs-lyme-disease-short",
+ "title": "Why are cases of Lyme disease increasing in the US and being experienced differently among some racial and ethnic groups?",
+ "footer": "Lyme disease (short version)",
+ "authorsPlain": "Tessa Alexander, Audrey Baird, Mackenzie Mace, Lauren Zielinski, Yue Bai, Stefani Chase, Ron Gray, Todd Campbell",
+ "short": {
+  "fullLink": "https://www.modelbasedinquiry.com/assets/files/units/hs-lyme-disease.pdf",
+  "title": {
+   "flag": true,
+   "b": "Why are cases of Lyme disease increasing in the US and being experienced differently among some racial and ethnic groups?",
+   "note": "Taken from the full version of this unit; the short version had no title or author fields."
+  },
+  "authors": {
+   "flag": true,
+   "b": "Tessa Alexander, Audrey Baird, Mackenzie Mace, Lauren Zielinski, Yue Bai, Stefani Chase, Ron Gray, Todd Campbell",
+   "note": "Taken from the full version of this unit; the short version had no title or author fields."
+  },
+  "focus": "High School Life Science",
+  "standards": "HS-LS2.C Ecosystem Dynamics, Functioning, and Resilience\nHS-LS2-6 Ecosystems maintain stability, but changing conditions can shift populations\nHS-LS2-7 Design solutions to reduce impacts of human activities on biodiversity",
+  "phenomenon": "Lyme disease is increasing in many parts of the United States, including areas where it was previously rare, and people from different racial and ethnic groups are experiencing different infection rates, diagnosis patterns, and health outcomes.",
+  "dq": "Why are cases of Lyme disease increasing in the US, and why are some racial and ethnic groups experiencing it differently?",
+  "justice": {
+   "flag": true,
+   "b": "Unequal exposure, diagnosis, and care: occupation, healthcare access, language, and medical racism shape who is exposed, who is diagnosed early, and who gets timely treatment. Students take this up in Task 8.",
+   "note": "Written by Claude from this unit’s target explanation and Task 8; the short version had no social justice field."
+  },
+  "target": "Lyme disease is caused by a **bacterium** (**Borrelia burgdorferi**) that is transmitted to humans through the bite of **infected ticks**, making it a **vector-borne disease**. The ticks that carry the bacteria are **ectotherms**, meaning their body temperature and activity depend on **environmental temperature** and **moisture**. Warmer conditions and increased precipitation linked to **climate change** have expanded the areas where ticks can live and have **lengthened the active season** of the **tick life cycle**, especially the **nymph stage**, which is most likely to bite humans because it is small and hard to detect. At the same time, **habitat fragmentation** and the reduction of predators have led to growth in **white-footed mouse populations**, which are highly **competent reservoir hosts** that carry the bacteria without getting sick. Reduced **biodiversity** in fragmented forests means ticks are more likely to feed on these competent hosts rather than on animals that do not carry the bacteria, increasing the chances that ticks become infected and can then infect humans.\nHowever, the rise in Lyme disease does not affect all groups equally. **Human activity** shapes where and how people encounter ticks, and **social determinants of health**, such as **occupation**, **access to healthcare**, **language**, and experiences of **medical racism**, influence who is more likely to be exposed, who is diagnosed early, and who receives timely treatment. As a result, some **racial and ethnic groups** face both greater exposure risks and greater barriers to effective care, leading to **differences in how Lyme disease is experienced and treated** across communities.",
+  "s2notes": "- Introduce maps and news reports about the rise of Lyme disease in the US\n- Students discuss prior experiences with ticks, outdoor spaces, or illness\n- Create an Initial Hypotheses List\n- Groups construct initial models showing possible causes and relationships\n- Whole class share-out of models",
+  "tasks": [
+   {
+    "num": 1,
+    "desc": "**Pathogen Jigsaw** - Students research different diseases to learn that pathogens behave differently and can spread by different mechanisms. Helps recognize Lyme disease as a vector-borne bacterial infection transmitted by ticks."
+   },
+   {
+    "num": 2,
+    "desc": "**Host Competency and Pathogenicity** - Students analyze why some animals carry Lyme bacteria more effectively than others and how the presence of certain host animals increases infection risk."
+   },
+   {
+    "num": 3,
+    "desc": "**Tick Life Cycle** - Students examine a tick’s multi-year life cycle and identify that nymph-stage ticks are most likely to bite humans and spread Lyme disease during warmer months."
+   },
+   {
+    "num": 4,
+    "desc": "**Limiting Factors and Carrying Capacity** - Students use simulations and the “Oh Deer” activity to explore how mouse and tick populations are affected by food, shelter, and predators. Shows how loss of predators can cause mouse populations to rise."
+   },
+   {
+    "mid": true,
+    "desc": "_Updating group models based on what we’ve learned so far._"
+   },
+   {
+    "num": 5,
+    "desc": "**Human Activity and Ecosystem Dynamics** - Students investigate how forest fragmentation, suburban development, and climate change increase human exposure to ticks."
+   },
+   {
+    "num": 6,
+    "desc": "**Changing Ecosystems Over Time** - Students work with real ecological data (Chimborazo case) to show how climate shifts can change species ranges, including ticks."
+   },
+   {
+    "num": 7,
+    "desc": "**Biodiversity and Habitat Fragmentation** - Students use the school grounds or local habitat to examine how biodiversity affects disease spread. Lower biodiversity increases risk."
+   },
+   {
+    "num": 8,
+    "desc": "**Social Determinants of Health** - Students analyze how occupation, healthcare access, past medical racism, and diagnostic representation lead to different experiences of Lyme disease among racial and ethnic groups. Students propose system-level solutions."
+   }
+  ],
+  "s4notes": "- Groups revise their models one final time using the Summary Table and shared evidence.\n- Gotta Have Checklist - As a class, generate the list of important scientific and social ideas necessary to explain the phenomenon.",
+  "s5notes": "- Students write an individual explanation.\n- Students exchange drafts, give feedback tied to the checklist, and revise before submitting."
+ }
+}

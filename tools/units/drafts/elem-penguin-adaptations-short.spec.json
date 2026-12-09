@@ -1,0 +1,51 @@
+{
+ "kind": "short",
+ "slug": "elem-penguin-adaptations-short",
+ "title": "The Remarkable Adaptations of the Emperor Penguin",
+ "footer": "Emperor penguins (short version)",
+ "authorsPlain": "Robyn Yewell",
+ "short": {
+  "fullLink": "https://www.modelbasedinquiry.com/assets/files/units/elem-penguin-adaptations.pdf",
+  "title": {
+   "flag": true,
+   "b": "The Remarkable Adaptations of the Emperor Penguin",
+   "note": "Taken from the full version of this unit; the short version had no title or author fields."
+  },
+  "authors": {
+   "flag": true,
+   "b": "Robyn Yewell",
+   "note": "Taken from the full version of this unit; the short version had no title or author fields."
+  },
+  "focus": "Upper Elementary (3-5) Life Science",
+  "standards": "3-LS4-2. Use evidence to explain how differences in traits help organisms survive.",
+  "phenomenon": "Emperor penguins live in Antarctica, where temperatures can be far below freezing. Yet, they do not freeze, even when walking and standing on ice for long periods.",
+  "dq": "With the extreme weather conditions in Antarctica, how do emperor penguins survive?",
+  "justice": "Not included in this unit.",
+  "target": "Emperor penguins have **structural and behavioral adaptations** that help them survive in very cold places. They have a thick layer of blubber and waterproof feathers that keep their bodies warm, and their feet use a heat exchange system so they do not freeze. They also have **special nasal passages** that help them keep heat when they breathe. Their black and white coloring helps them **camouflage** in the water. In addition to these body features, emperor penguins use **behavioral adaptations** like huddling together to share warmth and migrating to different places during the year to find food and raise their young. All of these adaptations help emperor penguins stay warm and survive in their icy habitat.",
+  "s2notes": "- Show short video of emperor penguins in winter conditions ([Expedition Emperor Penguin](https://www.youtube.com/watch?v=zZFHDFq_axk), starting at 10:36 to 11:46)\n- See-Think-Wonder routine\n- Build initial class hypotheses\n- Create initial models based on students’ ideas",
+  "tasks": [
+   {
+    "num": 1,
+    "desc": "**Structural Adaptations Investigation** - Students examine images, videos, and reference materials to identify physical traits of emperor penguins such as blubber, feather structure, body shape, feet, and coloring. Students annotate models to show how each feature could help the penguin stay warm or safe in Antarctica."
+   },
+   {
+    "num": 2,
+    "desc": "**Behavioral Adaptations Investigation** - Students observe and research behaviors such as huddling, taking turns incubating eggs, traveling long distances, and diving for food. Students add these behaviors to their models and discuss how they help penguins survive harsh conditions."
+   },
+   {
+    "mid": true,
+    "desc": "_Updating group models based on what we’ve learned so far._"
+   },
+   {
+    "num": 3,
+    "desc": "**Survival Research Inquiry** - Students generate research questions about how emperor penguins find food, raise young, avoid predators, and survive seasonal changes. Students work in small groups to investigate their questions and add new ideas to the model."
+   },
+   {
+    "num": 4,
+    "desc": "**Cause and Effect Discussion** - Students consider how living in Antarctica creates challenges for penguins and discuss how each adaptation they have identified helps penguins meet these challenges. Students refine explanations in their models based on evidence."
+   }
+  ],
+  "s4notes": "- Groups finalize models using two colors: structural and behavioral\n- Whole-class discussion to compare patterns across models\n- Create Gotta-Have-It Checklist of essential survival adaptations",
+  "s5notes": "- Students write evidence-based explanations using sentence stems.\n  - E.g., I learned that the behavior of huddling helps emperor penguins survive because it keeps them warm in the cold and we saw this in the video and diagrams in class."
+ }
+}

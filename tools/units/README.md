@@ -1,0 +1,21 @@
+# Example units on the v4.1 template
+
+Builds the example unit PDFs in `assets/files/units/` on the MBI Unit Template version 4.1 (full) and
+Short Version 2.0. Built December 2026.
+
+- `unit.js` renders a unit spec (JSON) as a Word file in the v4.1 layout. Add `--final` to hide the
+  yellow "DRAFT FOR REVIEW" marking on parts Claude drafted; without it you get review copies.
+- Four units came from their original Word files (v4.0): Lyme, Penguins, Cookies, Grand Staircase.
+  `extract_docx.py` pulls the answers out, and `normalize_v40.py` maps them onto v4.1 with the drafted
+  parts in `drafts/<slug>.drafts.json`.
+- The three short examples are hand-entered specs in `drafts/*-short.spec.json`.
+- The ten older units came from their original PDFs (still in the repo history: check out `assets/files/units/` at commit 703427c).
+  `pdf2lines.py` turns a PDF into numbered paragraphs, and `maps/<slug>.py` says which paragraphs go in
+  which part. Values starting with `!` are Claude's drafts.
+  `legacy_spec.py maps/<slug>.py` builds the spec. `coverage.py` checks that every original paragraph made it.
+- Fonts: Public Sans and Fraunces must be installed (see `tools/template/README.md`). PDFs are made with
+  `soffice --headless --convert-to pdf`.
+
+To change a drafted part: edit the text in the map or drafts file (drop the `!` once approved), rebuild
+the spec, run `node unit.js spec.json out.docx --final`, convert to PDF, and replace the file in
+`assets/files/units/` with the same name.

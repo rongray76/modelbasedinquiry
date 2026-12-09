@@ -1,0 +1,63 @@
+{
+ "kind": "short",
+ "slug": "ms-baking-cookies-short",
+ "title": "From Baking Cookies in Cars to Urban Heat Islands",
+ "footer": "Cookies in a hot car (short version)",
+ "authorsPlain": "Stephen Zawicki, Robyn Yewell, Yue Bai",
+ "short": {
+  "fullLink": "https://www.modelbasedinquiry.com/assets/files/units/ms-baking-cookies.pdf",
+  "title": {
+   "flag": true,
+   "b": "From Baking Cookies in Cars to Urban Heat Islands: The Physics and Inequities of a Warming World",
+   "note": "Taken from the full version of this unit; the short version had no title or author fields."
+  },
+  "authors": {
+   "flag": true,
+   "b": "Stephen Zawicki and Robyn Yewell; adapted by Yue Bai",
+   "note": "Taken from the full version of this unit; the short version had no title or author fields."
+  },
+  "focus": "Middle School Physical Science",
+  "standards": "MS-PS3.A: Definitions of Energy\nMS-PS3.B: Conservation of Energy and Energy Transfer\nMS-PS4: Waves and Their Applications in Technologies for Information Transfer\nMS-PS4.B: Electromagnetic Radiation",
+  "phenomenon": "Temperatures can reach up to 122°F in Phoenix, Arizona, during the summer months. The interiors of parked cars left out in the heat can reach temperatures that are so far higher such that cookies can be baked in a car.",
+  "dq": "Why do the cookies get hot enough to bake in a car on a hot summer day and why extreme heat is being experienced differently among some racial and ethnic groups?",
+  "justice": {
+   "flag": true,
+   "b": "Unequal exposure to extreme heat in cities: some neighborhoods, often home to people of color and people living in poverty, run much hotter than others. In Task 6, students use the Heat Vulnerability Index map and propose system-level solutions.",
+   "note": "Written by Claude from this unit’s driving question and Task 6; the short version had no social justice field."
+  },
+  "target": "Cars can get much hotter inside than the air outside because of how **heat energy** moves and gets trapped. The sun gives off **radiation**, which is energy that travels in light. When this light shines on a car, the inside surfaces **absorb** the energy and get hotter. These hot surfaces then warm the air through **conduction** (heat moving by touch) and **convection** (warm air rising and moving around). Usually, heat can escape into the air outside, but the **car windows trap heat**, keeping much of the warm air inside. As a result, the temperature inside the car rises very quickly. This same pattern of **heat transfer** also happens in cities where buildings and roads can **absorb and trap heat**, making some neighborhoods much hotter than others.",
+  "s2notes": "Video: [Baking Cookies in the Car!](https://www.youtube.com/watch?v=nRsAgrLwjQY)",
+  "tasks": [
+   {
+    "num": 1,
+    "desc": "**Newsela Reading Jigsaw** - Students do a jigsaw activity on a number of articles about thermal energy and discuss what they learned about heat, thermal energy, transference, temperature, and their relationship to the kinetic movement of molecules."
+   },
+   {
+    "num": 2,
+    "desc": "**Thermal Map of Our School** - Students collect temperature data at spots around school, share with a gallery walk, and discuss perceived patterns and relationships revealed by the data."
+   },
+   {
+    "num": 3,
+    "desc": "**Heat the Soda Can** - Students find their own ways to heat a can of soda filled with water without fire and maintain the temperature, taking temperature data over time. They share their results and analyses about which methods were most effective and efficient."
+   },
+   {
+    "mid": true,
+    "desc": "_Updating group models based on what we’ve learned so far._"
+   },
+   {
+    "num": 4,
+    "desc": "**Flowing Energy** - Students observe the movement of different colored liquids at different temperatures, developing models to explain the data. Students then watch a video about heat movement through air. Facilitate discussion focusing on movement at the molecular level."
+   },
+   {
+    "num": 5,
+    "desc": "**Greenhouse Simulation Lab** - Students use simulations to investigate the greenhouse effect, ending in a discussion connecting it to the interior of a car."
+   },
+   {
+    "num": 6,
+    "desc": "**Heat in Cities** - Students read reports on urban heat islands and use the Heat Vulnerability Index map to understand how some groups experience excessive heat differently. Students propose system-level solutions."
+   }
+  ],
+  "s4notes": "- Provide summary table for reference.\n- Introduce the “gotta-have checklist”. Remind students that these are consensus ideas about what must be included in their final evidence-based explanation.\n- Have students share their ideas while making a note as a whole class. Provide targeted questions and suggestions to finalize the list.\n- Map ideas and evidence from activities to the list: using a different color, coordinate the checklist items with the evidence gathered during the tasks to support the claims.",
+  "s5notes": "- Individual students will begin writing their final evidence-based explanation. Students will be given sentence stems to help guide their thinking and to make sure they are using evidence if needed.\n  - For example: “I learned _______ because in class we did _____ which showed that _____.”\n- Students will have all of the public records to reference and will have the remainder of class period to write their explanations."
+ }
+}
