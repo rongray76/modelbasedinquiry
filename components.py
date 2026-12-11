@@ -205,6 +205,8 @@ def expand(text):
             return event_note(arg)
         if name == "work-chooser":
             return work_chooser(arg)
+        if name == "posters":
+            return posters(arg)
         raise ValueError(f"Unknown component: {name}")
     return re.sub(r"<!--mbi:([\w-]+)(\s[^>]*?)?-->", rep, text)
 
@@ -816,3 +818,36 @@ def event_note(eid):
     return (f'<p class="ev-note" data-event-end="{c["end"]}"><span class="ev-note-k">{c["short"]}</span>'
             f'Hear about this book at {c["short"]}, {c["dates"]}. '
             f'<a href="/presentations/#{eid}">Session details</a></p>')
+
+
+# ---------------- Classroom posters (24 x 36 in PDFs in assets/files/posters/) ----------------
+POSTERS = [
+    ("good-model", "A good model shows what you can&#8217;t see",
+     "An example model of cookies baking in a hot car, with six numbered parts of a good model: system, parts, connections, hidden causes, science ideas, and evidence."),
+    ("good-explanation", "A good explanation answers why",
+     "The What, How, and Why levels as a staircase, with sentence starters, and a why explanation marked up as story, science ideas, and evidence."),
+    ("modeling-toolbox", "How do we draw our model?",
+     "Six drawing tools with examples: arrows, zoom-in windows, before/during/after panels, labels, a key, and a system boundary."),
+    ("models-never-finished", "Models are never finished",
+     "First, revised, and final example models, with what made the group change each one. Revising is how science works."),
+]
+
+
+def posters(arg=""):
+    """Poster cards. arg: 'all' or a comma list of poster slugs, e.g. <!--mbi:posters good-model,modeling-toolbox-->."""
+    want = [p[0] for p in POSTERS] if arg in ("", "all") else [a.strip() for a in arg.split(",")]
+    by = {p[0]: p for p in POSTERS}
+    cards = []
+    for slug in want:
+        _, title, blurb = by[slug]
+        pdf = f"/assets/files/posters/mbi-poster-{slug}.pdf"
+        cards.append(
+            f'<article class="tpl-card poster-card"><a class="tpl-thumb" href="{pdf}" target="_blank" rel="noopener">'
+            f'<img src="/assets/img/posters/mbi-poster-{slug}.jpg" alt="Preview of the poster: {title}" loading="lazy" width="480" height="720"></a>'
+            f'<div class="tpl-body"><h3>{title}</h3><p>{blurb}</p>'
+            f'<p class="tpl-links"><a href="{pdf}" target="_blank" rel="noopener">Download PDF</a></p></div></article>')
+    one = " poster-one" if len(cards) == 1 else ""
+    return (f'<div class="tpl-grid poster-grid{one}">' + "".join(cards) + "</div>"
+            '<p class="poster-print">Print at 24 x 36 in or 12 x 18 in (same shape). For other sizes, choose &#8220;fit to page.&#8221; '
+            'All four posters use the same phenomenon, cookies baking in a hot car, so they work as a set. '
+            'The models on them are examples drawn for the posters, not student work.</p>')
