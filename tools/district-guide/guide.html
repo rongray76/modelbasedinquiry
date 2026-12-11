@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Model-Based Inquiry District Partnerships: A Guide for District and School Leaders</title>
+<style>
+@font-face { font-family: "Fraunces"; src: url("../flyer/fonts/fontsource-variable-fraunces-5.3.1/package/files/fraunces-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Public Sans"; src: url("../flyer/fonts/fontsource-public-sans-5.3.1/package/files/public-sans-latin-400-normal.woff2"); font-weight: 400; }
+@font-face { font-family: "Public Sans"; src: url("../flyer/fonts/fontsource-public-sans-5.3.1/package/files/public-sans-latin-600-normal.woff2"); font-weight: 600; }
+@font-face { font-family: "Public Sans"; src: url("../flyer/fonts/fontsource-public-sans-5.3.1/package/files/public-sans-latin-700-normal.woff2"); font-weight: 700; }
+@font-face { font-family: "Public Sans"; src: url("../flyer/fonts/fontsource-public-sans-5.3.1/package/files/public-sans-latin-800-normal.woff2"); font-weight: 800; }
+
+@page { size: 8.5in 11in; margin: 0; }
+:root {
+  --blue: #0b6fc2; --magenta: #d81159; --purple: #8a63d9; --yellow: #ffb100; --green: #2f9e5f;
+  --ink: #18202e; --soft: #4a5568; --paper: #fbfaf6; --line: #e4e1d8; --night: #121a2b;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Public Sans", sans-serif; color: var(--ink); background: var(--paper);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; font-size: 9.4pt; line-height: 1.42; }
+.page { width: 8.5in; height: 11in; display: flex; flex-direction: column; overflow: hidden; position: relative; page-break-after: always; }
+.page:last-child { page-break-after: auto; }
+.stripe { display: flex; height: 0.08in; flex: none; }
+.stripe span { flex: 1; }
+.body { gap: 0.15in; padding-bottom: 0.4in; padding-top: 0.2in; }
+.pnum { position: absolute; right: 0.55in; bottom: 0.2in; font-size: 7.4pt; color: #8a909c; }
+.body { flex: 1 1 auto; padding: 0.24in 0.55in 0.45in; display: flex; flex-direction: column; gap: 0.2in; }
+
+h2 { font-family: "Fraunces", serif; font-weight: 600; font-size: 14.5pt; line-height: 1.15; margin-bottom: 0.08in; }
+h3 { font-size: 9.8pt; font-weight: 700; line-height: 1.25; }
+.k { font-size: 6.8pt; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+p.lead { font-size: 9.8pt; color: var(--soft); }
+
+/* Header */
+header { background: var(--night); color: #fff; padding: 0.27in 0.55in 0.23in; display: flex; gap: 0.35in; align-items: center; flex: none; }
+header .txt { flex: 1; }
+.kicker { font-weight: 800; font-size: 8.4pt; letter-spacing: 0.16em; text-transform: uppercase; color: var(--yellow); margin-bottom: 0.1in; }
+h1 { font-family: "Fraunces", serif; font-weight: 600; font-size: 27pt; line-height: 1.04; letter-spacing: -0.01em; }
+h1 em { font-style: normal; color: #ffd36b; }
+.sub { margin-top: 0.12in; font-size: 10.5pt; line-height: 1.45; color: #d6dbe6; max-width: 5.4in; }
+header .mark { width: 1in; height: 1in; flex: none; }
+.minihead { flex: none; padding: 0.2in 0.55in 0.14in; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); background: #fff; }
+.minihead .brand { display: flex; align-items: center; gap: 0.09in; font-family: "Fraunces", serif; font-weight: 600; font-size: 11pt; }
+.minihead img { width: 0.3in; height: 0.3in; }
+.minihead span.t { font-size: 7.6pt; color: var(--soft); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* Page 1 */
+.two { display: grid; grid-template-columns: 1.05fr 1fr; gap: 0.34in; }
+.stages { list-style: none; display: grid; gap: 0.05in; margin-top: 0.08in; }
+.stages li { display: grid; grid-template-columns: 0.24in 1fr; align-items: center; font-size: 8.8pt; }
+.stages .n { width: 0.19in; height: 0.19in; border-radius: 50%; color: #fff; font-weight: 800; font-size: 7.6pt; display: grid; place-items: center; }
+.stages b { font-weight: 700; }
+.stages span.d { color: var(--soft); }
+.see { list-style: none; display: grid; gap: 0.06in; margin-top: 0.06in; }
+.see li { position: relative; padding-left: 0.16in; font-size: 8.9pt; color: var(--soft); }
+.see li::before { content: ""; position: absolute; left: 0; top: 0.055in; width: 0.07in; height: 0.07in; border-radius: 50%; background: var(--magenta); }
+.see b { color: var(--ink); }
+
+.flex { background: #eef5fc; border: 1px solid #cfe2f5; border-left: 5px solid var(--blue); border-radius: 10px; padding: 0.13in 0.18in 0.15in; }
+.flex h2 { font-size: 12.5pt; margin-bottom: 0.07in; }
+.flex .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.08in 0.16in; }
+.flex b { display: block; font-size: 9pt; margin-bottom: 0.02in; }
+.flex p { font-size: 8.2pt; color: var(--soft); line-height: 1.38; }
+
+.path { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.1in; }
+.phase { --c: var(--blue); background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: 9px; padding: 0.1in 0.11in 0.11in; display: flex; flex-direction: column; }
+.phase.p2 { --c: var(--magenta); } .phase.p3 { --c: var(--purple); } .phase.p4 { --c: var(--green); }
+.phase .k { color: var(--c); }
+.phase .t { font-size: 7.3pt; color: var(--soft); font-weight: 600; }
+.phase h3 { font-family: "Fraunces", serif; font-weight: 600; font-size: 14pt; margin: 0.02in 0 0.03in; }
+.phase .goal { font-weight: 600; font-size: 8.4pt; line-height: 1.32; margin-bottom: 0.06in; }
+.phase ul { padding-left: 0.13in; font-size: 7.9pt; line-height: 1.34; color: var(--ink); }
+.phase li { margin-bottom: 0.03in; }
+.phase .next { margin-top: auto; padding-top: 0.06in; border-top: 1px dashed var(--line); font-size: 7.3pt; color: var(--soft); line-height: 1.3; }
+.phase .next b { color: var(--ink); }
+.row2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 0.16in; }
+.team { display: flex; flex-direction: column; gap: 0.08in; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 0.12in 0.16in; }
+.team h2 { font-size: 12.5pt; margin-bottom: 0.04in; }
+.team p { font-size: 8.2pt; color: var(--soft); line-height: 1.38; }
+.bands { display: grid; grid-template-columns: 1fr 1fr; gap: 0.05in; }
+.bands span { color: #fff; border-radius: 7px; padding: 0.05in 0.08in; font-family: "Fraunces", serif; font-weight: 600; font-size: 9.6pt; line-height: 1.15; }
+.bands em { display: block; font-style: normal; font-family: "Public Sans", sans-serif; font-weight: 600; font-size: 7pt; opacity: .95; margin-top: 0.02in; }
+.pathnote { font-size: 8.2pt; color: var(--soft); margin-top: 0.07in; }
+
+/* Page 2 */
+.deliv { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.12in; }
+.dcard { background: #fff; border: 1px solid var(--line); border-radius: 9px; padding: 0.11in 0.12in 0.12in; display: flex; flex-direction: column; }
+.dcard h3 { font-family: "Fraunces", serif; font-weight: 600; font-size: 11.5pt; margin-bottom: 0.03in; }
+.dcard > p { font-size: 8pt; color: var(--soft); line-height: 1.36; margin-bottom: 0.08in; }
+.sample { margin-top: auto; background: var(--paper); border: 1px dashed #cfcabc; border-radius: 7px; padding: 0.07in; }
+.sample .k { color: var(--soft); font-size: 6pt; margin-bottom: 0.05in; }
+.kgrid { display: grid; grid-template-columns: 0.3in repeat(3, 1fr); gap: 2px; font-size: 6.3pt; line-height: 1.2; }
+.kgrid span { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0.03in; min-height: 0.3in; display: flex; align-items: center; }
+.kgrid .h { background: none; border: 0; min-height: 0; font-weight: 700; color: var(--soft); padding: 0 0.03in 0.01in; }
+.kgrid .rh { background: var(--ink); color: #fff; border-color: var(--ink); font-weight: 700; justify-content: center; }
+.prog { display: grid; gap: 0.04in; }
+.prog div, .year div { display: grid; grid-template-columns: 0.36in 1fr; gap: 0.05in; font-size: 7.2pt; line-height: 1.28; align-items: start; }
+.prog b { background: var(--ink); color: #fff; border-radius: 3px; text-align: center; font-size: 6.6pt; padding: 0.01in 0; }
+.year { display: grid; gap: 0.05in; }
+.year div { grid-template-columns: 0.46in 1fr; }
+
+.roles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.1in; }
+.role { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--blue); border-radius: 8px; padding: 0.08in 0.1in; }
+.role.r2 { border-left-color: var(--magenta); } .role.r3 { border-left-color: var(--purple); } .role.r4 { border-left-color: var(--green); }
+.role b { display: block; font-size: 8.7pt; margin-bottom: 0.02in; line-height: 1.25; }
+.role span { font-size: 7.7pt; color: var(--soft); line-height: 1.34; display: block; }
+.formats { font-size: 8pt; color: var(--soft); margin-top: 0.07in; }
+.formats b { color: var(--ink); }
+
+.fit { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3in; }
+.fit ul { list-style: none; display: grid; gap: 0.06in; }
+.fit li { font-size: 8.4pt; color: var(--soft); line-height: 1.38; }
+.fit li b { color: var(--ink); }
+.budget p { font-size: 8.4pt; color: var(--soft); line-height: 1.4; margin-bottom: 0.06in; }
+
+.cta { margin-top: 0; background: var(--night); color: #e8ecf4; border-radius: 12px; padding: 0.18in 0.22in; display: grid; grid-template-columns: 1fr auto auto; gap: 0.26in; align-items: center; }
+.cta h2 { color: #fff; font-size: 15pt; margin-bottom: 0.05in; }
+.steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.14in; margin: 0.06in 0 0.1in; }
+.steps li { font-size: 7.8pt; color: #c3cbdb; line-height: 1.32; }
+.steps b { display: block; color: #fff; font-size: 8.6pt; }
+.steps .n { display: inline-grid; place-items: center; width: 0.17in; height: 0.17in; border-radius: 50%; background: var(--yellow); color: var(--night); font-weight: 800; font-size: 7pt; margin-bottom: 0.03in; }
+.email { display: inline-block; background: #fff; color: var(--night); font-weight: 700; font-size: 10pt; padding: 0.05in 0.15in; border-radius: 999px; }
+.qr { text-align: center; font-size: 6.6pt; color: #c3cbdb; line-height: 1.3; }
+.qr .box { background: #fff; padding: 0.05in; border-radius: 6px; margin-bottom: 0.04in; }
+.qr img { width: 0.82in; height: 0.82in; display: block; }
+.cstl { width: 1in; background: #fff; border-radius: 6px; padding: 0.05in; }
+.fine { font-size: 6.4pt; color: #8a909c; line-height: 1.35; margin-top: -0.06in; padding-right: 0.55in; }
+</style>
+</head>
+<body>
+
+<!-- Page 1 -->
+<div class="page">
+  <header>
+    <div class="txt">
+      <p class="kicker">A guide for district and school leaders</p>
+      <h1>Model-Based Inquiry<br><em>District Partnerships</em></h1>
+      <p class="sub">A flexible, multi-year pathway to coherent, phenomenon-driven science from kindergarten through grade 12, built around your schools&rsquo; needs.</p>
+    </div>
+    <img class="mark" src="../../assets/img/mbi-mark.png" alt="">
+  </header>
+  <div class="stripe"><span style="background:#0b6fc2"></span><span style="background:#d81159"></span><span style="background:#9f7ce5"></span><span style="background:#ffb100"></span><span style="background:#49ba78"></span></div>
+
+  <div class="body">
+    <div class="two">
+      <div>
+        <h2>What is Model-Based Inquiry?</h2>
+        <p class="lead">MBI is a framework for designing and teaching science units. Each unit is anchored in a real phenomenon that students work to explain over several weeks, through five stages:</p>
+        <ol class="stages">
+          <li><span class="n" style="background:#0b6fc2">1</span><span><b>Planning for engagement</b> <span class="d">with important science ideas</span></span></li>
+          <li><span class="n" style="background:#d81159">2</span><span><b>Eliciting ideas</b> <span class="d">about the phenomenon</span></span></li>
+          <li><span class="n" style="background:#9f7ce5">3</span><span><b>Negotiating ideas and evidence</b> <span class="d">through tasks</span></span></li>
+          <li><span class="n" style="background:#e09c00">4</span><span><b>Building consensus</b> <span class="d">as a class</span></span></li>
+          <li><span class="n" style="background:#49ba78">5</span><span><b>Establishing credibility</b> <span class="d">with evidence-based explanations</span></span></li>
+        </ol>
+      </div>
+      <div>
+        <h2>What you see in MBI classrooms</h2>
+        <ul class="see">
+          <li><b>Students explaining real events,</b> from a playground slide too hot to touch to a disease on the rise.</li>
+          <li><b>Models that change.</b> Students draw, test, and revise models as tools for reasoning.</li>
+          <li><b>Thinking made public.</b> Class records track ideas and evidence across the whole unit.</li>
+          <li><b>Explanations built on evidence,</b> written and reviewed by students themselves.</li>
+          <li><b>Connections to community,</b> including social justice where a phenomenon touches it.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="row2">
+    <div class="flex">
+      <h2>Shaped around your district</h2>
+      <div class="grid">
+        <div><b>Any size</b><p>Work with one school, one grade band, or a whole district.</p></div>
+        <div><b>Your choice of services</b><p>Pick the phases and services that fit. Skip or combine the rest.</p></div>
+        <div><b>Your timeline</b><p>Timelines below are typical. We adjust them to your calendar and budget.</p></div>
+        <div><b>Room to change</b><p>We revisit the plan with you as the work goes on and your needs shift.</p></div>
+      </div>
+    </div>
+    <div class="team">
+      <div class="tt"><h2>You&rsquo;re hiring a team</h2><p>Every partnership is supported by our team of professional learning specialists, with expertise across the grade bands. We match specialists to the grade levels and goals in your plan.</p></div>
+      <div class="bands"><span style="background:#0b6fc2">Elementary<em>K&ndash;5</em></span><span style="background:#d81159">Middle school<em>6&ndash;8</em></span><span style="background:#8a63d9">High school<em>9&ndash;12</em></span><span style="background:#2f9e5f">Leadership<em>Coaches and leaders</em></span></div>
+    </div>
+    </div>
+
+    <div>
+      <h2>The pathway</h2>
+      <div class="path">
+        <div class="phase">
+          <p class="k">Phase 1</p><p class="t">Typically 1 to 3 months</p>
+          <h3>Explore</h3>
+          <p class="goal">Decide whether MBI fits your goals, and plan a pilot.</p>
+          <ul>
+            <li>Briefing for district and school leaders</li>
+            <li>Review of the science units you use now</li>
+            <li>Sample MBI session with your teachers</li>
+            <li>Written recommendations and a plan</li>
+          </ul>
+          <p class="next"><b>Next when</b> leaders agree on goals and choose a pilot team.</p>
+        </div>
+        <div class="phase p2">
+          <p class="k">Phase 2</p><p class="t">Typically a semester to a year</p>
+          <h3>Pilot</h3>
+          <p class="goal">Teacher-leaders learn MBI by teaching it.</p>
+          <ul>
+            <li>Foundational workshop with published units</li>
+            <li>Coaching during a first MBI unit</li>
+            <li>Debriefs on student models and explanations</li>
+            <li>Short report on results and next steps</li>
+          </ul>
+          <p class="next"><b>Next when</b> pilot teachers have taught a unit and can share what they learned.</p>
+        </div>
+        <div class="phase p3">
+          <p class="k">Phase 3</p><p class="t">Typically 1 to 2 years</p>
+          <h3>Build</h3>
+          <p class="goal">Build a coherent K&ndash;12 program around your students.</p>
+          <ul>
+            <li>Unit design institute for your teachers</li>
+            <li>K&ndash;12 plan and articulation document</li>
+            <li>Peer review of district-designed units</li>
+            <li>Learning for coaches and teacher-leaders</li>
+          </ul>
+          <p class="next"><b>Next when</b> each grade band has MBI units and the articulation document is in use.</p>
+        </div>
+        <div class="phase p4">
+          <p class="k">Phase 4</p><p class="t">Ongoing</p>
+          <h3>Sustain</h3>
+          <p class="goal">Your own teacher-leaders carry the work forward.</p>
+          <ul>
+            <li>Train-the-trainer for teacher-leaders</li>
+            <li>Sessions for principals and leaders</li>
+            <li>Plan for bringing new teachers on board</li>
+            <li>Yearly check-in and plan refresh</li>
+          </ul>
+          <p class="next"><b>The goal:</b> MBI is part of how your district teaches science, led by your own people.</p>
+        </div>
+      </div>
+      <p class="pathnote">Most districts start with Explore. If your teachers already know MBI, you can start further along.</p>
+    </div>
+  </div>
+  <p class="pnum">1 of 2</p>
+</div>
+
+<!-- Page 2 -->
+<div class="page p2">
+  <div class="minihead">
+    <span class="brand"><img src="../../assets/img/mbi-mark.png" alt="">Model-Based Inquiry</span>
+    <span class="t">District Partnerships</span>
+  </div>
+  <div class="stripe"><span style="background:#0b6fc2"></span><span style="background:#d81159"></span><span style="background:#9f7ce5"></span><span style="background:#ffb100"></span><span style="background:#49ba78"></span></div>
+
+  <div class="body">
+    <div>
+      <h2>What your district will have</h2>
+      <p class="lead" style="margin-bottom:0.1in">In the Build phase, we create three documents with your teachers, in your district&rsquo;s own language. Samples below.</p>
+      <div class="deliv">
+        <div class="dcard">
+          <h3>A K&ndash;12 plan</h3>
+          <p>The units and phenomena each grade band uses, by discipline, so each year builds on the last.</p>
+          <div class="sample"><p class="k">Sample</p>
+            <div class="kgrid">
+              <span class="h"></span><span class="h">Life</span><span class="h">Earth/space</span><span class="h">Physical</span>
+              <span class="rh">K&ndash;2</span><span>Bean plants that lean to the window</span><span>Shadows that move across the playground</span><span>Toy cars that roll farther</span>
+              <span class="rh">3&ndash;5</span><span>Emperor penguins</span><span>Meteor Crater</span><span>Too hot to touch</span>
+              <span class="rh">6&ndash;8</span><span>Polar bears in peril</span><span>The Grand Staircase</span><span>Cookies in a hot car</span>
+              <span class="rh">9&ndash;12</span><span>Lyme disease</span><span>The day Japan moved</span><span>Brinicles</span>
+            </div>
+          </div>
+        </div>
+        <div class="dcard">
+          <h3>An articulation document</h3>
+          <p>How six core MBI practices grow from K to 12, so teachers see what came before and what comes next.</p>
+          <div class="sample"><p class="k">Sample: models</p>
+            <div class="prog">
+              <div><b>K&ndash;2</b><span>Draw and act out what happens; add to a class model</span></div>
+              <div><b>3&ndash;5</b><span>Label causes; revise the model once mid-unit</span></div>
+              <div><b>6&ndash;8</b><span>Show unseen mechanisms; annotate with evidence</span></div>
+              <div><b>9&ndash;12</b><span>Test predictions; justify choices; state limits</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="dcard">
+          <h3>A professional learning plan</h3>
+          <p>The learning each role needs, in the order it needs it, across the years of the partnership.</p>
+          <div class="sample"><p class="k">Sample: one year</p>
+            <div class="year">
+              <div><b>Summer</b><span>Unit design institute for the pilot team</span></div>
+              <div><b>Fall</b><span>Coaching cycles during the first unit</span></div>
+              <div><b>Winter</b><span>Leader session on what to look for</span></div>
+              <div><b>Spring</b><span>Peer review of new units; plan next year</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h2>Professional learning for every role</h2>
+      <div class="roles">
+        <div class="role"><b>Teachers new to MBI</b><span>Teach a published unit with support, and learn to work with students&rsquo; models and ideas.</span></div>
+        <div class="role r2"><b>Experienced MBI teachers</b><span>Design units with the MBI template, peer review units, and add social justice connections.</span></div>
+        <div class="role r3"><b>Teacher-leaders and coaches</b><span>Lead unit design groups, coach colleagues, and facilitate MBI professional learning.</span></div>
+        <div class="role r4"><b>Principals and district leaders</b><span>Know what MBI looks like in a classroom and support it through coaching, not evaluation.</span></div>
+      </div>
+      <p class="formats"><b>Formats:</b> summer institutes, school-year workshop days, coaching cycles, unit design labs, support for professional learning communities, and virtual follow-ups.</p>
+    </div>
+
+    <div class="fit">
+      <div>
+        <h2>Works with what you already have</h2>
+        <ul>
+          <li><b>Your adopted curriculum.</b> MBI is a way of designing and teaching, not a replacement. Teachers use it to strengthen adopted units, adapt them to local phenomena, or fill gaps.</li>
+          <li><b>Your standards.</b> MBI units are built on the NGSS and its three dimensions.</li>
+          <li><b>Your initiatives.</b> We fit the work to PLCs, coaching programs, and equity goals already under way.</li>
+        </ul>
+      </div>
+      <div class="budget">
+        <h2>Planning and budget</h2>
+        <p>Because every partnership is shaped around your district&rsquo;s size, goals, and starting point, we don&rsquo;t list set prices. After a planning conversation, we send a written proposal with a quote for the phases you choose.</p>
+        <p>Districts often use professional development funds, school improvement budgets, or grants. We can describe the work for a board presentation or a funding application.</p>
+      </div>
+    </div>
+
+    <div class="cta">
+      <div>
+        <h2>Let&rsquo;s talk about your district</h2>
+        <ol class="steps">
+          <li><span class="n">1</span><b>Email us</b>Your district, grade levels, and goals.</li>
+          <li><span class="n">2</span><b>Planning conversation</b>We learn where you want to go.</li>
+          <li><span class="n">3</span><b>Proposal and quote</b>A written plan with costs and a timeline.</li>
+        </ol>
+        <span class="email">contact@modelbasedinquiry.com</span>
+      </div>
+      <div class="qr"><div class="box"><img src="qr.svg" alt=""></div>modelbasedinquiry.com/<br>district-partnerships</div>
+      <img class="cstl" src="../../assets/img/work/nau-cstl.png" alt="Northern Arizona University Center for STEM Teaching and Learning">
+    </div>
+    <p class="fine">Partnerships are supported by the MBI team of professional learning specialists, led by Ron Gray and Todd Campbell, authors of the Model-Based Inquiry book series from NSTA Press, with the Center for STEM Teaching and Learning at Northern Arizona University.</p>
+  </div>
+  <p class="pnum">2 of 2</p>
+</div>
+</body>
+</html>

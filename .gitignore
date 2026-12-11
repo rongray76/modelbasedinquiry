@@ -2,3 +2,4 @@ tools/.img.tmp
 __pycache__/
 .DS_Store
 tools/template/fonts/
+tools/flyer/fonts/

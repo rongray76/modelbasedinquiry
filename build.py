@@ -86,7 +86,7 @@ SECTIONS = [
     ]),
     ("Work with us", "/professional-learning/", [
         ("professional-learning", "Professional learning"),
-        ("consulting", "Consulting"),
+        ("district-partnerships", "District partnerships"),
         ("presentations", "Presentations"),
         ("about-mbi/mbi-team", "MBI team"),
     ]),
@@ -110,6 +110,7 @@ REDIRECTS = {
     "units-phenomena": "/units-phenomena/example-units/",
     "about-mbi": "/about-mbi/what-is-mbi/",
     "template": "/template/mbi-template/",
+    "consulting": "/district-partnerships/",
 }
 
 
