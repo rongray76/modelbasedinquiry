@@ -203,8 +203,52 @@ def expand(text):
             return events_line()
         if name == "event-note":
             return event_note(arg)
+        if name == "work-chooser":
+            return work_chooser(arg)
         raise ValueError(f"Unknown component: {name}")
     return re.sub(r"<!--mbi:([\w-]+)(\s[^>]*?)?-->", rep, text)
+
+
+# ---------------- Workshop or partnership? (Professional learning + District partnerships) ----------------
+WORK_OPTIONS = [
+    ("pl", "/professional-learning/", "Workshops", "1 to 3 days, on-site",
+     "Choose a workshop if you want to:",
+     ["Introduce MBI to a group of teachers",
+      "Try MBI before making a longer commitment",
+      "Build specific skills, like teaching our published units or designing your own",
+      "Fit professional learning into one or a few dates"],
+     "See workshop options"),
+    ("dp", "/district-partnerships/", "District partnerships", "Multi-year, flexible",
+     "Choose a partnership if you want to:",
+     ["Build coherence across grades, schools, or the whole district",
+      "Design units around your own students and community",
+      "Grow your own teacher-leaders and coaches",
+      "Get ongoing coaching and support, not a one-time event"],
+     "See the partnership pathway"),
+]
+
+
+def work_chooser(here):
+    """Side-by-side cards that help visitors pick a workshop or a district partnership.
+    `here` is "pl" or "dp": that card is marked as the current page."""
+    cards = []
+    for key, url, title, kicker, lead, items, cta in WORK_OPTIONS:
+        lis = "".join(f"<li>{e(i)}</li>" for i in items)
+        if key == here:
+            foot = '<p class="wc-here">You are here</p>'
+            cls = " wc-current"
+        else:
+            foot = f'<a class="btn btn-primary btn-small wc-go" href="{url}">{e(cta)} <span aria-hidden="true">&rarr;</span></a>'
+            cls = ""
+        cards.append(f'<div class="wc-card wc-{key}{cls}"><p class="wc-k">{e(kicker)}</p>'
+                     f'<h3>{e(title)}</h3><p class="wc-lead">{e(lead)}</p><ul>{lis}</ul>{foot}</div>')
+    return ('<section class="block wc" aria-labelledby="which-fits">'
+            '<h2 id="which-fits">Workshop or partnership?</h2>'
+            '<p>We work with schools and districts in two ways. Pick the one that fits what you are looking for.</p>'
+            f'<div class="wc-grid">{"".join(cards)}</div>'
+            '<p class="wc-note"><b>Not sure?</b> Many districts start with a workshop, and a workshop can be the first step of a partnership. '
+            '<a href="mailto:contact@modelbasedinquiry.com?subject=Workshop%20or%20partnership%3F">Email us</a> and we will help you decide.</p>'
+            '</section>')
 
 
 # ---------------- Teaching tools (the /support/ pages) ----------------

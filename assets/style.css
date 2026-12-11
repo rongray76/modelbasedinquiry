@@ -1665,3 +1665,19 @@ html[data-guide-grade="hs"] .gu-card:not(.is-on), html[data-guide-grade="ms"] .g
 .team-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
 .team-initials { display: grid !important; place-items: center; background: var(--tc, var(--blue)); color: #fff; font-family: var(--display); font-weight: 600; font-size: 2.2rem; letter-spacing: .02em; }
 @media (max-width: 600px) { .team-grid-4 { grid-template-columns: 1fr; } }
+/* Workshop or partnership? chooser (.wc-), on Professional learning and District partnerships */
+.wc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0 .9rem; }
+.wc-card { --c: var(--blue); background: var(--card); border: 1px solid var(--line); border-top: 6px solid var(--c); border-radius: var(--radius); padding: 1.15rem 1.3rem 1.25rem; display: flex; flex-direction: column; }
+.wc-card.wc-dp { --c: var(--green); }
+.wc-card.wc-current { background: #f6f4ee; border-style: solid; }
+.wc-k { font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--c); margin: 0 0 .15rem; }
+.prose .wc-card h3 { margin: 0 0 .35rem; font-size: 1.45rem; }
+.wc-lead { font-weight: 600; font-size: .95rem; margin: 0 0 .4rem; }
+.prose .wc-card ul { margin: 0 0 1rem; padding-left: 1.15rem; font-size: .94rem; line-height: 1.5; }
+.prose .wc-card li { margin: 0 0 .3rem; }
+.wc-go { margin-top: auto; align-self: flex-start; }
+.wc-here { margin: auto 0 0; align-self: flex-start; font-size: .8rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-soft); background: #e9e5da; border-radius: 999px; padding: .35rem .8rem; }
+.wc-note { font-size: .95rem; color: var(--ink-soft); }
+.wc-note b { color: var(--ink); }
+.wc-bridge { margin-top: 1rem; font-size: .96rem; color: var(--ink-soft); border-left: 4px solid var(--green); padding: .2rem 0 .2rem .9rem; }
+@media (max-width: 760px) { .wc-grid { grid-template-columns: 1fr; } }
