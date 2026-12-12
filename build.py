@@ -40,6 +40,7 @@ DEFAULT_DESC = ("Model-Based Inquiry (MBI) is a research-based framework for des
 SECTIONS = [
     ("Learn MBI", "/about-mbi/what-is-mbi/", [
         ("about-mbi/what-is-mbi", "What is MBI?"),
+        ("about-mbi/why-mbi", "Why MBI?"),
         ("about-mbi/stages-of-mbi", "The five stages"),
         ("about-mbi/adaptations-by-grade-level", "MBI across grade levels"),
         ("about-mbi/faq", "FAQ"),
