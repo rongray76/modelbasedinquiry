@@ -713,7 +713,7 @@ EVENTS = [
         "title": "Model-Based Inquiry in Earth and Space Sciences",
         "short": "The newest book: worlds apart, a tsunami, a dam, and a village on the move.",
         "desc": "A first look at the newest book in the series and its four units: Worlds Apart, The Great Sumatran Tsunami of &rsquo;04, That Dam River!, and The Dislocation of the Alaskan Village of Newtok. Units span Earth&rsquo;s place in the universe, Earth&rsquo;s systems, human activity, and global climate change.",
-        "placeholder": "Earth and Space Sciences", "book": "/books-articles/#h.mfihyc5qe538",
+        "cover": "/assets/img/books/cover-earth-space.jpg", "book": "/books-articles/#h.mfihyc5qe538",
         "presenters": "Ron Gray and Todd Campbell", "teacher": "Audrey Baird", "when": "", "room": "",
     },
     {
