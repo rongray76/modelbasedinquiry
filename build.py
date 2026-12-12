@@ -86,7 +86,7 @@ SECTIONS = [
     ]),
     ("Work with us", "/professional-learning/", [
         ("professional-learning", "Professional learning"),
-        ("district-partnerships", "District partnerships"),
+        ("district-partnerships", "School and district partnerships"),
         ("presentations", "Presentations"),
         ("about-mbi/mbi-team", "MBI team"),
     ]),

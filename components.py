@@ -211,7 +211,7 @@ def expand(text):
     return re.sub(r"<!--mbi:([\w-]+)(\s[^>]*?)?-->", rep, text)
 
 
-# ---------------- Workshop or partnership? (Professional learning + District partnerships) ----------------
+# ---------------- Workshop or partnership? (Professional learning + School and district partnerships) ----------------
 WORK_OPTIONS = [
     ("pl", "/professional-learning/", "Workshops", "1 to 3 days, on-site",
      "Choose a workshop if you want to:",
@@ -220,9 +220,9 @@ WORK_OPTIONS = [
       "Build specific skills, like teaching our published units or designing your own",
       "Fit professional learning into one or a few dates"],
      "See workshop options"),
-    ("dp", "/district-partnerships/", "District partnerships", "Multi-year, flexible",
+    ("dp", "/district-partnerships/", "School and district partnerships", "Multi-year, flexible",
      "Choose a partnership if you want to:",
-     ["Build coherence across grades, schools, or the whole district",
+     ["Build coherence across the grades in your school, or across your district",
       "Design units around your own students and community",
       "Grow your own teacher-leaders and coaches",
       "Get ongoing coaching and support, not a one-time event"],
@@ -231,7 +231,7 @@ WORK_OPTIONS = [
 
 
 def work_chooser(here):
-    """Side-by-side cards that help visitors pick a workshop or a district partnership.
+    """Side-by-side cards that help visitors pick a workshop or a school or district partnership.
     `here` is "pl" or "dp": that card is marked as the current page."""
     cards = []
     for key, url, title, kicker, lead, items, cta in WORK_OPTIONS:
@@ -248,7 +248,7 @@ def work_chooser(here):
             '<h2 id="which-fits">Workshop or partnership?</h2>'
             '<p>We work with schools and districts in two ways. Pick the one that fits what you are looking for.</p>'
             f'<div class="wc-grid">{"".join(cards)}</div>'
-            '<p class="wc-note"><b>Not sure?</b> Many districts start with a workshop, and a workshop can be the first step of a partnership. '
+            '<p class="wc-note"><b>Not sure?</b> Many schools and districts start with a workshop, and a workshop can be the first step of a partnership. '
             '<a href="mailto:contact@modelbasedinquiry.com?subject=Workshop%20or%20partnership%3F">Email us</a> and we will help you decide.</p>'
             '</section>')
 
