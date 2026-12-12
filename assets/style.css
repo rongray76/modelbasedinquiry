@@ -1690,3 +1690,7 @@ html[data-guide-grade="hs"] .gu-card:not(.is-on), html[data-guide-grade="ms"] .g
 @media (max-width: 900px) { .poster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .poster-grid.poster-one { grid-template-columns: minmax(0, 1fr); } }
 .poster-inline { margin-top: 1.4rem; }
+
+/* Book unit image credits */
+.bu-credit { font-size: .74rem; color: var(--ink-soft); margin-top: .8rem; }
+.bu-credit a { color: inherit; }
