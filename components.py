@@ -255,7 +255,7 @@ def work_chooser(here):
             '</section>')
 
 
-# ---------------- Teaching tools (the /support/ pages) ----------------
+# ---------------- Teaching guides (the /support/ pages, under "Teaching resources") ----------------
 # (slug, title, group, one-line description, stages that use it)
 SUPPORT = [
     ("unpacking-the-standards", "Unpacking the Standards", "plan", "Clarify what students need to know and be able to do.", [1]),
@@ -332,9 +332,16 @@ def support_bottom(slug):
     st = ""
     if stages:
         chips = "".join(f'<a class="flow-pill s{n}" href="{stage_url(n)}"><b>{n}</b> {e(STAGES[n][0])}</a>' for n in stages)
-        st = f'<div class="sup-where"><h2>Where this shows up</h2><p>The Template guide points to this tool at these stages.</p><div class="sup-where-chips">{chips}</div></div>'
-    return (f'<aside class="sup-bottom">{st}<div class="sup-related"><h2>Related tools</h2><ul>{rel_html}</ul>'
-            f'<a class="text-link" href="/support/">All teaching tools <span aria-hidden="true">&rarr;</span></a></div></aside>')
+        st = f'<div class="sup-where"><h2>Where this shows up</h2><p>The Template guide points to this guide at these stages.</p><div class="sup-where-chips">{chips}</div></div>'
+    mats = [t for t in TEMPLATES if t[6] == slug]
+    mat = ""
+    if mats:
+        lis = "".join(f'<li><a href="/assets/files/{t[0]}" target="_blank" rel="noopener"><b>{e(t[3])}</b>'
+                      f'<span>{e(t[4])}</span></a></li>' for t in mats)
+        mat = (f'<div class="sup-related sup-mats"><h2>Classroom materials for this guide</h2><ul>{lis}</ul>'
+               f'<a class="text-link" href="{MATERIALS}">All classroom materials <span aria-hidden="true">&rarr;</span></a></div>')
+    return (f'<aside class="sup-bottom">{st}{mat}<div class="sup-related"><h2>Related guides</h2><ul>{rel_html}</ul>'
+            f'<a class="text-link" href="/support/">All teaching guides <span aria-hidden="true">&rarr;</span></a></div></aside>')
 
 
 def model_bridge():
@@ -668,11 +675,12 @@ def guide_enhance(body, n):
 
 
 def guide_tools(n):
-    """Bottom of each Template guide page: every teaching tool tagged for this stage."""
+    """Bottom of each Template guide page: every teaching guide tagged for this stage."""
     rows = [r for r in SUPPORT if n in r[4] or not r[4]]
     lis = "".join(f'<li><a href="/support/{r[0]}/"><b>{e(r[1])}</b><span>{e(r[3])}</span></a></li>' for r in rows)
-    return (f'<aside class="sup-bottom guide-tools"><div class="sup-related"><h2>Teaching tools for Stage {n}</h2>'
-            f'<ul>{lis}</ul><a class="text-link" href="/support/">All teaching tools <span aria-hidden="true">&rarr;</span></a>'
+    return (f'<aside class="sup-bottom guide-tools"><div class="sup-related"><h2>Teaching guides for Stage {n}</h2>'
+            f'<ul>{lis}</ul><a class="text-link" href="/support/">All teaching guides <span aria-hidden="true">&rarr;</span></a>'
+            f' <a class="text-link" href="{MATERIALS}">Classroom materials <span aria-hidden="true">&rarr;</span></a>'
             '</div></aside>')
 
 
@@ -822,12 +830,15 @@ def event_note(eid):
             f'<a href="/presentations/#{eid}">Session details</a></p>')
 
 
-# ---------------- Small templates (Teaching tools page, #templates) ----------------
-# Not the unit template. Each row: (pdf, docx or None, thumbnail, title, blurb, group, home tool slug, stages).
-# Files live in assets/files/; thumbnails are letter-page PNGs (about 595 px on the long-ish side).
+# ---------------- Classroom materials (/classroom-materials/) ----------------
+# Printables for class. Not the unit template. Each row: (pdf, docx or None, thumbnail, title, blurb, group,
+# home guide slug, stages). Files live in assets/files/; thumbnails are letter-page PNGs (770 x 595 or 595 x 770).
+# To add one, add a row. Each guide page lists the rows whose home is that guide.
+MATERIALS = "/classroom-materials/"
 TEMPLATE_GROUPS = [
     ("model", "Modeling", '<a href="/assets/files/templates/mbi-model-templates-all.pdf" target="_blank" rel="noopener">'
      'Blank, before/during/after, and revision planner in one PDF</a>'),
+    ("explain", "Explaining", ""),
     ("assess", "Peer review and assessment", ""),
 ]
 TEMPLATES = [
@@ -847,6 +858,14 @@ TEMPLATES = [
      "support-models-and-modeling/templates/mbi-model-template-social-justice.png", "Model with the social side",
      "Two pages for units with a social justice connection: a model with space for who is affected and how, then prompts for why and what could be done.",
      "model", "social-justice-connections", [2, 3, 4]),
+    ("guides/what-how-why-handout.pdf", None,
+     "classroom-materials/what-how-why-handout.png", "What, How, and Why handout",
+     "Two pages on the three levels of explanation, with what students typically do, language cues, and an example for each.",
+     "explain", "explanation", [4, 5]),
+    ("guides/mbi-rubric.pdf", None,
+     "classroom-materials/mbi-rubric.png", "Explanation rubric",
+     "One page for scoring final evidence-based explanations on four criteria, from Not yet to Advanced. Share it before students write.",
+     "assess", "assessing-mbi", [5]),
     ("guides/mbi-peer-review-guide.pdf", "guides/mbi-peer-review-guide.docx",
      "support/templates/mbi-peer-review-guide.png", "Peer review guide",
      "A two-page form for students to review each other's final evidence-based explanations, criterion by criterion.",
@@ -855,8 +874,10 @@ TEMPLATES = [
 
 
 def templates_section(arg=""):
-    """Template cards grouped by TEMPLATE_GROUPS. arg: '' or 'all' for every group, or a group key."""
+    """Template cards grouped by TEMPLATE_GROUPS. arg: '' or 'all' for every group (with group headings),
+    or one group key (no heading, so the page can give it its own)."""
     out = []
+    single = arg not in ("", "all")
     for g, gname, extra in TEMPLATE_GROUPS:
         if arg not in ("", "all") and arg != g:
             continue
@@ -877,7 +898,8 @@ def templates_section(arg=""):
                 f'<div class="tpl-stages">{stage_dots(stages)}</div>{more}'
                 f'<p class="tpl-links">{links}</p></div></article>')
         note = f'<p class="tpl-all">{extra}</p>' if extra else ""
-        out.append(f'<h3 class="tpl-group-h">{gname}</h3><div class="tpl-grid tpl-small">{"".join(cards)}</div>{note}')
+        head = "" if single else f'<h3 class="tpl-group-h">{gname}</h3>'
+        out.append(f'{head}<div class="tpl-grid tpl-small">{"".join(cards)}</div>{note}')
     return "".join(out)
 
 

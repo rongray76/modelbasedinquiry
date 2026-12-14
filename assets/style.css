@@ -1748,3 +1748,23 @@ html[data-guide-grade="hs"] .gu-card:not(.is-on), html[data-guide-grade="ms"] .g
 .tpl-all { margin-top: 1rem; font-size: .93rem; }
 @media (max-width: 900px) { .tpl-small { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .tpl-small { grid-template-columns: minmax(0, 1fr); } }
+
+/* Teaching resources: Teaching guides (/support/) and Classroom materials (/classroom-materials/), Dec 14 */
+.cm-jump { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 .6rem; }
+.cm-jump a { font-weight: 700; font-size: .9rem; text-decoration: none; color: var(--ink); background: var(--card); border: 1.5px solid var(--line); border-radius: 999px; padding: .35rem .9rem; }
+.cm-jump a:hover { border-color: var(--ink); }
+.cm-note { font-size: .95rem; color: var(--ink-soft); }
+.cm-callout { display: flex; flex-wrap: wrap; gap: .3rem .7rem; align-items: baseline; margin-top: 1rem; padding: .9rem 1.1rem; border-radius: 12px; background: #fff8e6; border: 1px solid #f3d58a; border-left: 5px solid var(--yellow); color: var(--ink); text-decoration: none; }
+.cm-callout b { font-family: var(--display); font-size: 1.08rem; }
+.cm-callout span { color: var(--ink-soft); }
+.cm-callout:hover { border-color: var(--yellow); }
+#modeling, #explaining, #assessment, #posters { scroll-margin-top: 1rem; }
+.guide-tools .text-link + .text-link { margin-left: 1.2rem; }
+.sup-mats li a { border-left: 4px solid var(--yellow); }
+/* Keep the six menu items on one line each ("Teaching resources" is longer than the old label) */
+@media (min-width: 901px) { .site-nav > ul > li > a { white-space: nowrap; } }
+@media (min-width: 901px) and (max-width: 1200px) {
+  .site-nav > ul { gap: 0; }
+  .site-nav > ul > li > a { padding: .55rem .5rem; font-size: .9rem; }
+}
+@media (min-width: 901px) and (max-width: 1020px) { .brand span { font-size: .95em; } .site-nav > ul > li > a { padding: .5rem .38rem; font-size: .86rem; } }
