@@ -207,6 +207,8 @@ def expand(text):
             return work_chooser(arg)
         if name == "posters":
             return posters(arg)
+        if name == "templates":
+            return templates_section(arg)
         raise ValueError(f"Unknown component: {name}")
     return re.sub(r"<!--mbi:([\w-]+)(\s[^>]*?)?-->", rep, text)
 
@@ -818,6 +820,65 @@ def event_note(eid):
     return (f'<p class="ev-note" data-event-end="{c["end"]}"><span class="ev-note-k">{c["short"]}</span>'
             f'Hear about this book at {c["short"]}, {c["dates"]}. '
             f'<a href="/presentations/#{eid}">Session details</a></p>')
+
+
+# ---------------- Small templates (Teaching tools page, #templates) ----------------
+# Not the unit template. Each row: (pdf, docx or None, thumbnail, title, blurb, group, home tool slug, stages).
+# Files live in assets/files/; thumbnails are letter-page PNGs (about 595 px on the long-ish side).
+TEMPLATE_GROUPS = [
+    ("model", "Modeling", '<a href="/assets/files/templates/mbi-model-templates-all.pdf" target="_blank" rel="noopener">'
+     'Blank, before/during/after, and revision planner in one PDF</a>'),
+    ("assess", "Peer review and assessment", ""),
+]
+TEMPLATES = [
+    ("templates/mbi-model-template-blank.pdf", "templates/mbi-model-template-blank.docx",
+     "support-models-and-modeling/templates/mbi-model-template-blank.png", "Blank model",
+     "One open drawing space with a key and a self-check, plus lines for the written explanation. Gives students the most freedom.",
+     "model", "models-and-modeling", [2, 3, 4]),
+    ("templates/mbi-model-template-before-during-after.pdf", "templates/mbi-model-template-before-during-after.docx",
+     "support-models-and-modeling/templates/mbi-model-template-before-during-after.png", "Before, during, and after",
+     "Three panels for three moments in time, each with space to note what is happening. Good when the phenomenon is a change.",
+     "model", "models-and-modeling", [2, 3, 4]),
+    ("templates/mbi-model-revision-planner.pdf", "templates/mbi-model-revision-planner.docx",
+     "support-models-and-modeling/templates/mbi-model-revision-planner.png", "Model revision planner",
+     "A Keep / Change / Add organizer with revision questions, for groups to use before they redraw.",
+     "model", "models-and-modeling", [3, 4]),
+    ("templates/mbi-model-template-social-justice.pdf", "templates/mbi-model-template-social-justice.docx",
+     "support-models-and-modeling/templates/mbi-model-template-social-justice.png", "Model with the social side",
+     "Two pages for units with a social justice connection: a model with space for who is affected and how, then prompts for why and what could be done.",
+     "model", "social-justice-connections", [2, 3, 4]),
+    ("guides/mbi-peer-review-guide.pdf", "guides/mbi-peer-review-guide.docx",
+     "support/templates/mbi-peer-review-guide.png", "Peer review guide",
+     "A two-page form for students to review each other's final evidence-based explanations, criterion by criterion.",
+     "assess", "peer-review", [5]),
+]
+
+
+def templates_section(arg=""):
+    """Template cards grouped by TEMPLATE_GROUPS. arg: '' or 'all' for every group, or a group key."""
+    out = []
+    for g, gname, extra in TEMPLATE_GROUPS:
+        if arg not in ("", "all") and arg != g:
+            continue
+        cards = []
+        for pdf, docx, thumb, title, blurb, grp, home, stages in TEMPLATES:
+            if grp != g:
+                continue
+            p = f"/assets/files/{pdf}"
+            links = f'<a href="{p}" target="_blank" rel="noopener">PDF</a>'
+            if docx:
+                links += f' <a href="/assets/files/{docx}" download title="Editable Word file">Word</a>'
+            hl = SUPPORT_LABELS.get(home, "")
+            more = f'<p class="tpl-home">More in <a href="/support/{home}/">{e(hl)}</a></p>' if hl else ""
+            cards.append(
+                f'<article class="tpl-card"><a class="tpl-thumb" href="{p}" target="_blank" rel="noopener">'
+                f'<img src="/assets/img/{thumb}" alt="Preview of the {e(title.lower())} template" loading="lazy"></a>'
+                f'<div class="tpl-body"><h3>{e(title)}</h3><p>{e(blurb)}</p>'
+                f'<div class="tpl-stages">{stage_dots(stages)}</div>{more}'
+                f'<p class="tpl-links">{links}</p></div></article>')
+        note = f'<p class="tpl-all">{extra}</p>' if extra else ""
+        out.append(f'<h3 class="tpl-group-h">{gname}</h3><div class="tpl-grid tpl-small">{"".join(cards)}</div>{note}')
+    return "".join(out)
 
 
 # ---------------- Classroom posters (24 x 36 in PDFs in assets/files/posters/) ----------------

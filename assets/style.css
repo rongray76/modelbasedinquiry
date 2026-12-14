@@ -1738,3 +1738,13 @@ html[data-guide-grade="hs"] .gu-card:not(.is-on), html[data-guide-grade="ms"] .g
   .why-dl dd { margin-bottom: .6rem; }
 }
 .prose .why-aud-k + h2, .why-aud-k + h2 { margin-top: 0; }
+
+/* Small templates on the Teaching tools page (#templates) */
+.tpl-group-h { margin: 1.6rem 0 .2rem; font-size: 1.15rem; }
+.tpl-small { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.tpl-small .tpl-thumb img { height: 140px; }
+.tpl-stages { display: flex; align-items: center; gap: .25rem; flex-wrap: wrap; margin: 0 0 .45rem; font-size: .82rem; }
+.tpl-body p.tpl-home { font-size: .85rem; margin: 0 0 .7rem; }
+.tpl-all { margin-top: 1rem; font-size: .93rem; }
+@media (max-width: 900px) { .tpl-small { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .tpl-small { grid-template-columns: minmax(0, 1fr); } }
