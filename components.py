@@ -836,13 +836,19 @@ def event_note(eid):
 # To add one, add a row. Each guide page lists the rows whose home is that guide.
 MATERIALS = "/classroom-materials/"
 TEMPLATE_GROUPS = [
+    ("launch", "Launching a unit", ""),
     ("model", "Modeling", '<a href="/assets/files/templates/mbi-model-templates-all.pdf" target="_blank" rel="noopener">'
      'Blank, before/during/after, and revision planner in one PDF</a>'),
     ("investigate", "Investigating", ""),
+    ("talk", "Talking and sharing ideas", ""),
     ("explain", "Explaining", ""),
     ("assess", "Peer review and assessment", ""),
 ]
 TEMPLATES = [
+    ("templates/mbi-notice-and-wonder.pdf", "templates/mbi-notice-and-wonder.docx",
+     "classroom-materials/mbi-notice-and-wonder.png", "Notice and wonder",
+     "One page for the first look at the anchoring phenomenon: what students notice, what they wonder, the question they most want to figure out, a first idea about why, and what it reminds them of from their own lives.",
+     "launch", "phenomena-and-driving-questions", [2]),
     ("templates/mbi-model-template-blank.pdf", "templates/mbi-model-template-blank.docx",
      "support-models-and-modeling/templates/mbi-model-template-blank.png", "Blank model",
      "One open drawing space with a key and a self-check, plus lines for the written explanation. Gives students the most freedom.",
@@ -879,6 +885,14 @@ TEMPLATES = [
      "classroom-materials/mbi-back-to-our-model-exit-ticket.png", "Back to our model exit ticket",
      "A half-page slip (two per sheet) for the end of any activity: what we did, how it connects to our model, what to add or change, and a question we have now.",
      "investigate", "models-and-modeling", [3, 4]),
+    ("templates/mbi-talk-moves-table-tent.pdf", "templates/mbi-talk-moves-table-tent.docx",
+     "classroom-materials/mbi-talk-moves-table-tent.png", "Talk moves table tent",
+     "A tent card for each table, folded from one landscape page. One side has moves for sharing and building on ideas; the other has moves for evidence and the model.",
+     "talk", "facilitating-productive-discussions", [2, 3, 4, 5]),
+    ("templates/mbi-gallery-walk-feedback.pdf", "templates/mbi-gallery-walk-feedback.docx",
+     "classroom-materials/mbi-gallery-walk-feedback.png", "Gallery walk feedback",
+     "A visitor sheet for leaving a strength, a question, and a suggestion with a reason on three groups' models, plus a page for the presenting group to sort its feedback and decide what to change.",
+     "talk", "share-out-sessions", [2, 3, 4]),
     ("guides/what-how-why-handout.pdf", None,
      "classroom-materials/what-how-why-handout.png", "What, How, and Why handout",
      "Two pages on the three levels of explanation, with what students typically do, language cues, and an example for each.",
