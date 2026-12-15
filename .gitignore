@@ -3,3 +3,6 @@ __pycache__/
 .DS_Store
 tools/template/fonts/
 tools/flyer/fonts/
+tools/rubric/fontsource-*/
+tools/rubric/*.tgz
+tools/rubric/mbi-rubric.pdf

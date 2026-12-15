@@ -939,7 +939,7 @@ TEMPLATES = [
      "explain", "explanation", [4, 5]),
     ("guides/mbi-rubric.pdf", None,
      "classroom-materials/mbi-rubric.png", "Explanation rubric",
-     "One page for scoring final evidence-based explanations on four criteria, from Not yet to Advanced. Share it before students write.",
+     "One page for scoring final evidence-based explanations on four criteria, from Not yet to Advanced, with questions students can use to check their own work. Colors match the Good explanations handouts.",
      "assess", "assessing-mbi", [5]),
     ("guides/mbi-peer-review-guide.pdf", "guides/mbi-peer-review-guide.docx",
      "support/templates/mbi-peer-review-guide.png", "Peer review guide",
