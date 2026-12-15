@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What You'll See in an MBI Classroom: A Walkthrough Guide for Principals</title>
+<style>
+@font-face { font-family: "Fraunces"; src: url("../flyer/fonts/fontsource-variable-fraunces-5.3.1/package/files/fraunces-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Public Sans"; src: url("../flyer/fonts/fontsource-public-sans-5.3.1/package/files/public-sans-latin-400-normal.woff2"); font-weight: 400; }
+@font-face { font-family: "Public Sans"; src: url("../flyer/fonts/fontsource-public-sans-5.3.1/package/files/public-sans-latin-600-normal.woff2"); font-weight: 600; }
+@font-face { font-family: "Public Sans"; src: url("../flyer/fonts/fontsource-public-sans-5.3.1/package/files/public-sans-latin-700-normal.woff2"); font-weight: 700; }
+@font-face { font-family: "Public Sans"; src: url("../flyer/fonts/fontsource-public-sans-5.3.1/package/files/public-sans-latin-800-normal.woff2"); font-weight: 800; }
+
+@page { size: 8.5in 11in; margin: 0; }
+:root {
+  --blue: #0b6fc2; --magenta: #d81159; --purple: #8a63d9; --yellow: #ffb100; --green: #2f9e5f;
+  --ink: #18202e; --soft: #4a5568; --paper: #fbfaf6; --line: #e4e1d8; --night: #121a2b;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Public Sans", sans-serif; color: var(--ink); background: var(--paper);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; font-size: 8.6pt; line-height: 1.38; }
+.page { width: 8.5in; height: 11in; display: flex; flex-direction: column; overflow: hidden; position: relative; }
+.stripe { display: flex; height: 0.08in; flex: none; }
+.stripe span { flex: 1; }
+.body { flex: 1 1 auto; min-height: 0; padding: 0.16in 0.5in 0.36in; display: flex; flex-direction: column; gap: 0.12in; }
+.pnum { position: absolute; right: 0.5in; bottom: 0.17in; font-size: 7.2pt; color: #8a909c; }
+
+h2 { font-family: "Fraunces", serif; font-weight: 600; font-size: 13pt; line-height: 1.15; margin-bottom: 0.06in; }
+h2 small { font-family: "Public Sans", sans-serif; font-size: 8.2pt; font-weight: 400; color: var(--soft); margin-left: 0.06in; }
+
+header { background: var(--night); color: #fff; padding: 0.2in 0.5in 0.17in; display: flex; gap: 0.3in; align-items: center; flex: none; }
+header .txt { flex: 1; }
+.kicker { font-weight: 800; font-size: 8pt; letter-spacing: 0.16em; text-transform: uppercase; color: var(--yellow); margin-bottom: 0.08in; }
+h1 { font-family: "Fraunces", serif; font-weight: 600; font-size: 24pt; line-height: 1.04; letter-spacing: -0.01em; }
+h1 em { font-style: normal; color: #ffd36b; }
+.sub { margin-top: 0.08in; font-size: 9.6pt; line-height: 1.42; color: #d6dbe6; max-width: 5.7in; }
+header .mark { width: 0.85in; height: 0.85in; flex: none; }
+
+/* Stages */
+.stages { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.07in; }
+.st { --c: var(--blue); background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: 8px; padding: 0.07in 0.08in 0.08in; display: flex; flex-direction: column; }
+.st.s2 { --c: var(--magenta); } .st.s3 { --c: #9f7ce5; } .st.s4 { --c: #e09c00; } .st.s5 { --c: #49ba78; }
+.st .n { display: inline-grid; place-items: center; width: 0.18in; height: 0.18in; border-radius: 50%; background: var(--c); color: #fff; font-weight: 800; font-size: 7.4pt; margin-bottom: 0.03in; }
+.st h3 { font-family: "Fraunces", serif; font-weight: 600; font-size: 9.4pt; line-height: 1.12; margin-bottom: 0.03in; min-height: 0.29in; }
+.st p { font-size: 7.6pt; line-height: 1.33; color: var(--soft); }
+.st .wall { margin-top: auto; padding-top: 0.05in; border-top: 1px dashed var(--line); font-size: 7.1pt; line-height: 1.3; color: var(--soft); }
+.st .wall b { color: var(--ink); }
+.st.s1 { background: #f4f7fb; }
+.note { font-size: 7.8pt; color: var(--soft); margin-top: 0.05in; }
+
+/* Look-fors */
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.12in; }
+.col { background: #fff; border: 1px solid var(--line); border-radius: 9px; padding: 0.09in 0.12in 0.1in; }
+.col .k { font-size: 6.8pt; font-weight: 800; letter-spacing: 0.13em; text-transform: uppercase; color: var(--blue); margin-bottom: 0.05in; }
+.col.c2 .k { color: var(--magenta); } .col.c3 .k { color: #2f9e5f; }
+.col ul { list-style: none; display: grid; gap: 0.045in; }
+.col li { position: relative; padding-left: 0.13in; font-size: 7.9pt; line-height: 1.34; color: var(--soft); }
+.col li::before { content: ""; position: absolute; left: 0; top: 0.05in; width: 0.06in; height: 0.06in; border-radius: 50%; background: var(--blue); }
+.col.c2 li::before { background: var(--magenta); } .col.c3 li::before { background: #2f9e5f; }
+.col b { color: var(--ink); }
+
+/* On purpose */
+.purpose { background: #fff8e8; border: 1px solid #f3dfae; border-left: 5px solid var(--yellow); border-radius: 10px; padding: 0.08in 0.16in 0.09in; }
+.purpose h2 { font-size: 12pt; margin-bottom: 0.06in; }
+.pgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.045in 0.22in; }
+.pgrid div { font-size: 7.9pt; line-height: 1.34; color: var(--soft); }
+.pgrid b { display: block; color: var(--ink); font-size: 8.3pt; }
+
+/* Questions */
+.qs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.16in; }
+.qbox h2 { font-size: 12pt; margin-bottom: 0.05in; }
+.qbox ol { list-style: none; display: grid; gap: 0.035in; counter-reset: q; }
+.qbox li { counter-increment: q; position: relative; padding-left: 0.2in; font-size: 8.2pt; line-height: 1.34; }
+.qbox li::before { content: counter(q); position: absolute; left: 0; top: 0.005in; width: 0.14in; height: 0.14in; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 800; font-size: 6.6pt; display: grid; place-items: center; }
+.qbox li span { color: var(--soft); }
+.qbox .tip { margin-top: 0.06in; font-size: 7.6pt; color: var(--soft); }
+
+/* CTA */
+.cta { margin-top: auto; background: var(--night); color: #e8ecf4; border-radius: 12px; padding: 0.13in 0.2in; display: grid; grid-template-columns: 1fr auto auto; gap: 0.22in; align-items: center; }
+.cta h2 { color: #fff; font-size: 13.5pt; margin-bottom: 0.04in; }
+.cta p { font-size: 8.2pt; color: #c3cbdb; line-height: 1.4; margin-bottom: 0.08in; }
+.cta p b { color: #fff; }
+.email { display: inline-block; background: #fff; color: var(--night); font-weight: 700; font-size: 9.2pt; padding: 0.04in 0.14in; border-radius: 999px; }
+.qr { text-align: center; font-size: 6.4pt; color: #c3cbdb; line-height: 1.3; }
+.qr .box { background: #fff; padding: 0.05in; border-radius: 6px; margin-bottom: 0.04in; }
+.qr img { width: 0.72in; height: 0.72in; display: block; }
+.cstl { width: 0.95in; background: #fff; border-radius: 6px; padding: 0.05in; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="txt">
+      <p class="kicker">A walkthrough guide for principals and instructional leaders</p>
+      <h1>What you&rsquo;ll see in an<br><em>MBI science classroom</em></h1>
+      <p class="sub">An MBI unit spends weeks helping students explain one real-world puzzle. A short visit catches one moment in that story. Use this guide to recognize it and start a useful conversation. It is for noticing and support, not evaluation.</p>
+    </div>
+    <img class="mark" src="../../assets/img/mbi-mark.png" alt="">
+  </header>
+  <div class="stripe"><span style="background:#0b6fc2"></span><span style="background:#d81159"></span><span style="background:#9f7ce5"></span><span style="background:#ffb100"></span><span style="background:#49ba78"></span></div>
+
+  <div class="body">
+    <div>
+      <h2>First, find where the class is in the unit <small>Ask a student, or look at what&rsquo;s posted.</small></h2>
+      <div class="stages">
+        <div class="st s1"><span class="n">1</span><h3>Planning for engagement</h3>
+          <p>Teacher work before the unit: choosing the phenomenon, the driving question, and the explanation students will build.</p>
+          <p class="wall"><b>You won&rsquo;t see it in class.</b> Ask to see the unit plan.</p></div>
+        <div class="st s2"><span class="n">2</span><h3>Eliciting ideas</h3>
+          <p>Students meet the phenomenon, share what they notice and wonder, and draw first models in groups. Expect many ideas, some wrong.</p>
+          <p class="wall"><b>Posted:</b> driving question, first models, initial hypotheses.</p></div>
+        <div class="st s3"><span class="n">3</span><h3>Negotiating ideas and evidence</h3>
+          <p>The longest stage. Investigations, readings, and data, each tied to the phenomenon. Groups revise their models.</p>
+          <p class="wall"><b>Posted:</b> a summary table of what each activity taught.</p></div>
+        <div class="st s4"><span class="n">4</span><h3>Building consensus</h3>
+          <p>Groups finish and share their models, and the class agrees on what a strong explanation must include.</p>
+          <p class="wall"><b>Posted:</b> a class consensus model and final criteria.</p></div>
+        <div class="st s5"><span class="n">5</span><h3>Establishing credibility</h3>
+          <p>Students write evidence-based explanations, peer review them against class criteria, and revise.</p>
+          <p class="wall"><b>Visible:</b> drafts with peer feedback.</p></div>
+      </div>
+    </div>
+
+    <div>
+      <h2>Look-fors on any day</h2>
+      <div class="three">
+        <div class="col"><p class="k">Students are</p>
+          <ul>
+            <li><b>Talking to each other</b> about the phenomenon, not only to the teacher.</li>
+            <li><b>Using models to think,</b> with labels, cross-outs, and revisions.</li>
+            <li><b>Tying evidence to ideas:</b> &ldquo;This shows&hellip;&rdquo; &ldquo;That doesn&rsquo;t fit because&hellip;&rdquo;</li>
+          </ul></div>
+        <div class="col c2"><p class="k">The teacher is</p>
+          <ul>
+            <li><b>Asking &ldquo;how do you know?&rdquo;</b> more than giving answers.</li>
+            <li><b>Connecting today&rsquo;s task</b> to the driving question.</li>
+            <li><b>Building on student ideas,</b> including ones still being tested.</li>
+          </ul></div>
+        <div class="col c3"><p class="k">The room shows</p>
+          <ul>
+            <li><b>The phenomenon and driving question,</b> posted for all to see.</li>
+            <li><b>Public records</b> of class thinking: hypotheses, summary tables, open questions.</li>
+            <li><b>Models in draft,</b> often several versions from one group.</li>
+          </ul></div>
+      </div>
+    </div>
+
+    <div class="purpose">
+      <h2>What may look off, and why it&rsquo;s on purpose</h2>
+      <div class="pgrid">
+        <div><b>Wrong ideas go uncorrected for now.</b>Early ideas are surfaced to be tested. Evidence sorts them out over the next days.</div>
+        <div><b>Models look messy and unfinished.</b>Drafts are thinking in progress. Revision is where learning happens.</div>
+        <div><b>The puzzle comes before the vocabulary.</b>Terms arrive once students need them to explain what they see.</div>
+        <div><b>Same phenomenon, week after week.</b>Depth is the design. Each activity adds to one explanation.</div>
+        <div><b>It&rsquo;s noisy.</b>Listen for talk about the science that builds on classmates&rsquo; ideas.</div>
+        <div><b>The teacher holds back answers.</b>That keeps students doing the reasoning.</div>
+      </div>
+    </div>
+
+    <div class="qs">
+      <div class="qbox">
+        <h2>Ask a student</h2>
+        <ol>
+          <li>What is your class trying to figure out?</li>
+          <li>What does your model say right now? <span>What would you change?</span></li>
+          <li>How does today&rsquo;s activity help you explain it?</li>
+          <li>Has your thinking changed? <span>What changed it?</span></li>
+        </ol>
+      </div>
+      <div class="qbox">
+        <h2>Then, with the teacher</h2>
+        <ol>
+          <li>Where are you in the unit, and what&rsquo;s next?</li>
+          <li>What has surprised you about students&rsquo; ideas?</li>
+                    <li>What would help you? <span>Planning time, materials, coaching, or a visit to another MBI classroom.</span></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="cta">
+      <div>
+        <h2>Bring this to your school or district</h2>
+        <p>Our <b>School and District Partnerships</b> include sessions for principals and leaders on what to look for in MBI classrooms and how to support teachers through coaching, for a single school or a whole district.</p>
+        <span class="email">contact@modelbasedinquiry.com</span>
+      </div>
+      <div class="qr"><div class="box"><img src="qr.svg" alt=""></div>modelbasedinquiry.com/<br>district-partnerships</div>
+      <img class="cstl" src="../../assets/img/work/nau-cstl.png" alt="Northern Arizona University Center for STEM Teaching and Learning">
+    </div>
+  </div>
+  <p class="pnum">1</p>
+</div>
+</body>
+</html>
