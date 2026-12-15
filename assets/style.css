@@ -1820,3 +1820,14 @@ html[data-guide-grade="hs"] .gu-card:not(.is-on), html[data-guide-grade="ms"] .g
 .pu-why-card h3, .pu-stage h3, .pu-talk h3, .pu-article-body h3 { margin-top: 0; }
 .pu-refs li { margin-bottom: .55rem; font-size: .96rem; }
 @media (max-width: 760px) { .pu-talk { grid-template-columns: 1fr; } .pu-talk > div:nth-child(n) { grid-column: auto; } .pu-article { grid-template-columns: 1fr; } .pu-article-thumb { max-width: 160px; } .pu-why, .pu-signs { grid-template-columns: 1fr; } .pu-table td:first-child { white-space: normal; } }
+/* Additional resources page */
+.res-note { font-size: .86rem; color: var(--ink-soft); margin-top: .6rem; }
+.prose h3.res-group { font-size: 1.15rem; margin: 2rem 0 .8rem; padding-bottom: .35rem; border-bottom: 2px solid var(--line); }
+.res-grid { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+.res-card .art-thumb { align-self: start; }
+.res-sub { display: block; font-weight: 500; font-size: .9rem; color: var(--ink-soft); margin-top: .15rem; }
+.prose .art-body p.res-authors { font-size: .82rem; font-weight: 600; color: var(--ink); margin-bottom: .4rem; }
+.prose .art-body p.res-pairs { font-size: .8rem; margin: .2rem 0 0; color: var(--ink-soft); }
+.res-pairs b { color: var(--ink); font-weight: 700; }
+.res-site { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 520px) { .res-grid { grid-template-columns: 1fr; } .res-card:not(.res-site) { grid-template-columns: 84px minmax(0, 1fr); } }
