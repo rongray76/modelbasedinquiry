@@ -47,6 +47,7 @@ SUPPORT_LABELS = {
     "equity-social-justice": "Equity and social justice",
     "social-justice-connections": "Social justice connections",
     "productive-uncertainty": "Productive uncertainty",
+    "grading-mbi-work": "Grading MBI work",
 }
 
 e = html.escape
@@ -264,6 +265,7 @@ SUPPORT = [
     ("phenomena-and-driving-questions", "Phenomena and Driving Questions", "plan", "Select a compelling phenomenon and craft a driving question.", [1]),
     ("purposeful-tasks-and-lesson-outlines", "Purposeful Tasks and Lesson Outlines", "plan", "Sequence tasks so students build and revise ideas over time.", [3]),
     ("assessing-mbi", "Assessing MBI", "plan", "Approaches to formative and summative assessment, with a rubric.", [5]),
+    ("grading-mbi-work", "Grading MBI Work", "plan", "What to grade, what to give feedback on, and how to turn rubric scores into fair grades.", [2, 3, 4, 5]),
     ("equity-social-justice", "Equity and Social Justice", "plan", "Design for inclusive, justice-oriented learning throughout a unit.", [1, 2, 3, 4, 5]),
     ("social-justice-connections", "Social Justice Connections", "plan", "Add a social justice connection to a unit, stage by stage.", [1, 2, 3, 4, 5]),
     ("models-and-modeling", "Models and Modeling", "teach", "Introduce and support student modeling from first draft to final model.", [1, 2, 4]),
@@ -322,6 +324,10 @@ def support_top(slug, body):
     return f'<div class="sup-top">{used}{toc}</div>'
 
 
+# Hand-picked "Related guides" for a guide (otherwise chosen by shared stages)
+SUPPORT_RELATED = {"grading-mbi-work": ["assessing-mbi", "explanation", "peer-review"]}
+
+
 def support_bottom(slug):
     row = support_info(slug)
     if not row:
@@ -329,7 +335,11 @@ def support_bottom(slug):
     _, title, grp, _, stages = row
     def score(r):
         return (len(set(r[4]) & set(stages)) + (1 if r[2] == grp else 0))
-    rel = sorted((r for r in SUPPORT if r[0] != slug), key=lambda r: -score(r))[:3]
+    pick = SUPPORT_RELATED.get(slug)
+    if pick:
+        rel = [support_info(x) for x in pick if support_info(x)]
+    else:
+        rel = sorted((r for r in SUPPORT if r[0] != slug), key=lambda r: -score(r))[:3]
     rel_html = "".join(f'<li><a href="/support/{r[0]}/"><b>{e(r[1])}</b><span>{e(r[3])}</span></a></li>' for r in rel)
     st = ""
     if stages:
@@ -618,7 +628,7 @@ GUIDE_PARTS = {
     "h.tt8znqt3jpl7": ("E", "Rubric", [
         "My rubric fits the explanation I expect (Part B).",
         "Its criteria match the ideas and evidence on the Gotta Have Checklist."],
-        [("Assessing MBI", "/support/assessing-mbi/")]),
+        [("Assessing MBI", "/support/assessing-mbi/"), ("Grading MBI work", "/support/grading-mbi-work/")]),
 }
 
 _GRADE_PAT = (("hs", "High School"), ("ms", "Middle School"), ("es", "Elementary"))

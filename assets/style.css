@@ -1831,3 +1831,53 @@ html[data-guide-grade="hs"] .gu-card:not(.is-on), html[data-guide-grade="ms"] .g
 .res-pairs b { color: var(--ink); font-weight: 700; }
 .res-site { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 520px) { .res-grid { grid-template-columns: 1fr; } .res-card:not(.res-site) { grid-template-columns: 84px minmax(0, 1fr); } }
+/* Grading MBI Work guide (.gr-), Dec 15 2026 */
+.gr-principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.3rem; }
+.gr-p { position: relative; background: var(--card); border: 1px solid var(--line); border-top: 5px solid var(--blue); border-radius: 12px; padding: 1rem 1.1rem .9rem; }
+.gr-p.c3 { border-top-color: var(--purple-logo); } .gr-p.c5 { border-top-color: var(--green-logo); }
+.gr-p-n { display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 800; font-size: .88rem; margin-bottom: .45rem; }
+.gr-p.c3 .gr-p-n { background: var(--purple-logo); } .gr-p.c5 .gr-p-n { background: var(--green-logo); }
+.gr-p h3 { font-size: 1.06rem; margin: 0 0 .35rem; }
+.gr-p p { margin: 0; font-size: .96rem; }
+.gr-tag { display: inline-block; font-size: .74rem; font-weight: 700; letter-spacing: .03em; padding: .12rem .5rem; border-radius: 999px; white-space: nowrap; vertical-align: .08em; }
+.gr-tag.t-fb { background: #e8f1fb; color: #0a5699; } .gr-tag.t-pr { background: #fff3d6; color: #7a5200; } .gr-tag.t-sc { background: #e4f5ec; color: #1f7a48; }
+.gr-legend { display: grid; grid-template-columns: auto 1fr; gap: .45rem .8rem; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .85rem 1rem; margin: 1rem 0; font-size: .95rem; }
+.gr-stages { display: grid; gap: .9rem; }
+.gr-stage { background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--magenta); border-radius: 12px; padding: 1rem 1.2rem .3rem; }
+.gr-stage.s3 { border-left-color: var(--purple-logo); } .gr-stage.s4 { border-left-color: var(--yellow); } .gr-stage.s5 { border-left-color: var(--green-logo); }
+.gr-stage h3 { display: flex; align-items: center; gap: .6rem; font-size: 1.1rem; margin-top: 0; }
+.gr-stage h3 span { flex: 0 0 auto; display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--magenta); color: #fff; font-family: var(--body); font-weight: 800; font-size: .9rem; }
+.gr-stage.s3 h3 span { background: var(--purple-logo); } .gr-stage.s4 h3 span { background: var(--yellow); color: var(--ink); } .gr-stage.s5 h3 span { background: var(--green-logo); }
+.gr-stage ul { list-style: none; margin: 0 0 .7rem; padding: 0; }
+.gr-stage li { padding: .55rem 0; border-top: 1px solid var(--line); font-size: .97rem; }
+.gr-stage li:first-child { border-top: 0; padding-top: 0; }
+.gr-crit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; margin: 1rem 0 1.2rem; }
+.gr-crit > div { background: #f3effc; border-radius: 10px; padding: .8rem 1rem; }
+.gr-crit b { display: block; margin-bottom: .2rem; } .gr-crit span { font-size: .95rem; }
+.gr-steps { padding-left: 1.4rem; } .gr-steps li { margin-bottom: .5rem; }
+.gr-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0; align-items: start; }
+.gr-box { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.15rem; }
+.gr-box h3 { font-size: 1.08rem; margin: 0 0 .4rem; }
+.gr-box p { font-size: .97rem; } .gr-box ul { margin: 0; padding-left: 1.1rem; } .gr-box li { margin-bottom: .3rem; }
+.gr-yes { border-top: 5px solid var(--green-logo); } .gr-no { border-top: 5px solid var(--magenta); }
+.gr-table { width: 100%; border-collapse: collapse; font-size: .95rem; margin: .4rem 0 .6rem; }
+.gr-table th { text-align: left; background: var(--night); color: #fff; padding: .5rem .75rem; font-size: .86rem; }
+.gr-table td { padding: .5rem .75rem; border-top: 1px solid var(--line); }
+.gr-note { font-size: .9rem; color: var(--ink-soft); margin: 0; }
+.gr-bar { display: flex; border-radius: 10px; overflow: hidden; margin: .8rem 0 .4rem; min-height: 4.2rem; }
+.gr-seg { padding: .6rem .75rem; color: #fff; font-size: .88rem; line-height: 1.3; min-width: 0; }
+.gr-seg b { display: block; font-size: 1.15rem; }
+.gr-seg.s5 { background: var(--green); } .gr-seg.s3 { background: var(--purple); } .gr-seg.s1 { background: var(--blue); } .gr-seg.s4 { background: var(--yellow); color: var(--ink); }
+.gr-checks { list-style: none; padding: 0; display: grid; gap: .5rem; }
+.gr-checks li { position: relative; padding-left: 1.7rem; } .gr-checks li::before { content: "\2713"; position: absolute; left: 0; color: var(--green); font-weight: 800; }
+.gr-fb { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; margin-top: 1rem; }
+.gr-fb > div { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--blue); border-radius: 10px; padding: .85rem 1rem; }
+.gr-fb > .c2 { border-top-color: var(--magenta); } .gr-fb > .c3 { border-top-color: var(--purple-logo); } .gr-fb > .c4 { border-top-color: var(--yellow); }
+.gr-fb h3 { font-size: .98rem; margin: 0 0 .4rem; } .gr-fb p { font-size: .94rem; margin: 0 0 .45rem; font-style: italic; }
+.gr-faq details { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: .75rem 1rem; margin-bottom: .55rem; }
+.gr-faq summary { font-weight: 700; cursor: pointer; } .gr-faq details p { margin: .6rem 0 .2rem; }
+.gr-close { background: #f0f7f2; border-radius: 12px; padding: 1.1rem 1.2rem; }
+.gr-close .actions { margin-top: .6rem; }
+.gr-callout { background: #fff8e6; border-left: 5px solid var(--yellow); border-radius: 10px; padding: .8rem 1rem; margin-top: 1rem; }
+@media (max-width: 860px) { .gr-fb { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .gr-principles, .gr-crit, .gr-two, .gr-fb { grid-template-columns: 1fr; } .gr-bar { flex-direction: column; } .gr-seg { flex: none !important; } .gr-legend { grid-template-columns: 1fr; } }
