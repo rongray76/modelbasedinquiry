@@ -943,7 +943,7 @@ TEMPLATES = [
      "assess", "assessing-mbi", [5]),
     ("guides/mbi-peer-review-guide.pdf", "guides/mbi-peer-review-guide.docx",
      "support/templates/mbi-peer-review-guide.png", "Peer review guide",
-     "A two-page form for students to review each other's final evidence-based explanations, criterion by criterion.",
+     "One reviewer per sheet: four questions that match the rubric, one helpful note for each, a wrap-up page, and a short section for the author.",
      "assess", "peer-review", [5]),
 ]
 
