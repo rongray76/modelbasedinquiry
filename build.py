@@ -78,6 +78,7 @@ SECTIONS = [
         ("support/public-records", "Public records"),
         ("support/facilitating-productive-discussions", "Facilitating productive discussions"),
         ("support/share-out-sessions", "Share-out sessions"),
+        ("support/productive-uncertainty", "Productive uncertainty"),
         ("support/peer-review", "Peer review"),
         ("support/student-ideas-as-resources", "Student ideas as resources"),
     ]),

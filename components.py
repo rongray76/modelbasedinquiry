@@ -46,6 +46,7 @@ SUPPORT_LABELS = {
     "facilitating-productive-discussions": "Facilitating productive discussions",
     "equity-social-justice": "Equity and social justice",
     "social-justice-connections": "Social justice connections",
+    "productive-uncertainty": "Productive uncertainty",
 }
 
 e = html.escape
@@ -271,6 +272,7 @@ SUPPORT = [
     ("public-records", "Public Records", "teach", "Make student thinking visible to support collective knowledge-building.", [2, 3, 4]),
     ("facilitating-productive-discussions", "Facilitating Productive Discussions", "teach", "Talk moves and discussion types for sensemaking and consensus.", [2, 3, 4]),
     ("share-out-sessions", "Share-Out Sessions", "teach", "Ways for groups to share models and learn from each other.", [2, 4]),
+    ("productive-uncertainty", "Productive Uncertainty", "teach", "Plan for, name, and work with what students don't know yet, at every stage of a unit.", [1, 2, 3, 4, 5]),
     ("peer-review", "Peer Review", "teach", "Help students give and receive meaningful feedback on explanations.", [5]),
     ("student-ideas-as-resources", "Student Ideas as Resources", "teach", "Position students’ ideas as resources for sensemaking.", []),
 ]
@@ -905,6 +907,10 @@ TEMPLATES = [
      "classroom-materials/mbi-gallery-walk-feedback.png", "Gallery walk feedback",
      "A visitor sheet for leaving a strength, a question, and a suggestion with a reason on three groups' models, plus a page for the presenting group to sort its feedback and decide what to change.",
      "talk", "share-out-sessions", [2, 3, 4]),
+    ("templates/mbi-know-not-sure-yet.pdf", "templates/mbi-know-not-sure-yet.docx",
+     "classroom-materials/mbi-know-not-sure-yet.png", "What we know and what we’re not sure about yet",
+     "A landscape public record for the class: what we know, what we’re not sure about yet, and what would help us find out, plus questions saved for later and what changed our minds. Come back to it after each task.",
+     "talk", "productive-uncertainty", [2, 3, 4]),
     ("guides/what-how-why-handout.pdf", None,
      "classroom-materials/what-how-why-handout.png", "What, How, and Why handout",
      "Two pages on the three levels of explanation, with what students typically do, language cues, and an example for each.",

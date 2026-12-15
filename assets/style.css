@@ -1781,3 +1781,42 @@ html[data-guide-grade="hs"] .gu-card:not(.is-on), html[data-guide-grade="ms"] .g
 .sr-study p:last-child { font-size: .95rem; line-height: 1.55; margin: 0; }
 #roots, #our-research, #references { scroll-margin-top: 1rem; }
 @media (max-width: 760px) { .sr-list { grid-template-columns: 1fr; } }
+
+/* Productive Uncertainty guide (.pu-) */
+.pu-article { display: grid; grid-template-columns: 150px 1fr; gap: 1.4rem; align-items: start; background: var(--card); border: 1px solid var(--line); border-top: 5px solid var(--purple-logo); border-radius: var(--radius); padding: 1.2rem 1.3rem; margin-top: 1.4rem; }
+.pu-article-thumb img { border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 4px 14px rgba(24,32,46,.08); }
+.pu-article-k { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--purple); margin: 0 0 .35rem; }
+.pu-article-body h3 { font-size: 1.3rem; margin-bottom: .4rem; }
+.pu-article-body p { font-size: .98rem; }
+.pu-why { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+.pu-why-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.15rem; }
+.pu-why-card h3 { font-size: 1.08rem; margin-bottom: .35rem; }
+.pu-why-card p { margin: 0; font-size: .98rem; }
+.pu-stages { display: grid; gap: .9rem; margin-top: 1rem; }
+.pu-stage { background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--blue); border-radius: 12px; padding: 1rem 1.2rem .3rem; }
+.pu-stage.s2 { border-left-color: var(--magenta); } .pu-stage.s3 { border-left-color: var(--purple-logo); }
+.pu-stage.s4 { border-left-color: var(--yellow); } .pu-stage.s5 { border-left-color: var(--green-logo); }
+.pu-stage h3 { display: flex; align-items: center; gap: .6rem; font-size: 1.12rem; }
+.pu-stage h3 span { flex: 0 0 auto; display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--blue); color: #fff; font-family: var(--body); font-weight: 800; font-size: .9rem; }
+.pu-stage.s2 h3 span { background: var(--magenta); } .pu-stage.s3 h3 span { background: var(--purple-logo); }
+.pu-stage.s4 h3 span { background: var(--yellow); color: var(--ink); } .pu-stage.s5 h3 span { background: var(--green-logo); }
+.pu-stage ul { margin: 0 0 .7rem; padding-left: 1.2rem; }
+.pu-stage li { margin-bottom: .35rem; }
+.pu-table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: .98rem; }
+.pu-table th { text-align: left; background: var(--night); color: #fff; padding: .65rem .9rem; font-size: .9rem; }
+.pu-table td { padding: .7rem .9rem; border-top: 1px solid var(--line); vertical-align: top; }
+.pu-table td:first-child { white-space: nowrap; }
+.pu-checks { counter-reset: pu; list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: .55rem; }
+.pu-checks li { counter-increment: pu; position: relative; padding: .7rem 1rem .7rem 3.1rem; background: #fff8e6; border-radius: 10px; }
+.pu-checks li::before { content: counter(pu); position: absolute; left: .9rem; top: .62rem; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--yellow); display: grid; place-items: center; font-weight: 800; font-size: .85rem; }
+.pu-talk { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .9rem; margin: 1rem 0; }
+.pu-talk > div:nth-child(-n+3) { grid-column: span 2; } .pu-talk > div:nth-child(n+4) { grid-column: span 3; }
+.pu-talk > div { background: #f3effc; border-top: 4px solid var(--purple-logo); border-radius: 10px; padding: .85rem 1rem; }
+.pu-talk h3 { font-size: 1rem; margin-bottom: .3rem; }
+.pu-talk p { margin: 0; font-size: .95rem; }
+.pu-signs { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem 1.2rem; }
+.pu-signs li { position: relative; padding-left: 1.7rem; }
+.pu-signs li::before { content: "\2713"; position: absolute; left: 0; color: var(--green); font-weight: 800; }
+.pu-why-card h3, .pu-stage h3, .pu-talk h3, .pu-article-body h3 { margin-top: 0; }
+.pu-refs li { margin-bottom: .55rem; font-size: .96rem; }
+@media (max-width: 760px) { .pu-talk { grid-template-columns: 1fr; } .pu-talk > div:nth-child(n) { grid-column: auto; } .pu-article { grid-template-columns: 1fr; } .pu-article-thumb { max-width: 160px; } .pu-why, .pu-signs { grid-template-columns: 1fr; } .pu-table td:first-child { white-space: normal; } }
