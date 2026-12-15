@@ -386,7 +386,7 @@ GUIDE_UNITS = [
     ("hs", "High school", "Lyme disease", "lyme.jpg", "/assets/files/units/hs-lyme-disease.pdf",
      "Why are cases of Lyme disease increasing in the US and being experienced differently among some racial and ethnic groups?"),
     ("ms", "Middle school", "The Grand Staircase", "grand-staircase.jpg", "/assets/files/units/ms-grand-staircase.pdf",
-     "Why are there different rock layers across the canyons of the Grand Staircase, and how can these layers help us understand the deep history of the Colorado Plateau?"),
+     "Why can we see so many different rock layers, from the bottom of the Grand Canyon to the top of Bryce Canyon, and what do those layers tell us about the deep history of the Colorado Plateau?"),
     ("es", "Elementary", "Emperor penguins", "penguins.jpg", "/assets/files/units/elem-penguin-adaptations.pdf",
      "With the extreme weather conditions in Antarctica, how do emperor penguins survive?"),
 ]
