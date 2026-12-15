@@ -329,5 +329,6 @@
   dlg.addEventListener('click',function(ev){ if(ev.target===dlg) close(); });
   dlg.addEventListener('close',function(){ if(history.replaceState) history.replaceState(null,'',location.pathname); });
   if(location.hash){ var c=document.getElementById(location.hash.slice(1)); if(c&&c.classList.contains('phen-card')) openCard(c); }
+  window.addEventListener('hashchange',function(){ var c=location.hash&&document.getElementById(location.hash.slice(1)); if(c&&c.classList.contains('phen-card')&&!dlg.open) openCard(c); });
 })();
 </script>

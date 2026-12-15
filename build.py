@@ -11,6 +11,7 @@ To edit a page, edit its file in content/ and run this script again.
 import html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import components  # noqa: E402
+import search_index  # noqa: E402
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
@@ -31,6 +32,7 @@ GA_TAG = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_I
           f"gtag('js',new Date());gtag('config','{GA_ID}');</script>")
 LAYOUT = open(os.path.join(ROOT, "templates", "layout.html"), encoding="utf-8").read()
 SITE_NAME = "Model-Based Inquiry"
+SEARCH = search_index.Index(ROOT)
 DEFAULT_DESC = ("Model-Based Inquiry (MBI) is a research-based framework for designing NGSS-aligned "
                 "science units where students build, revise, and test models to explain real-world phenomena.")
 
@@ -216,6 +218,11 @@ def build_page(path, section_name, section_url, pages):
     elif stage:
         subtitle = "Examples for this part of the MBI unit template, by grade band."
     sub = f'<p class="page-sub">{esc(subtitle)}</p>' if subtitle else ""
+    # Search index: the page's own content (before the shared guide/tool boxes are added).
+    kind = "stage" if stage else ("guide" if path.startswith("support/") else "page")
+    label = dict(pages).get(path, "")
+    SEARCH.add_page(path, title, kicker, desc if stage else (subtitle or desc), body, kind,
+                    [label] if label and label != title else [])
     sep = '<span aria-hidden="true">/</span>'
     crumbs = (f'<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a>{sep}'
               f'<a href="{section_url}">{esc(section_name)}</a>'
@@ -253,6 +260,12 @@ def main():
         for path, _ in pages:
             build_page(path, name, url, pages)
             n += 1
+    srch = open(os.path.join(ROOT, "content", "search.html"), encoding="utf-8").read()
+    srch_hero = ('<header class="page-hero"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a></nav>'
+                 '<p class="eyebrow">Search</p><h1>Search the site</h1></div></header>')
+    write("search", render(f'{srch_hero}\n<div class="wrap page-layout no-side"><article class="prose">\n{srch}\n</article></div>',
+                           f"Search | {SITE_NAME}", "Search Model-Based Inquiry units, phenomena, teaching guides, and classroom materials.",
+                           "inner search-page").replace("<head>", '<head>\n<meta name="robots" content="noindex">', 1))
     for old, new in REDIRECTS.items():
         write(old, redirect_page(new))
     nf = ('<header class="page-hero"><div class="wrap"><p class="eyebrow">Page not found</p>'
@@ -266,7 +279,8 @@ def main():
     else:
         open(cname, "w").write(DOMAIN + "\n")
     print("Mode:", "PREVIEW at rongray76.github.io/modelbasedinquiry/" if PREVIEW else f"LIVE for {DOMAIN}")
-    print(f"Built {n} pages and {len(REDIRECTS)} redirects.")
+    ndocs, size = SEARCH.write()
+    print(f"Built {n} pages and {len(REDIRECTS)} redirects. Search index: {ndocs} entries, {size // 1024} KB.")
 
 
 if __name__ == "__main__":
