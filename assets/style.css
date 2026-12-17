@@ -1987,3 +1987,43 @@ html[data-guide-grade="hs"] .gu-card:not(.is-on), html[data-guide-grade="ms"] .g
 .tl-look-body li { margin-bottom: .25rem; }
 @media (max-width: 760px) { .tl-anchors, .tl-cards, .tl-look { grid-template-columns: 1fr; } .tl-look-thumb { max-width: 220px; } }
 .tl-big { font-family: var(--display); font-size: clamp(1.45rem, 2.6vw, 1.95rem); line-height: 1.25; font-weight: 600; margin: 0 0 .7rem; max-width: 40rem; }
+
+/* ---------- Contact form, prices, purchasing box, updates sign-up (Dec 17) ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.ct-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
+.ct-form fieldset { border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.15rem 1.1rem; margin: 0 0 1rem; background: var(--card); }
+.ct-form legend { font-family: var(--display, Fraunces, serif); font-weight: 600; font-size: 1.05rem; padding: 0 .35rem; }
+.ct-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem 1rem; }
+.ct-form label { display: flex; flex-direction: column; gap: .3rem; font-weight: 600; font-size: .93rem; }
+.ct-form input:not([type=checkbox]), .ct-form select, .ct-form textarea { font: inherit; font-weight: 400; font-size: .98rem; color: var(--ink); background: #fff; border: 1px solid #cfcbbf; border-radius: 8px; padding: .55rem .7rem; width: 100%; box-sizing: border-box; }
+.ct-form input:focus, .ct-form select:focus, .ct-form textarea:focus { outline: 2px solid var(--blue); outline-offset: 1px; border-color: var(--blue); }
+.ct-form .ct-check { flex-direction: row; align-items: center; gap: .5rem; font-weight: 400; margin: .35rem 0; }
+.ct-form .ct-check input { width: 1.05rem; height: 1.05rem; accent-color: var(--blue); }
+.ct-checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; }
+.ct-checks.ct-inline { display: flex; flex-wrap: wrap; gap: 0 1.2rem; align-items: center; margin-bottom: .6rem; }
+.ct-k { font-weight: 600; font-size: .93rem; margin-right: .2rem; }
+.ct-wide { margin-bottom: .5rem; }
+.ct-req { color: var(--magenta, #d81159); }
+.ct-error { background: #fdf0f4; color: #9c0b3f; border-radius: 8px; padding: .6rem .8rem; }
+.ct-fine, .up-fine { font-size: .85rem; color: var(--muted, #5b5b5b); }
+.ct-done { background: #eef8f2; border-left: 5px solid var(--green-logo); border-radius: 12px; padding: 1.1rem 1.3rem; }
+.ct-done h3 { margin-top: 0; }
+.ct-side { display: grid; gap: 1rem; }
+.ct-side-box { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.15rem; }
+.ct-side-box h3 { margin: 0 0 .4rem; font-size: 1.05rem; } .ct-side-box ul { margin: 0; padding-left: 1.1rem; } .ct-side-box p { margin: 0; }
+.biz-box { background: #eef5fc; border-left: 5px solid var(--blue); border-radius: 12px; padding: 1rem 1.2rem; margin: 1rem 0; }
+.biz-box h3 { margin: 0 0 .4rem; font-size: 1.05rem; } .biz-box ul { margin: 0; padding-left: 1.1rem; } .biz-box li { margin-bottom: .2rem; }
+.pr-wrap { margin: 1rem 0; }
+.pr-table { width: 100%; max-width: 560px; border-collapse: collapse; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.pr-table th { text-align: left; background: var(--ink); color: #fff; padding: .55rem .9rem; font-size: .9rem; }
+.pr-table td { padding: .55rem .9rem; border-top: 1px solid var(--line); }
+.pr-table td:last-child { text-align: right; white-space: nowrap; }
+.pr-notes { font-size: .92rem; margin-top: .7rem; }
+.fd-letter { white-space: pre-wrap; background: #fff; border: 1px solid var(--line); border-left: 5px solid var(--purple-logo); border-radius: 10px; padding: 1rem 1.2rem; font-size: .95rem; line-height: 1.5; }
+.up-box { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: .5rem 1.5rem; align-items: center; background: var(--card); border: 1px solid var(--line); border-top: 5px solid var(--green-logo); border-radius: 12px; padding: 1.1rem 1.3rem; }
+.up-box h3 { margin: 0 0 .25rem; } .up-box p { margin: 0; }
+.up-form { display: flex; flex-wrap: wrap; gap: .5rem; }
+.up-form input { flex: 1 1 200px; font: inherit; border: 1px solid #cfcbbf; border-radius: 8px; padding: .55rem .7rem; }
+.up-msg { flex-basis: 100%; font-size: .9rem; min-height: 1em; }
+.up-fine { grid-column: 1 / -1; }
+@media (max-width: 800px) { .ct-layout, .up-box { grid-template-columns: 1fr; } .ct-grid, .ct-checks { grid-template-columns: 1fr; } }

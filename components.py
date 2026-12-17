@@ -196,6 +196,14 @@ def expand(text):
             return model_bridge()
         if name == "guide-link":
             return guide_link(int(arg))
+        if name == "contact-form":
+            return contact_form()
+        if name == "price-table":
+            return price_table()
+        if name == "doing-business":
+            return doing_business()
+        if name == "updates":
+            return updates_box()
         if name == "events":
             return events_full()
         if name == "events-strip":
@@ -1007,3 +1015,159 @@ def posters(arg=""):
             '<p class="poster-print">Print at 24 x 36 in or 12 x 18 in (same shape). For other sizes, choose &#8220;fit to page.&#8221; '
             'All four posters use the same phenomenon, cookies baking in a hot car, so they work as a set. '
             'The models on them are examples drawn for the posters, not student work.</p>')
+
+
+# ---------------- Inquiries, prices, and email updates (Dec 17, 2026) ----------------
+# Google Form that receives inquiries and update sign-ups. Until "action" is filled in,
+# the inquiry form opens a pre-filled email to contact@ and the updates box is hidden.
+# To connect: paste the form's formResponse URL into "action" and each question's entry ID
+# (from the form's "Get pre-filled link") into "entries".
+GFORM = {
+    "action": "",   # e.g. "https://docs.google.com/forms/d/e/<FORM ID>/formResponse"
+    "entries": {    # field name -> "entry.123456789"
+        "type": "", "name": "", "email": "", "role": "", "org": "", "state": "",
+        "interest": "", "grades": "", "size": "", "timeline": "", "funding": "",
+        "call": "", "times": "", "updates": "", "message": "",
+    },
+}
+
+# Starting prices shown on the site (from the CSTL MBI cost sheet). Up to 15 participants, one facilitator.
+PRICES = [
+    ("Half-day workshop", "$2,000"),
+    ("One-day workshop", "$4,000"),
+    ("Two-day workshop", "$6,500"),
+    ("Three-day workshop", "$9,000"),
+    ("Five-day summer institute", "$14,125"),
+    ("Coaching or technical assistance, half day", "$1,200"),
+    ("Coaching or technical assistance, full day", "$1,700"),
+]
+
+
+def price_table():
+    rows = "".join(f'<tr><td>{e(a)}</td><td><b>{e(b)}</b></td></tr>' for a, b in PRICES)
+    return ('<div class="pr-wrap"><table class="pr-table"><thead><tr><th>Service</th><th>Starting at</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table>'
+            '<ul class="pr-notes"><li>Prices are for up to 15 participants with one facilitator, and include planning time and workshop materials.</li>'
+            '<li>Groups of 16 to 30 add a second facilitator. For more than 30, we&rsquo;ll quote your group.</li>'
+            '<li>Travel for in-person work is quoted separately. MBI books are $65 each if you&rsquo;d like them for participants.</li></ul></div>')
+
+
+def doing_business():
+    return ('<aside class="biz-box" aria-label="Doing business with us"><h3>Easy to buy from</h3><ul>'
+            '<li>We accept <b>purchase orders</b>.</li>'
+            '<li>We can provide a <b>W-9</b>.</li>'
+            '<li>We take <b>credit card or online payment</b>.</li>'
+            '<li>We send a <b>written proposal and quote</b>, and can describe the work for a board presentation or a '
+            '<a href="/funding/">funding application</a>.</li></ul></aside>')
+
+
+def _gf_attrs():
+    ent = GFORM["entries"]
+    return f'data-action="{e(GFORM["action"])}" ' + " ".join(f'data-e-{k}="{e(v)}"' for k, v in ent.items())
+
+
+def contact_form():
+    def opts(vals):
+        return "".join(f'<option>{e(v)}</option>' for v in vals)
+    def checks(name, vals):
+        return "".join(f'<label class="ct-check"><input type="checkbox" name="{name}" value="{e(v)}"> {e(v)}</label>' for v in vals)
+    return f'''<form class="ct-form" id="ct-form" novalidate {_gf_attrs()}>
+<input type="hidden" name="type" value="Inquiry">
+<fieldset><legend>About you</legend>
+<div class="ct-grid">
+<label><span>Name <span class="ct-req">*</span></span><input name="name" autocomplete="name" required></label>
+<label><span>Email <span class="ct-req">*</span></span><input name="email" type="email" autocomplete="email" required></label>
+<label>Your role<select name="role"><option value="">Choose one</option>{opts(["Teacher", "Instructional coach", "Principal or school leader", "District leader or science coordinator", "Teacher educator", "Other"])}</select></label>
+<label><span>School, district, or organization <span class="ct-req">*</span></span><input name="org" autocomplete="organization" required></label>
+<label>State or country<input name="state"></label>
+</div></fieldset>
+<fieldset><legend>What you&rsquo;re interested in</legend>
+<div class="ct-checks">{checks("interest", ["Workshop", "Coaching or technical assistance", "School or district partnership", "Conference session or keynote", "Something else"])}</div>
+</fieldset>
+<fieldset><legend>Your group</legend>
+<div class="ct-checks ct-inline"><span class="ct-k">Grades</span>{checks("grades", ["K–5", "6–8", "9–12", "College or preservice"])}</div>
+<div class="ct-grid">
+<label>Number of teachers<select name="size"><option value="">Choose one</option>{opts(["1–15", "16–30", "31–60", "More than 60", "Not sure yet"])}</select></label>
+<label>Timeline<select name="timeline"><option value="">Choose one</option>{opts(["This school year", "Summer", "Next school year", "Just exploring"])}</select></label>
+<label>Funding<select name="funding"><option value="">Choose one</option>{opts(["We have a budget", "We're looking for funding", "Not sure yet"])}</select></label>
+</div></fieldset>
+<fieldset><legend>Anything else?</legend>
+<label class="ct-wide">Goals, questions, or dates we should know about<textarea name="message" rows="4"></textarea></label>
+<label class="ct-check"><input type="checkbox" name="call" value="Yes"> I&rsquo;d like a 20-minute call</label>
+<label class="ct-wide ct-times" hidden>Days and times that usually work for you (with your time zone)<input name="times" placeholder="e.g. Tuesday or Thursday afternoons, Central time"></label>
+<label class="ct-check"><input type="checkbox" name="updates" value="Yes"> Send me occasional MBI updates by email</label>
+</fieldset>
+<p class="ct-error" role="alert" hidden></p>
+<div class="actions"><button class="btn btn-primary" type="submit">Send request</button></div>
+<p class="ct-fine">We use your information only to reply and, if you ask, to send updates. See <a href="/privacy/">Privacy</a>.</p>
+</form>
+<div class="ct-done" hidden tabindex="-1"></div>
+<script>
+(function () {{
+  var f = document.getElementById('ct-form'); if (!f) return;
+  var done = f.nextElementSibling, err = f.querySelector('.ct-error');
+  var call = f.querySelector('[name=call]'), times = f.querySelector('.ct-times');
+  call.addEventListener('change', function () {{ times.hidden = !call.checked; }});
+  var t = new URLSearchParams(location.search).get('type');
+  var pre = {{workshop: 'Workshop', coaching: 'Coaching or technical assistance', partnership: 'School or district partnership', speaking: 'Conference session or keynote'}}[t];
+  if (pre) f.querySelectorAll('[name=interest]').forEach(function (c) {{ if (c.value === pre) c.checked = true; }});
+  function val(n) {{
+    var els = f.querySelectorAll('[name=' + n + ']');
+    if (els.length > 1 || (els[0] && els[0].type === 'checkbox')) return [].filter.call(els, function (x) {{ return x.checked; }}).map(function (x) {{ return x.value; }}).join(', ');
+    return els[0] ? els[0].value.trim() : '';
+  }}
+  var LABELS = [['name','Name'],['email','Email'],['role','Role'],['org','School, district, or organization'],['state','State or country'],['interest','Interested in'],['grades','Grades'],['size','Number of teachers'],['timeline','Timeline'],['funding','Funding'],['call','Would like a call'],['times','Good times for a call'],['updates','Send updates'],['message','Message']];
+  f.addEventListener('submit', function (ev) {{
+    ev.preventDefault(); err.hidden = true;
+    var miss = ['name','email','org'].filter(function (n) {{ return !val(n); }});
+    if (miss.length || !/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(val('email'))) {{
+      err.textContent = 'Please add your name, a valid email, and your school, district, or organization.'; err.hidden = false; return;
+    }}
+    var action = f.dataset.action;
+    try {{ if (window.gtag) gtag('event', 'generate_lead', {{ lead_type: val('interest') || 'general', method: action ? 'form' : 'email' }}); }} catch (e) {{}}
+    if (action) {{
+      var fd = new FormData();
+      LABELS.concat([['type','']]).forEach(function (p) {{ var id = f.dataset['e' + p[0].charAt(0).toUpperCase() + p[0].slice(1)]; if (id) fd.append(id, val(p[0])); }});
+      fetch(action, {{ method: 'POST', mode: 'no-cors', body: fd }}).then(show, show);
+    }} else {{
+      var body = LABELS.map(function (p) {{ var v = val(p[0]); return v ? p[1] + ': ' + v : ''; }}).filter(Boolean).join('\\n');
+      var subj = 'MBI request: ' + (val('interest') || 'information') + ' (' + val('org') + ')';
+      location.href = 'mailto:contact@modelbasedinquiry.com?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
+      show(true);
+    }}
+  }});
+  function show(viaEmail) {{
+    done.innerHTML = viaEmail === true
+      ? '<h3>Almost done: check your email app</h3><p>Your request should be open in a new email to contact@modelbasedinquiry.com. Press send there, and we&rsquo;ll reply within two business days. If nothing opened, email us at <a href="mailto:contact@modelbasedinquiry.com">contact@modelbasedinquiry.com</a>.</p>'
+      : '<h3>Thanks! We got your request.</h3><p>We&rsquo;ll reply within two business days. If you asked for a call, we&rsquo;ll suggest a few times by email.</p>';
+    f.hidden = true; done.hidden = false; done.focus();
+  }}
+}})();
+</script>'''
+
+
+def updates_box():
+    """Email sign-up. Shown only once GFORM is connected."""
+    if not GFORM["action"] or not GFORM["entries"].get("email"):
+        return ""
+    return f'''<aside class="up-box" aria-label="Email updates"><div><h3>Get MBI updates</h3><p>New phenomena, classroom materials, and workshops, a few times a year.</p></div>
+<form class="up-form" novalidate {_gf_attrs()}><label class="sr-only" for="up-email">Email</label>
+<input id="up-email" name="email" type="email" autocomplete="email" placeholder="Your email" required>
+<button class="btn btn-primary" type="submit">Sign up</button><p class="up-msg" role="status"></p></form>
+<p class="up-fine">Unsubscribe anytime. <a href="/privacy/">Privacy</a></p></aside>
+<script>
+(function () {{
+  document.querySelectorAll('.up-form').forEach(function (f) {{
+    if (f.dataset.ready) return; f.dataset.ready = 1;
+    f.addEventListener('submit', function (ev) {{
+      ev.preventDefault(); var m = f.querySelector('.up-msg'), v = f.email.value.trim();
+      if (!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(v)) {{ m.textContent = 'Please enter a valid email.'; return; }}
+      var fd = new FormData(); fd.append(f.dataset.eEmail, v);
+      if (f.dataset.eType) fd.append(f.dataset.eType, 'Updates only');
+      if (f.dataset.eUpdates) fd.append(f.dataset.eUpdates, 'Yes');
+      fetch(f.dataset.action, {{ method: 'POST', mode: 'no-cors', body: fd }}).then(ok, ok);
+      function ok() {{ m.textContent = 'Thanks! You are on the list.'; f.email.value = ''; try {{ if (window.gtag) gtag('event', 'sign_up', {{ method: 'updates' }}); }} catch (e) {{}} }}
+    }});
+  }});
+}})();
+</script>'''

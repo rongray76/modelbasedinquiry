@@ -93,8 +93,10 @@ SECTIONS = [
     ("Work with us", "/professional-learning/", [
         ("professional-learning", "Professional learning"),
         ("district-partnerships", "School and district partnerships"),
+        ("funding", "Paying for professional learning"),
         ("presentations", "Presentations"),
         ("about-mbi/mbi-team", "MBI team"),
+        ("contact", "Contact us"),
     ]),
     ("About this site", "/using-these-materials/", [
         ("using-these-materials", "Using these materials"),

@@ -1,0 +1,75 @@
+<section class="block">
+<p class="lede-sm">Most schools and districts pay for MBI professional learning with money they already have. The hard part is usually knowing which budget to ask about and who to ask. This page lays out the common options and gives you a message you can send to your principal or district office.</p>
+<p class="gr-callout">We aren&rsquo;t a funding office, and the rules for each source vary by state and district. Your district&rsquo;s federal programs or grants office makes the final call on what each fund can pay for.</p>
+</section>
+
+<section class="block">
+<h2 id="sources">Where the money usually comes from</h2>
+<div class="pu-why">
+<div class="pu-why-card"><h3>Title II, Part A</h3><p>The federal fund meant for teacher professional learning. Federal law favors PD that is sustained, intensive, collaborative, job-embedded, and classroom-focused, which fits MBI partnerships and workshops paired with follow-up coaching.</p></div>
+<div class="pu-why-card"><h3>Title IV, Part A</h3><p>The Student Support and Academic Enrichment grant. Districts can use part of it for a &ldquo;well-rounded education,&rdquo; which includes STEM, and that can cover professional learning for science teachers.</p></div>
+<div class="pu-why-card"><h3>Title I, Part A</h3><p>In Title I schools that run schoolwide programs, Title I funds can pay for professional learning tied to the school&rsquo;s improvement plan. Rules are narrower in targeted-assistance schools.</p></div>
+<div class="pu-why-card"><h3>District and school PD budgets</h3><p>Many districts set aside local funds for professional learning, curriculum adoption, or science initiatives. School improvement budgets are another common source.</p></div>
+<div class="pu-why-card"><h3>State funds and programs</h3><p>Some states fund science or STEM professional learning, teacher leadership, or curriculum work. Your state education agency or regional education service center can tell you what&rsquo;s available.</p></div>
+<div class="pu-why-card"><h3>Grants and local partners</h3><p>Local education foundations, community foundations, and businesses often fund teacher learning in science. We can describe the work for an application.</p></div>
+</div>
+<p>As of December 2026, Congress funded Title II, Part A and Title IV, Part A for the 2026&ndash;27 school year at about the same levels as the year before. Funding for later years depends on future federal budgets, so ask your district what it expects.</p>
+</section>
+
+<section class="block">
+<h2 id="who-to-ask">Who to ask</h2>
+<ul>
+<li><b>Teachers:</b> start with your principal or instructional coach. They know the school&rsquo;s PD budget and improvement plan.</li>
+<li><b>Principals:</b> talk with your district&rsquo;s federal programs director (sometimes called the Title director) and the curriculum or science coordinator.</li>
+<li><b>District leaders:</b> MBI work usually fits Title II, Part A plans and district science or curriculum goals. Ask us for a written description you can attach to a plan or board item.</li>
+</ul>
+<p><b>Ask early.</b> Districts usually plan how to spend federal funds in the spring and summer before the school year. Summer institutes and next year&rsquo;s partnerships are easiest to fund when the request comes in during that window.</p>
+</section>
+
+<section class="block">
+<h2 id="what-helps">What helps a request get approved</h2>
+<ol class="gr-steps">
+<li><b>Tie it to a goal the school already has,</b> such as NGSS-aligned instruction, science achievement, or a school improvement plan.</li>
+<li><b>Show that it&rsquo;s sustained,</b> not a one-time event. A workshop followed by coaching days, or a partnership, fits PD funding rules better than a single session.</li>
+<li><b>Point to the evidence.</b> Our <a href="/about-mbi/supporting-research/">Supporting research</a> page summarizes published studies of MBI.</li>
+<li><b>Include a quote.</b> We&rsquo;ll send a written proposal with costs. See <a href="/professional-learning/#pricing">starting prices</a>.</li>
+</ol>
+</section>
+
+<section class="block">
+<h2 id="message">A message you can send</h2>
+<p>Copy this, edit it to fit, and send it to your principal or district office.</p>
+<div class="fd-letter" id="fd-letter">Subject: Professional learning in Model-Based Inquiry for our science teachers
+
+Hi [name],
+
+I'd like to propose professional learning in Model-Based Inquiry (MBI) for our science teachers. MBI is a research-based framework for NGSS-aligned units where students explain real phenomena by building and revising models. The free materials are at modelbasedinquiry.com.
+
+The MBI team, based at Northern Arizona University's Center for STEM Teaching and Learning, offers workshops, coaching, and multi-year school and district partnerships. Workshops start at $4,000 for a one-day session with up to 15 teachers.
+
+This kind of sustained, content-focused professional learning is often paid for with Title II, Part A or Title IV, Part A funds, or with school PD funds. Could we talk about whether it fits our plans for [this year / next year]? I can ask the MBI team for a proposal and quote.
+
+Thank you,
+[your name]</div>
+<div class="actions"><button class="btn btn-primary" type="button" id="fd-copy">Copy message</button><a class="btn btn-ghost" href="/contact/">Request a proposal</a></div>
+</section>
+
+<section class="block">
+<!--mbi:doing-business-->
+</section>
+
+<script>
+(function () {
+  var b = document.getElementById('fd-copy'), t = document.getElementById('fd-letter');
+  if (!b || !t) return;
+  b.addEventListener('click', function () {
+    var txt = t.innerText;
+    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () {
+      b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy message'; }, 2000);
+    }, function () {
+      var r = document.createRange(); r.selectNodeContents(t); var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    });
+    try { if (window.gtag) gtag('event', 'funding_letter_copy'); } catch (e) {}
+  });
+})();
+</script>
