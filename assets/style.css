@@ -1876,6 +1876,7 @@ html[data-guide-grade="hs"] .gu-card:not(.is-on), html[data-guide-grade="ms"] .g
 .gr-fb h3 { font-size: .98rem; margin: 0 0 .4rem; } .gr-fb p { font-size: .94rem; margin: 0 0 .45rem; font-style: italic; }
 .gr-faq details { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: .75rem 1rem; margin-bottom: .55rem; }
 .gr-faq summary { font-weight: 700; cursor: pointer; } .gr-faq details p { margin: .6rem 0 .2rem; }
+.gr-faq details ul { margin: .6rem 0 .2rem; } .site-footer .legal a { color: inherit; text-decoration: underline; }
 .gr-close { background: #f0f7f2; border-radius: 12px; padding: 1.1rem 1.2rem; }
 .gr-close .actions { margin-top: .6rem; }
 .gr-callout { background: #fff8e6; border-left: 5px solid var(--yellow); border-radius: 10px; padding: .8rem 1rem; margin-top: 1rem; }

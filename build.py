@@ -72,8 +72,7 @@ SECTIONS = [
         ("support/identifying-science-ideas", "Identifying science ideas"),
         ("support/phenomena-and-driving-questions", "Phenomena and driving questions"),
         ("support/purposeful-tasks-and-lesson-outlines", "Purposeful tasks and lesson outlines"),
-        ("support/assessing-mbi", "Assessing MBI"),
-        ("support/grading-mbi-work", "Grading MBI work"),
+        ("support/assessing-mbi", "Assessing and grading MBI work"),
         ("support/equity-social-justice", "Equity and social justice"),
         ("support/social-justice-connections", "Social justice connections"),
         ("support/models-and-modeling", "Models and modeling"),
@@ -97,6 +96,10 @@ SECTIONS = [
         ("presentations", "Presentations"),
         ("about-mbi/mbi-team", "MBI team"),
     ]),
+    ("About this site", "/using-these-materials/", [
+        ("using-these-materials", "Using these materials"),
+        ("privacy", "Privacy"),
+    ]),
 ]
 
 GUIDE_SUB = "Examples for filling out each section of the MBI unit template, by grade band."
@@ -118,6 +121,7 @@ REDIRECTS = {
     "about-mbi": "/about-mbi/what-is-mbi/",
     "template": "/template/mbi-template/",
     "consulting": "/district-partnerships/",
+    "support/grading-mbi-work": "/support/assessing-mbi/",
 }
 
 

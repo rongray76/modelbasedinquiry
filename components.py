@@ -37,7 +37,7 @@ STAGES = {
         ["Write evidence-based explanations", "Peer review explanations", "Finalize evidence-based explanations"]),
 }
 SUPPORT_LABELS = {
-    "assessing-mbi": "Assessing MBI", "explanation": "Explanation",
+    "assessing-mbi": "Assessing and grading", "explanation": "Explanation",
     "identifying-science-ideas": "Identifying science ideas", "models-and-modeling": "Models and modeling",
     "peer-review": "Peer review", "phenomena-and-driving-questions": "Phenomena and driving questions",
     "public-records": "Public records", "purposeful-tasks-and-lesson-outlines": "Purposeful tasks and lesson outlines",
@@ -47,7 +47,6 @@ SUPPORT_LABELS = {
     "equity-social-justice": "Equity and social justice",
     "social-justice-connections": "Social justice connections",
     "productive-uncertainty": "Productive uncertainty",
-    "grading-mbi-work": "Grading MBI work",
 }
 
 e = html.escape
@@ -264,8 +263,7 @@ SUPPORT = [
     ("identifying-science-ideas", "Identifying Science Ideas", "plan", "Focus your unit on the key disciplinary ideas students need.", [1]),
     ("phenomena-and-driving-questions", "Phenomena and Driving Questions", "plan", "Select a compelling phenomenon and craft a driving question.", [1]),
     ("purposeful-tasks-and-lesson-outlines", "Purposeful Tasks and Lesson Outlines", "plan", "Sequence tasks so students build and revise ideas over time.", [3]),
-    ("assessing-mbi", "Assessing MBI", "plan", "Approaches to formative and summative assessment, with a rubric.", [5]),
-    ("grading-mbi-work", "Grading MBI Work", "plan", "What to grade, what to give feedback on, and how to turn rubric scores into fair grades.", [2, 3, 4, 5]),
+    ("assessing-mbi", "Assessing and Grading MBI Work", "plan", "What to look for while you teach, what to grade, and how to turn rubric scores into fair grades.", [2, 3, 4, 5]),
     ("equity-social-justice", "Equity and Social Justice", "plan", "Design for inclusive, justice-oriented learning throughout a unit.", [1, 2, 3, 4, 5]),
     ("social-justice-connections", "Social Justice Connections", "plan", "Add a social justice connection to a unit, stage by stage.", [1, 2, 3, 4, 5]),
     ("models-and-modeling", "Models and Modeling", "teach", "Introduce and support student modeling from first draft to final model.", [1, 2, 4]),
@@ -325,7 +323,7 @@ def support_top(slug, body):
 
 
 # Hand-picked "Related guides" for a guide (otherwise chosen by shared stages)
-SUPPORT_RELATED = {"grading-mbi-work": ["assessing-mbi", "explanation", "peer-review"]}
+SUPPORT_RELATED = {"assessing-mbi": ["explanation", "peer-review", "models-and-modeling"]}
 
 
 def support_bottom(slug):
@@ -628,7 +626,7 @@ GUIDE_PARTS = {
     "h.tt8znqt3jpl7": ("E", "Rubric", [
         "My rubric fits the explanation I expect (Part B).",
         "Its criteria match the ideas and evidence on the Gotta Have Checklist."],
-        [("Assessing MBI", "/support/assessing-mbi/"), ("Grading MBI work", "/support/grading-mbi-work/")]),
+        [("Assessing and grading MBI work", "/support/assessing-mbi/")]),
 }
 
 _GRADE_PAT = (("hs", "High School"), ("ms", "Middle School"), ("es", "Elementary"))
