@@ -1985,3 +1985,4 @@ html[data-guide-grade="hs"] .gu-card:not(.is-on), html[data-guide-grade="ms"] .g
 .tl-look-body ul { margin: .4rem 0 1rem; padding-left: 1.1rem; line-height: 1.55; }
 .tl-look-body li { margin-bottom: .25rem; }
 @media (max-width: 760px) { .tl-anchors, .tl-cards, .tl-look { grid-template-columns: 1fr; } .tl-look-thumb { max-width: 220px; } }
+.tl-big { font-family: var(--display); font-size: clamp(1.45rem, 2.6vw, 1.95rem); line-height: 1.25; font-weight: 600; margin: 0 0 .7rem; max-width: 40rem; }
