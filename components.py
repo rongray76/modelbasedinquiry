@@ -1023,11 +1023,24 @@ def posters(arg=""):
 # To connect: paste the form's formResponse URL into "action" and each question's entry ID
 # (from the form's "Get pre-filled link") into "entries".
 GFORM = {
-    "action": "",   # e.g. "https://docs.google.com/forms/d/e/<FORM ID>/formResponse"
-    "entries": {    # field name -> "entry.123456789"
-        "type": "", "name": "", "email": "", "role": "", "org": "", "state": "",
-        "interest": "", "grades": "", "size": "", "timeline": "", "funding": "",
-        "call": "", "times": "", "updates": "", "message": "",
+    # "MBI request" form in Ron's Google account; responses go to the "MBI request (Responses)" sheet.
+    "action": "https://docs.google.com/forms/d/13_dqE9rRsjSpDVbzZkrYC0CCVyroaRLEOeIaFnQebP0/formResponse",
+    "entries": {
+        "type": "entry.1368192618",
+        "name": "entry.770643524",
+        "email": "entry.1365722198",
+        "role": "entry.257403509",
+        "org": "entry.1320259351",
+        "state": "entry.1413032114",
+        "interest": "entry.1056354342",
+        "grades": "entry.1332840002",
+        "size": "entry.956716633",
+        "timeline": "entry.718193839",
+        "funding": "entry.1841431067",
+        "call": "entry.159780933",
+        "times": "entry.1473732030",
+        "updates": "entry.454688816",
+        "message": "entry.283790674",
     },
 }
 
