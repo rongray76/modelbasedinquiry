@@ -1948,3 +1948,51 @@ html[data-guide-grade="hs"] .gu-card:not(.is-on), html[data-guide-grade="ms"] .g
   .sd-close .k-esc { display: none; } .sd-close .k-close { display: inline; }
   .search-dlg { width: 100%; max-width: 100%; height: 100%; max-height: 100%; margin: 0; border-radius: 0; border: 0; }
 }
+
+/* What Teaching Looks Like in MBI (/about-mbi/what-teaching-looks-like/), Dec 17 */
+.tl-anchors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin: 1.1rem 0 .4rem; }
+.tl-anchor { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .8rem 1rem; font-size: .93rem; line-height: 1.5; }
+.tl-anchor b { display: block; font-family: var(--display); font-size: 1.02rem; margin-bottom: .2rem; }
+.tl-anchor span { color: var(--ink-soft); }
+.tl-filter { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+.tl-filter-k { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-soft); margin-right: .2rem; }
+.tl-fb { --c: var(--ink); font: 700 .88rem var(--body); color: var(--ink); background: var(--card); border: 1.5px solid var(--line); border-radius: 999px; padding: .35rem .85rem; cursor: pointer; }
+.tl-fb:hover { border-color: var(--c); }
+.tl-fb.is-on { background: var(--c); border-color: var(--c); color: #fff; }
+.tl-fb.s4.is-on { color: var(--ink); }
+.tl-fb[data-stage="all"].is-on { background: var(--ink); border-color: var(--ink); }
+.tl-count { font-size: .9rem; color: var(--ink-soft); margin: .5rem 0 0; }
+.tl-group { --c: var(--blue); --tint: #eaf2fb; }
+.tl-group.c2 { --c: var(--magenta); --tint: #fdf0f4; }
+.tl-group.c3 { --c: var(--purple-logo); --tint: #f3effc; }
+.tl-group.c4 { --c: var(--yellow); --tint: #fff8e6; }
+.tl-group.c5 { --c: var(--green-logo); --tint: #ebf7f0; }
+.tl-group h2 { border-left: 6px solid var(--c); padding-left: .7rem; }
+.tl-group-lede { color: var(--ink-soft); font-size: 1.02rem; margin-top: -.3rem; }
+.tl-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+.tl-card { background: var(--card); border: 1px solid var(--line); border-top: 6px solid var(--c); border-radius: var(--radius); padding: 1.1rem 1.2rem 1rem; display: flex; flex-direction: column; }
+.tl-card[hidden], .tl-group[hidden] { display: none; }
+.prose .tl-card h3, .tl-card h3 { font-size: 1.15rem; margin: 0 0 .45rem; }
+.tl-card p { font-size: .94rem; line-height: 1.55; margin: 0 0 .6rem; }
+.tl-card .tl-try { background: var(--tint); border-radius: 10px; padding: .55rem .75rem; }
+.tl-card .tl-try b { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-soft); margin-bottom: .1rem; }
+.tl-card .tl-more { margin: auto 0 0; padding-top: .55rem; border-top: 1px solid var(--line); font-size: .86rem; }
+.tl-look { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.3rem 1.4rem; }
+.tl-look-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
+.tl-look-head h2 { margin-top: 0; }
+.tl-look-head p { color: var(--ink-soft); margin: 0; max-width: 44rem; }
+.tl-look-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: 1.1rem; }
+.tl-look-col { --c: var(--blue); border-top: 4px solid var(--c); padding-top: .6rem; }
+.tl-look-col.c2 { --c: var(--magenta); } .tl-look-col.c3 { --c: var(--purple-logo); } .tl-look-col.c5 { --c: var(--green-logo); }
+.prose .tl-look-col h3, .tl-look-col h3 { font-size: 1.05rem; margin: 0 0 .4rem; }
+.tl-look-col ul { margin: 0; padding-left: 1.1rem; font-size: .9rem; line-height: 1.5; }
+.tl-look-col li { margin-bottom: .35rem; }
+@media (max-width: 1000px) { .tl-look-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .tl-anchors, .tl-cards, .tl-look-grid { grid-template-columns: 1fr; } }
+@media print {
+  body.tl-printing .site-header, body.tl-printing .site-footer, body.tl-printing .stripe, body.tl-printing .page-hero,
+  body.tl-printing .crumbs, body.tl-printing .side-nav, body.tl-printing .prev-next,
+  body.tl-printing .prose > .block:not(.tl-look), body.tl-printing .tl-print { display: none !important; }
+  body.tl-printing .tl-look { border: 0; padding: 0; }
+  body.tl-printing .tl-look-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

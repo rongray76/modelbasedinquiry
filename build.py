@@ -43,6 +43,7 @@ SECTIONS = [
     ("Learn MBI", "/about-mbi/what-is-mbi/", [
         ("about-mbi/what-is-mbi", "What is MBI?"),
         ("about-mbi/why-mbi", "Why MBI?"),
+        ("about-mbi/what-teaching-looks-like", "What teaching looks like"),
         ("about-mbi/stages-of-mbi", "The five stages"),
         ("about-mbi/adaptations-by-grade-level", "MBI across grade levels"),
         ("about-mbi/faq", "FAQ"),
