@@ -196,54 +196,18 @@
 </section>
 
 <section class="block tl-look" id="look-fors">
-<div class="tl-look-head">
-<div>
+<a class="tl-look-thumb" href="/assets/files/guides/mbi-classroom-walkthrough-guide.pdf" target="_blank" rel="noopener"><img src="/assets/img/about-mbi-what-teaching-looks-like/walkthrough-guide.jpg" alt="First page of the MBI classroom walkthrough guide" width="510" height="660" loading="lazy"></a>
+<div class="tl-look-body">
+<p class="tl-look-k">For principals, coaches, and methods instructors</p>
 <h2>What you'll see in an MBI classroom</h2>
-<p>For coaches, principals, and methods instructors visiting a class. No single lesson will show all of these. Look across a week of the unit.</p>
-</div>
-<button type="button" class="btn btn-ghost tl-print">Print this list</button>
-</div>
-<div class="tl-look-grid">
-<div class="tl-look-col c1">
-<h3>On the walls</h3>
+<p>Visiting a class? Our one-page walkthrough guide helps you see the practices on this page in action. It is for noticing and support, not evaluation.</p>
 <ul>
-<li>The phenomenon and driving question, posted where everyone can see them</li>
-<li>Class models with changes marked and dated</li>
-<li>A list of hypotheses or ideas, some crossed out or revised</li>
-<li>A summary table that grows task by task</li>
-<li>Questions the class is still asking</li>
+<li>How to tell where the class is in the unit, stage by stage</li>
+<li>Look-fors on any day: students, the teacher, and the room</li>
+<li>What may look off, and why it's on purpose</li>
+<li>Questions to ask a student, then the teacher</li>
 </ul>
-</div>
-<div class="tl-look-col c2">
-<h3>Students</h3>
-<ul>
-<li>Talk to each other about ideas, not only to the teacher</li>
-<li>Refer to their models when they explain</li>
-<li>Can say why today's task matters for the driving question</li>
-<li>Use evidence to agree or disagree</li>
-<li>Change their minds, and say what changed them</li>
-</ul>
-</div>
-<div class="tl-look-col c3">
-<h3>The teacher</h3>
-<ul>
-<li>Asks more than tells, especially early in the unit</li>
-<li>Presses for how and why, not just what</li>
-<li>Brings students' own ideas back into the discussion</li>
-<li>Holds off on giving answers while the class is still working</li>
-<li>Connects each task back to the model</li>
-</ul>
-</div>
-<div class="tl-look-col c5">
-<h3>Student work</h3>
-<ul>
-<li>First models that are incomplete, and that's fine</li>
-<li>Later models that show more of the unseen mechanism</li>
-<li>Written notes linking data to ideas</li>
-<li>Peer feedback that is about the science</li>
-<li>A final explanation written by each student</li>
-</ul>
-</div>
+<div class="actions"><a class="btn btn-primary" href="/assets/files/guides/mbi-classroom-walkthrough-guide.pdf" target="_blank" rel="noopener">Walkthrough guide (PDF)</a><a class="btn btn-ghost" href="/district-partnerships/">School and district partnerships</a></div>
 </div>
 </section>
 
@@ -278,12 +242,6 @@
       var s = b.getAttribute('data-stage'); show(s);
       if (window.gtag) gtag('event', 'tl_filter', { stage: s });
     });
-  });
-  var pb = document.querySelector('.tl-print');
-  if (pb) pb.addEventListener('click', function () {
-    document.body.classList.add('tl-printing');
-    window.print();
-    setTimeout(function () { document.body.classList.remove('tl-printing'); }, 500);
   });
   show('all');
 })();
