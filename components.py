@@ -1045,6 +1045,9 @@ GFORM = {
     },
 }
 
+# Kit (newsletter) sign-up form "Newsletter site" in the Model-Based Inquiry Kit account. Kit sends a confirmation email.
+KIT_FORM = "https://app.kit.com/forms/10350063/subscriptions"
+
 # Starting prices shown on the site (from the CSTL MBI cost sheet). Up to 15 participants, one facilitator.
 PRICES = [
     ("Half-day workshop", "$2,000"),
@@ -1085,7 +1088,7 @@ def contact_form():
         return "".join(f'<option>{e(v)}</option>' for v in vals)
     def checks(name, vals):
         return "".join(f'<label class="ct-check"><input type="checkbox" name="{name}" value="{e(v)}"> {e(v)}</label>' for v in vals)
-    return f'''<form class="ct-form" id="ct-form" novalidate {_gf_attrs()}>
+    return f'''<form class="ct-form" id="ct-form" novalidate {_gf_attrs()} data-kit="{e(KIT_FORM)}">
 <input type="hidden" name="type" value="Inquiry">
 <fieldset><legend>About you</legend>
 <div class="ct-grid">
@@ -1138,6 +1141,7 @@ def contact_form():
       err.textContent = 'Please add your name, a valid email, and your school, district, or organization.'; err.hidden = false; return;
     }}
     var action = f.dataset.action;
+    if (val('updates') && f.dataset.kit) {{ var kf = new FormData(); kf.append('email_address', val('email')); kf.append('fields[first_name]', val('name').split(' ')[0]); fetch(f.dataset.kit, {{ method: 'POST', mode: 'no-cors', body: kf }}).catch(function () {{}}); }}
     try {{ if (window.gtag) gtag('event', 'generate_lead', {{ lead_type: val('interest') || 'general', method: action ? 'form' : 'email' }}); }} catch (e) {{}}
     if (action) {{
       var fd = new FormData();
@@ -1153,7 +1157,7 @@ def contact_form():
   function show(viaEmail) {{
     done.innerHTML = viaEmail === true
       ? '<h3>Almost done: check your email app</h3><p>Your request should be open in a new email to contact@modelbasedinquiry.com. Press send there, and we&rsquo;ll reply within two business days. If nothing opened, email us at <a href="mailto:contact@modelbasedinquiry.com">contact@modelbasedinquiry.com</a>.</p>'
-      : '<h3>Thanks! We got your request.</h3><p>We&rsquo;ll reply within two business days. If you asked for a call, we&rsquo;ll suggest a few times by email.</p>';
+      : '<h3>Thanks! We got your request.</h3><p>We&rsquo;ll reply within two business days. If you asked for a call, we&rsquo;ll suggest a few times by email.' + (val('updates') ? ' To start getting MBI updates, check your inbox and click the link to confirm.' : '') + '</p>';
     f.hidden = true; done.hidden = false; done.focus();
   }}
 }})();
@@ -1162,13 +1166,13 @@ def contact_form():
 
 def updates_box():
     """Email sign-up. Shown only once GFORM is connected."""
-    if not GFORM["action"] or not GFORM["entries"].get("email"):
+    if not KIT_FORM:
         return ""
-    return f'''<aside class="up-box" aria-label="Email updates"><div><h3>Get MBI updates</h3><p>New phenomena, classroom materials, and workshops, a few times a year.</p></div>
-<form class="up-form" novalidate {_gf_attrs()}><label class="sr-only" for="up-email">Email</label>
+    return f'''<aside class="up-box" aria-label="Email updates"><div><h3>Get MBI updates</h3><p>A monthly email with a phenomenon to try, a classroom tip, what&rsquo;s new on the site, and upcoming workshops.</p></div>
+<form class="up-form" novalidate data-kit="{e(KIT_FORM)}"><label class="sr-only" for="up-email">Email</label>
 <input id="up-email" name="email" type="email" autocomplete="email" placeholder="Your email" required>
 <button class="btn btn-primary" type="submit">Sign up</button><p class="up-msg" role="status"></p></form>
-<p class="up-fine">Unsubscribe anytime. <a href="/privacy/">Privacy</a></p></aside>
+<p class="up-fine">Monthly, on the first Wednesday. Unsubscribe anytime. <a href="/privacy/">Privacy</a></p></aside>
 <script>
 (function () {{
   document.querySelectorAll('.up-form').forEach(function (f) {{
@@ -1176,11 +1180,9 @@ def updates_box():
     f.addEventListener('submit', function (ev) {{
       ev.preventDefault(); var m = f.querySelector('.up-msg'), v = f.email.value.trim();
       if (!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(v)) {{ m.textContent = 'Please enter a valid email.'; return; }}
-      var fd = new FormData(); fd.append(f.dataset.eEmail, v);
-      if (f.dataset.eType) fd.append(f.dataset.eType, 'Updates only');
-      if (f.dataset.eUpdates) fd.append(f.dataset.eUpdates, 'Yes');
-      fetch(f.dataset.action, {{ method: 'POST', mode: 'no-cors', body: fd }}).then(ok, ok);
-      function ok() {{ m.textContent = 'Thanks! You are on the list.'; f.email.value = ''; try {{ if (window.gtag) gtag('event', 'sign_up', {{ method: 'updates' }}); }} catch (e) {{}} }}
+      var fd = new FormData(); fd.append('email_address', v);
+      fetch(f.dataset.kit, {{ method: 'POST', mode: 'no-cors', body: fd }}).then(ok, ok);
+      function ok() {{ m.textContent = 'Almost done: check your inbox and click the link to confirm.'; f.email.value = ''; try {{ if (window.gtag) gtag('event', 'sign_up', {{ method: 'updates' }}); }} catch (e) {{}} }}
     }});
   }});
 }})();

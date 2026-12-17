@@ -92,7 +92,7 @@
 
 <section class="block ct-layout">
 <div class="ct-main">
-<form class="ct-form" id="ct-form" novalidate data-action="https://docs.google.com/forms/d/e/1FAIpQLSdpTHOIdrrfJPKG_qIudL0kbDCRbbhcNXUgnC5qgXdzn47OPQ/formResponse" data-e-type="entry.1368192618" data-e-name="entry.770643524" data-e-email="entry.1365722198" data-e-role="entry.257403509" data-e-org="entry.1320259351" data-e-state="entry.1413032114" data-e-interest="entry.1056354342" data-e-grades="entry.1332840002" data-e-size="entry.956716633" data-e-timeline="entry.718193839" data-e-funding="entry.1841431067" data-e-call="entry.159780933" data-e-times="entry.1473732030" data-e-updates="entry.454688816" data-e-message="entry.283790674">
+<form class="ct-form" id="ct-form" novalidate data-action="https://docs.google.com/forms/d/e/1FAIpQLSdpTHOIdrrfJPKG_qIudL0kbDCRbbhcNXUgnC5qgXdzn47OPQ/formResponse" data-e-type="entry.1368192618" data-e-name="entry.770643524" data-e-email="entry.1365722198" data-e-role="entry.257403509" data-e-org="entry.1320259351" data-e-state="entry.1413032114" data-e-interest="entry.1056354342" data-e-grades="entry.1332840002" data-e-size="entry.956716633" data-e-timeline="entry.718193839" data-e-funding="entry.1841431067" data-e-call="entry.159780933" data-e-times="entry.1473732030" data-e-updates="entry.454688816" data-e-message="entry.283790674" data-kit="https://app.kit.com/forms/10350063/subscriptions">
 <input type="hidden" name="type" value="Inquiry">
 <fieldset><legend>About you</legend>
 <div class="ct-grid">
@@ -145,6 +145,7 @@
       err.textContent = 'Please add your name, a valid email, and your school, district, or organization.'; err.hidden = false; return;
     }
     var action = f.dataset.action;
+    if (val('updates') && f.dataset.kit) { var kf = new FormData(); kf.append('email_address', val('email')); kf.append('fields[first_name]', val('name').split(' ')[0]); fetch(f.dataset.kit, { method: 'POST', mode: 'no-cors', body: kf }).catch(function () {}); }
     try { if (window.gtag) gtag('event', 'generate_lead', { lead_type: val('interest') || 'general', method: action ? 'form' : 'email' }); } catch (e) {}
     if (action) {
       var fd = new FormData();
@@ -160,7 +161,7 @@
   function show(viaEmail) {
     done.innerHTML = viaEmail === true
       ? '<h3>Almost done: check your email app</h3><p>Your request should be open in a new email to contact@modelbasedinquiry.com. Press send there, and we&rsquo;ll reply within two business days. If nothing opened, email us at <a href="mailto:contact@modelbasedinquiry.com">contact@modelbasedinquiry.com</a>.</p>'
-      : '<h3>Thanks! We got your request.</h3><p>We&rsquo;ll reply within two business days. If you asked for a call, we&rsquo;ll suggest a few times by email.</p>';
+      : '<h3>Thanks! We got your request.</h3><p>We&rsquo;ll reply within two business days. If you asked for a call, we&rsquo;ll suggest a few times by email.' + (val('updates') ? ' To start getting MBI updates, check your inbox and click the link to confirm.' : '') + '</p>';
     f.hidden = true; done.hidden = false; done.focus();
   }
 })();

@@ -376,11 +376,11 @@
 </dialog>
 
 <section class="block">
-<aside class="up-box" aria-label="Email updates"><div><h3>Get MBI updates</h3><p>New phenomena, classroom materials, and workshops, a few times a year.</p></div>
-<form class="up-form" novalidate data-action="https://docs.google.com/forms/d/e/1FAIpQLSdpTHOIdrrfJPKG_qIudL0kbDCRbbhcNXUgnC5qgXdzn47OPQ/formResponse" data-e-type="entry.1368192618" data-e-name="entry.770643524" data-e-email="entry.1365722198" data-e-role="entry.257403509" data-e-org="entry.1320259351" data-e-state="entry.1413032114" data-e-interest="entry.1056354342" data-e-grades="entry.1332840002" data-e-size="entry.956716633" data-e-timeline="entry.718193839" data-e-funding="entry.1841431067" data-e-call="entry.159780933" data-e-times="entry.1473732030" data-e-updates="entry.454688816" data-e-message="entry.283790674"><label class="sr-only" for="up-email">Email</label>
+<aside class="up-box" aria-label="Email updates"><div><h3>Get MBI updates</h3><p>A monthly email with a phenomenon to try, a classroom tip, what&rsquo;s new on the site, and upcoming workshops.</p></div>
+<form class="up-form" novalidate data-kit="https://app.kit.com/forms/10350063/subscriptions"><label class="sr-only" for="up-email">Email</label>
 <input id="up-email" name="email" type="email" autocomplete="email" placeholder="Your email" required>
 <button class="btn btn-primary" type="submit">Sign up</button><p class="up-msg" role="status"></p></form>
-<p class="up-fine">Unsubscribe anytime. <a href="/privacy/">Privacy</a></p></aside>
+<p class="up-fine">Monthly, on the first Wednesday. Unsubscribe anytime. <a href="/privacy/">Privacy</a></p></aside>
 <script>
 (function () {
   document.querySelectorAll('.up-form').forEach(function (f) {
@@ -388,11 +388,9 @@
     f.addEventListener('submit', function (ev) {
       ev.preventDefault(); var m = f.querySelector('.up-msg'), v = f.email.value.trim();
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { m.textContent = 'Please enter a valid email.'; return; }
-      var fd = new FormData(); fd.append(f.dataset.eEmail, v);
-      if (f.dataset.eType) fd.append(f.dataset.eType, 'Updates only');
-      if (f.dataset.eUpdates) fd.append(f.dataset.eUpdates, 'Yes');
-      fetch(f.dataset.action, { method: 'POST', mode: 'no-cors', body: fd }).then(ok, ok);
-      function ok() { m.textContent = 'Thanks! You are on the list.'; f.email.value = ''; try { if (window.gtag) gtag('event', 'sign_up', { method: 'updates' }); } catch (e) {} }
+      var fd = new FormData(); fd.append('email_address', v);
+      fetch(f.dataset.kit, { method: 'POST', mode: 'no-cors', body: fd }).then(ok, ok);
+      function ok() { m.textContent = 'Almost done: check your inbox and click the link to confirm.'; f.email.value = ''; try { if (window.gtag) gtag('event', 'sign_up', { method: 'updates' }); } catch (e) {} }
     });
   });
 })();
