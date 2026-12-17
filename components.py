@@ -1023,8 +1023,9 @@ def posters(arg=""):
 # To connect: paste the form's formResponse URL into "action" and each question's entry ID
 # (from the form's "Get pre-filled link") into "entries".
 GFORM = {
-    # "MBI request" form in Ron's Google account; responses go to the "MBI request (Responses)" sheet.
-    "action": "https://docs.google.com/forms/d/13_dqE9rRsjSpDVbzZkrYC0CCVyroaRLEOeIaFnQebP0/formResponse",
+    # "MBI request" form in Ron's Google account (editor: docs.google.com/forms/d/13_dqE9rRsjSpDVbzZkrYC0CCVyroaRLEOeIaFnQebP0/edit);
+    # responses go to the "MBI request (Responses)" sheet. Question titles must stay as they are.
+    "action": "https://docs.google.com/forms/d/e/1FAIpQLSdpTHOIdrrfJPKG_qIudL0kbDCRbbhcNXUgnC5qgXdzn47OPQ/formResponse",
     "entries": {
         "type": "entry.1368192618",
         "name": "entry.770643524",
