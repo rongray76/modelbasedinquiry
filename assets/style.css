@@ -2027,3 +2027,12 @@ html[data-guide-grade="hs"] .gu-card:not(.is-on), html[data-guide-grade="ms"] .g
 .up-msg { flex-basis: 100%; font-size: .9rem; min-height: 1em; }
 .up-fine { grid-column: 1 / -1; }
 @media (max-width: 800px) { .ct-layout, .up-box { grid-template-columns: 1fr; } .ct-grid, .ct-checks { grid-template-columns: 1fr; } }
+
+/* Footer and homepage email sign-up (Dec 17) */
+.foot-up { flex: 1 1 300px; max-width: 420px; }
+.foot-up-h { font-family: var(--display); font-weight: 600; color: var(--ink); font-size: 1.05rem; margin: 0 0 .3rem; }
+.foot-up p { margin: 0 0 .6rem; }
+.foot-up .up-form .btn { padding: .5rem 1rem; }
+.foot-up .up-msg { margin: 0; }
+.home-up { padding: 2.2rem 0; }
+.home-up .up-box { max-width: 960px; margin: 0 auto; }

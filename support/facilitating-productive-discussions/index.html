@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=20261217e">
+<link rel="stylesheet" href="/assets/style.css?v=20261217f">
 </head>
 <body class="inner">
 
@@ -254,6 +254,11 @@
       </a>
       <p>Designing NGSS-aligned instructional materials to support student sensemaking in science classrooms.</p>
     </div>
+    <div class="foot-up">
+      <p class="foot-up-h">Get MBI updates</p>
+      <p>A monthly email on the first Wednesday: a phenomenon to try, a classroom tip, and what&rsquo;s new.</p>
+      <form class="up-form" novalidate data-kit="https://app.kit.com/forms/10350063/subscriptions"><label class="sr-only" for="foot-email">Email</label><input id="foot-email" name="email" type="email" autocomplete="email" placeholder="Your email" required><button class="btn btn-primary" type="submit">Sign up</button><p class="up-msg" role="status"></p></form>
+    </div>
     <div>
       <p><a href="mailto:contact@modelbasedinquiry.com">contact@modelbasedinquiry.com</a><br><a href="/contact/">Request information or a call</a></p>
       <ul class="social">
@@ -283,6 +288,16 @@
     const none=document.querySelector('.ev-none');
     if(none&&!document.querySelector('.ev-conf'))none.hidden=false;
   })();
+  /* Email updates sign-up (footer and page boxes) posts to the Kit form; Kit emails a confirmation link. */
+  document.querySelectorAll('.up-form').forEach(f=>{
+    f.addEventListener('submit',ev=>{
+      ev.preventDefault();const m=f.querySelector('.up-msg'),v=f.email.value.trim();
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){m.textContent='Please enter a valid email.';return;}
+      const fd=new FormData();fd.append('email_address',v);
+      const ok=()=>{m.textContent='Almost done: check your inbox and click the link to confirm.';f.email.value='';try{if(window.gtag)gtag('event','sign_up',{method:'updates'});}catch(e){}};
+      fetch(f.dataset.kit,{method:'POST',mode:'no-cors',body:fd}).then(ok,ok);
+    });
+  });
 </script>
 <script src="/assets/search.js?v=20261215a" defer></script>
 </body>

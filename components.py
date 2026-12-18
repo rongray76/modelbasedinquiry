@@ -1172,18 +1172,4 @@ def updates_box():
 <form class="up-form" novalidate data-kit="{e(KIT_FORM)}"><label class="sr-only" for="up-email">Email</label>
 <input id="up-email" name="email" type="email" autocomplete="email" placeholder="Your email" required>
 <button class="btn btn-primary" type="submit">Sign up</button><p class="up-msg" role="status"></p></form>
-<p class="up-fine">Monthly, on the first Wednesday. Unsubscribe anytime. <a href="/privacy/">Privacy</a></p></aside>
-<script>
-(function () {{
-  document.querySelectorAll('.up-form').forEach(function (f) {{
-    if (f.dataset.ready) return; f.dataset.ready = 1;
-    f.addEventListener('submit', function (ev) {{
-      ev.preventDefault(); var m = f.querySelector('.up-msg'), v = f.email.value.trim();
-      if (!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(v)) {{ m.textContent = 'Please enter a valid email.'; return; }}
-      var fd = new FormData(); fd.append('email_address', v);
-      fetch(f.dataset.kit, {{ method: 'POST', mode: 'no-cors', body: fd }}).then(ok, ok);
-      function ok() {{ m.textContent = 'Almost done: check your inbox and click the link to confirm.'; f.email.value = ''; try {{ if (window.gtag) gtag('event', 'sign_up', {{ method: 'updates' }}); }} catch (e) {{}} }}
-    }});
-  }});
-}})();
-</script>'''
+<p class="up-fine">Monthly, on the first Wednesday. Unsubscribe anytime. <a href="/privacy/">Privacy</a></p></aside>'''
