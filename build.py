@@ -171,9 +171,16 @@ def first_paragraph(body):
     return (text[:155].rsplit(" ", 1)[0] + "...") if len(text) > 158 else text
 
 
+# Pages that are built and keep their section, but are left out of the side menu.
+# They are reached by links from other pages instead.
+HIDE_FROM_MENU = {"funding"}  # linked from Professional learning > What it costs
+
+
 def section_nav(path, pages, section_name):
     items = []
     for p, label in pages:
+        if p in HIDE_FROM_MENU:
+            continue
         cur = ' aria-current="page"' if p == path else ""
         stage = STAGES.get(p)
         cls = f' class="nav-stage s{stage}"' if stage else ""
