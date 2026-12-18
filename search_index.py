@@ -228,6 +228,8 @@ class Index:
             d = c.find(lambda n: n.has("uc-dci"))
             if d is not None:
                 tags += [text(d, keep_cards=True), re.sub(r"^NGSS\s+", "", d.attrs.get("title", ""))]
+            if c.attrs.get("data-pe"):
+                tags += ["NGSS"] + c.attrs["data-pe"].split()
             extra = []
             ann = c.find(lambda n: n.has("uc-annot"))
             if ann is not None:
