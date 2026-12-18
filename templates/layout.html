@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=20261217f">
+<link rel="stylesheet" href="/assets/style.css?v=20261217g">
 </head>
 <body class="{{body_class}}">
 
@@ -109,6 +109,15 @@
   <div class="wrap legal"><p>&copy; 2020&ndash;2026 Model-Based Inquiry. Free to use under <a href="/using-these-materials/">CC BY-NC 4.0</a>. <a href="/using-these-materials/">Using these materials</a> · <a href="/privacy/">Privacy</a></p></div>
 </footer>
 
+<aside class="up-pop" id="up-pop" role="dialog" aria-labelledby="up-pop-h" aria-modal="false" hidden>
+  <button class="up-pop-x" type="button" aria-label="Close">&times;</button>
+  <img src="/assets/img/mbi-mark.png" alt="" width="40" height="40">
+  <p class="up-pop-h" id="up-pop-h">Get a phenomenon in your inbox each month</p>
+  <p>One email on the first Wednesday: a phenomenon to try, a classroom tip, and what&rsquo;s new. Free, and you can unsubscribe anytime.</p>
+  <form class="up-form" novalidate data-kit="https://app.kit.com/forms/10350063/subscriptions"><label class="sr-only" for="pop-email">Email</label><input id="pop-email" name="email" type="email" autocomplete="email" placeholder="Your email" required><button class="btn btn-primary" type="submit">Sign up</button><p class="up-msg" role="status"></p></form>
+  <button class="up-pop-no" type="button">No thanks</button>
+</aside>
+
 <script>
   const t=document.querySelector('.menu-toggle'),n=document.getElementById('site-nav');
   t.addEventListener('click',()=>{const o=n.classList.toggle('open');t.setAttribute('aria-expanded',o);});
@@ -132,10 +141,27 @@
       ev.preventDefault();const m=f.querySelector('.up-msg'),v=f.email.value.trim();
       if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){m.textContent='Please enter a valid email.';return;}
       const fd=new FormData();fd.append('email_address',v);
-      const ok=()=>{m.textContent='Almost done: check your inbox and click the link to confirm.';f.email.value='';try{if(window.gtag)gtag('event','sign_up',{method:'updates'});}catch(e){}};
+      const ok=()=>{m.textContent='Almost done: check your inbox and click the link to confirm.';f.email.value='';try{localStorage.setItem('mbi-up','joined');}catch(e){}try{if(window.gtag)gtag('event','sign_up',{method:f.closest('.up-pop')?'popup':'updates'});}catch(e){}};
       fetch(f.dataset.kit,{method:'POST',mode:'no-cors',body:fd}).then(ok,ok);
     });
   });
+  /* Sign-up pop-up: once per visitor, after 30 seconds or halfway down a page, never on Contact/Privacy/Search,
+     never for people who signed up. "No thanks" or close hides it for 90 days. */
+  (function(){
+    const pop=document.getElementById('up-pop');if(!pop)return;
+    const path=location.pathname;if(/^\/(contact|privacy|search)\//.test(path))return;
+    let st=null;try{st=localStorage.getItem('mbi-up');}catch(e){return;}
+    if(st==='joined')return;
+    if(st&&Date.now()<+st)return;
+    let shown=false;
+    const show=()=>{if(shown)return;shown=true;pop.hidden=false;requestAnimationFrame(()=>pop.classList.add('in'));try{if(window.gtag)gtag('event','popup_view',{popup:'updates'});}catch(e){}};
+    const hide=()=>{pop.classList.remove('in');setTimeout(()=>pop.hidden=true,250);try{if(localStorage.getItem('mbi-up')!=='joined')localStorage.setItem('mbi-up',String(Date.now()+90*864e5));}catch(e){}};
+    pop.querySelector('.up-pop-x').addEventListener('click',hide);
+    pop.querySelector('.up-pop-no').addEventListener('click',hide);
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden)hide();});
+    setTimeout(show,30000);
+    window.addEventListener('scroll',()=>{const h=document.documentElement;if(h.scrollTop>(h.scrollHeight-h.clientHeight)*.5&&h.scrollHeight>h.clientHeight*1.5)show();},{passive:true});
+  })();
 </script>
 <script src="/assets/search.js?v=20261215a" defer></script>
 </body>

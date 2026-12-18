@@ -2036,3 +2036,16 @@ html[data-guide-grade="hs"] .gu-card:not(.is-on), html[data-guide-grade="ms"] .g
 .foot-up .up-msg { margin: 0; }
 .home-up { padding: 2.2rem 0; }
 .home-up .up-box { max-width: 960px; margin: 0 auto; }
+
+/* Sign-up pop-up (Dec 17): small panel in the lower right; bottom sheet on phones */
+.up-pop { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 60; width: min(360px, calc(100vw - 2rem)); background: var(--card); border: 1px solid var(--line); border-top: 5px solid var(--green-logo); border-radius: 14px; box-shadow: 0 12px 40px rgba(18,26,43,.18); padding: 1.1rem 1.2rem 1rem; opacity: 0; transform: translateY(16px); transition: opacity .25s, transform .25s; }
+.up-pop.in { opacity: 1; transform: none; }
+.up-pop img { display: block; margin-bottom: .4rem; }
+.up-pop-h { font-family: var(--display); font-weight: 600; font-size: 1.15rem; color: var(--ink); margin: 0 1.5rem .35rem 0; line-height: 1.25; }
+.up-pop p { margin: 0 0 .7rem; font-size: .95rem; }
+.up-pop .up-form .btn { padding: .5rem 1rem; }
+.up-pop .up-msg { margin: 0; font-size: .88rem; }
+.up-pop-x { position: absolute; top: .45rem; right: .55rem; background: none; border: 0; font-size: 1.6rem; line-height: 1; color: var(--ink-soft); cursor: pointer; padding: .2rem .4rem; }
+.up-pop-no { background: none; border: 0; padding: 0; margin-top: .2rem; font: inherit; font-size: .85rem; color: var(--ink-soft); text-decoration: underline; cursor: pointer; }
+@media (max-width: 600px) { .up-pop { right: .5rem; left: .5rem; bottom: .5rem; width: auto; } }
+@media (prefers-reduced-motion: reduce) { .up-pop { transition: none; } }
