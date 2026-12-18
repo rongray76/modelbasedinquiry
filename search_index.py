@@ -230,6 +230,10 @@ class Index:
                 tags += [text(d, keep_cards=True), re.sub(r"^NGSS\s+", "", d.attrs.get("title", ""))]
             if c.attrs.get("data-pe"):
                 tags += ["NGSS"] + c.attrs["data-pe"].split()
+            if c.attrs.get("data-az"):
+                tags += ["Arizona"] + c.attrs["data-az"].split()
+            if c.attrs.get("data-teks"):
+                tags += ["Texas TEKS"] + c.attrs["data-teks"].split()
             extra = []
             ann = c.find(lambda n: n.has("uc-annot"))
             if ann is not None:

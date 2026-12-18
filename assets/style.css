@@ -2051,8 +2051,12 @@ html[data-guide-grade="hs"] .gu-card:not(.is-on), html[data-guide-grade="ms"] .g
 @media (prefers-reduced-motion: reduce) { .up-pop { transition: none; } }
 
 /* Example units: NGSS performance expectations (Dec 17) */
-.uf-ngss input { font: 600 .88rem var(--body); width: 13.5rem; max-width: 100%; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: .38rem .9rem; }
-.uf-ngss input:focus { outline: 2px solid var(--blue); outline-offset: 1px; border-color: var(--blue); }
+.uc-pe[data-set="az"], .uc-pe[data-set="teks"] { display: none; }
+body[data-std="az"] .uc-pe[data-set="ngss"], body[data-std="teks"] .uc-pe[data-set="ngss"] { display: none; }
+body[data-std="az"] .uc-pe[data-set="az"], body[data-std="teks"] .uc-pe[data-set="teks"] { display: flex; }
+.uf-std input { margin-left: .3rem; }
+.uf-std input, .uf-ngss input { font: 600 .88rem var(--body); width: 13.5rem; max-width: 100%; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: .38rem .9rem; }
+.uf-std input:focus, .uf-ngss input:focus { outline: 2px solid var(--blue); outline-offset: 1px; border-color: var(--blue); }
 .uf-pe-def { margin: .8rem 0 1.4rem; font-size: .9rem; line-height: 1.5; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--blue); border-radius: var(--radius); padding: .65rem .9rem; }
 .uf-pe-def b { margin-right: .35rem; }
 .uf-pe-def[hidden] { display: none; }
@@ -2060,4 +2064,4 @@ html[data-guide-grade="hs"] .gu-card:not(.is-on), html[data-guide-grade="ms"] .g
 .uc-pe-lab { font-size: .66rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-soft); margin-right: .1rem; }
 .uc-pe .pe { font: 600 .72rem var(--body); color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: .12rem .4rem; white-space: nowrap; }
 .uc-pe .pe.on { background: var(--blue); border-color: var(--blue); color: #fff; }
-@media (max-width: 900px) { .uf-ngss, .uf-ngss input { width: 100%; } .uf-ngss input { flex: 1; width: auto; } }
+@media (max-width: 900px) { .uf-std { width: 100%; } .uf-std input { flex: 1 1 100%; width: auto; margin: .25rem 0 0; } }
