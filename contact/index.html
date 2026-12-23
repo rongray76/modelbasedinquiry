@@ -117,6 +117,7 @@
 <label class="ct-wide ct-times" hidden>Days and times that usually work for you (with your time zone)<input name="times" placeholder="e.g. Tuesday or Thursday afternoons, Central time"></label>
 <label class="ct-check"><input type="checkbox" name="updates" value="Yes"> Send me occasional MBI updates by email</label>
 </fieldset>
+<div aria-hidden="true" style="position:absolute;left:-9999px;width:240px"><label>Leave this blank<input name="ct_extra" tabindex="-1" autocomplete="off"></label><label><input type="checkbox" name="ct_extra2" value="Yes" tabindex="-1" autocomplete="off"> Leave this unchecked</label></div>
 <p class="ct-error" role="alert" hidden></p>
 <div class="actions"><button class="btn btn-primary" type="submit">Send request</button></div>
 <p class="ct-fine">We use your information only to reply and, if you ask, to send updates. See <a href="/privacy/">Privacy</a>.</p>
@@ -137,11 +138,25 @@
     return els[0] ? els[0].value.trim() : '';
   }
   var LABELS = [['name','Name'],['email','Email'],['role','Role'],['org','School, district, or organization'],['state','State or country'],['interest','Interested in'],['grades','Grades'],['size','Number of teachers'],['timeline','Timeline'],['funding','Funding'],['call','Would like a call'],['times','Good times for a call'],['updates','Send updates'],['message','Message']];
+  /* Spam filter (Dec 23, 2026). Flags: hidden fields filled in, sent within 5 seconds of loading, random-letter
+     answers in two or more fields, or a Gmail address broken up with many dots. Flagged requests are not sent to
+     Google or Kit; the visitor is asked to email instead, so a real person is never silently dropped. */
+  var opened = Date.now();
+  function scrambled(v) { return v.length >= 12 && !/\s/.test(v) && (v.match(/[a-z][A-Z]/g) || []).length >= 3; }
+  function looksLikeSpam() {
+    if (val('ct_extra') || val('ct_extra2') || Date.now() - opened < 5000) return true;
+    if (['name','org','message'].filter(function (n) { return scrambled(val(n)); }).length >= 2) return true;
+    var m = val('email').split('@');
+    return /^(gmail|googlemail)\.com$/i.test(m[1]) && m[0].split('.').length > 5;
+  }
   f.addEventListener('submit', function (ev) {
     ev.preventDefault(); err.hidden = true;
     var miss = ['name','email','org'].filter(function (n) { return !val(n); });
     if (miss.length || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val('email'))) {
       err.textContent = 'Please add your name, a valid email, and your school, district, or organization.'; err.hidden = false; return;
+    }
+    if (looksLikeSpam()) {
+      err.innerHTML = 'We couldn&rsquo;t send this from the form. Please email us at <a href="mailto:contact@modelbasedinquiry.com">contact@modelbasedinquiry.com</a> and we&rsquo;ll reply within two business days.'; err.hidden = false; return;
     }
     var action = f.dataset.action;
     if (val('updates') && f.dataset.kit) { var kf = new FormData(); kf.append('email_address', val('email')); kf.append('fields[first_name]', val('name').split(' ')[0]); fetch(f.dataset.kit, { method: 'POST', mode: 'no-cors', body: kf }).catch(function () {}); }
