@@ -138,8 +138,15 @@ def clean_title(t):
     return re.sub(r"\s+([?!:])", r"\1", (t or "").strip())
 
 
-def render(main, title, description=DEFAULT_DESC, body_class=""):
-    return (LAYOUT.replace("{{main}}", main)
+GLOBE = ('<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2">'
+         '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/></g></svg>')
+# Language link at the top right of every page, above the menu.
+LANG_LINK = f'<a href="/es/" lang="es" hreflang="es">{GLOBE}Español</a>'
+LANG_LINK_ES = f'<a href="/" lang="en" hreflang="en">{GLOBE}English</a>'
+
+
+def render(main, title, description=DEFAULT_DESC, body_class="", lang_link=LANG_LINK):
+    return (LAYOUT.replace("{{langlink}}", lang_link).replace("{{main}}", main)
             .replace("{{title}}", esc(title))
             .replace("{{description}}", esc(description))
             .replace("{{body_class}}", body_class))
@@ -258,7 +265,8 @@ def build_page(path, section_name, section_url, pages):
         body = components.support_top(slug, body) + "\n" + body + "\n" + components.support_bottom(slug)
     main = (f'{hero}\n<div class="wrap {layout_cls}">{nav}\n<article class="prose">\n{body}\n{prev_next(path)}\n</article></div>')
     body_class = f"inner stage-{stage}" if stage else "inner"
-    page = render(main, f"{title} | {SITE_NAME}", desc, body_class)
+    page = render(main, f"{title} | {SITE_NAME}", desc, body_class,
+                  LANG_LINK_ES if meta.get("lang") == "es" else LANG_LINK)
     if meta.get("lang"):  # page content in another language (the shared header and footer stay in English)
         page = page.replace('<main id="main">', f'<main id="main" lang="{meta["lang"]}">', 1)
     write(path, page)
