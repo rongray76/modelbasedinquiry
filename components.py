@@ -355,7 +355,7 @@ def support_bottom(slug):
     mat = ""
     if mats:
         lis = "".join(f'<li><a href="/assets/files/{t[0]}" target="_blank" rel="noopener"><b>{e(t[3])}</b>'
-                      f'<span>{e(t[4])}</span></a></li>' for t in mats)
+                      f'<span>{e(t[4])}</span></a>{spanish_guide_link(t[0])}</li>' for t in mats)
         mat = (f'<div class="sup-related sup-mats"><h2>Classroom materials for this guide</h2><ul>{lis}</ul>'
                f'<a class="text-link" href="{MATERIALS}">All classroom materials <span aria-hidden="true">&rarr;</span></a></div>')
     return (f'<aside class="sup-bottom">{st}{mat}<div class="sup-related"><h2>Related guides</h2><ul>{rel_html}</ul>'
@@ -979,6 +979,15 @@ def spanish_links(pdf):
         links += (f' <a href="/assets/files/{es_docx}" hreflang="es" download '
                   f'aria-label="{e(title)}, Word en español">Word</a>')
     return f'<p class="tpl-links tpl-es" lang="es"><span>Español</span>{links}</p>'
+
+
+def spanish_guide_link(pdf):
+    """Small "Español (PDF)" link under a sheet in a teaching guide's materials box."""
+    if pdf not in SPANISH:
+        return ""
+    title, es_pdf, _ = SPANISH[pdf]
+    return (f'<a class="sup-es" lang="es" hreflang="es" href="/assets/files/{es_pdf}" target="_blank" rel="noopener" '
+            f'aria-label="{e(title)}, PDF en español">Español (PDF)</a>')
 
 
 def templates_section(arg=""):
