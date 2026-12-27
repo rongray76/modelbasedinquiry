@@ -202,6 +202,8 @@ def expand(text):
             return price_table()
         if name == "doing-business":
             return doing_business()
+        if name == "spanish-cards":
+            return spanish_cards()
         if name == "updates":
             return updates_box()
         if name == "events":
@@ -954,25 +956,51 @@ TEMPLATES = [
 ]
 
 
-# Spanish versions, keyed by the English PDF: (Spanish title, Spanish PDF, Spanish Word file or None).
-# To add one, save it as <same name>-es and add a row; the card and site search pick it up.
+# Spanish versions, keyed by the English PDF: (Spanish title, Spanish PDF, Spanish Word file or None, stages, blurb).
+# To add one, save it as <same name>-es and add a row; the card, site search, and the /es/ page pick it up.
+# The /es/ card picture is assets/img/classroom-materials/es/<English PDF name>.png (page 1 of the Spanish PDF).
 SPANISH = {
-    "templates/mbi-notice-and-wonder.pdf": ("Observo y me pregunto", "templates/mbi-notice-and-wonder-es.pdf", "templates/mbi-notice-and-wonder-es.docx"),
-    "templates/mbi-hypothesis-builder.pdf": ("Construyamos una hipótesis", "templates/mbi-hypothesis-builder-es.pdf", "templates/mbi-hypothesis-builder-es.docx"),
-    "templates/mbi-model-template-blank.pdf": ("Nuestro modelo", "templates/mbi-model-template-blank-es.pdf", "templates/mbi-model-template-blank-es.docx"),
-    "templates/mbi-summary-table.pdf": ("Tabla de resumen", "templates/mbi-summary-table-es.pdf", "templates/mbi-summary-table-es.docx"),
-    "templates/mbi-talk-moves-table-tent.pdf": ("Frases para conversar", "templates/mbi-talk-moves-table-tent-es.pdf", "templates/mbi-talk-moves-table-tent-es.docx"),
-    "guides/mbi-good-explanation-elementary.pdf": ("Explicar bien es decir por qué, grados 3–5", "guides/mbi-good-explanation-elementary-es.pdf", None),
-    "guides/mbi-good-explanation-middle.pdf": ("Explicar bien es decir por qué, grados 6–8", "guides/mbi-good-explanation-middle-es.pdf", None),
-    "guides/mbi-good-explanation-high.pdf": ("Explicar bien es decir por qué, grados 9–12", "guides/mbi-good-explanation-high-es.pdf", None),
+    "templates/mbi-notice-and-wonder.pdf": ("Observo y me pregunto", "templates/mbi-notice-and-wonder-es.pdf", "templates/mbi-notice-and-wonder-es.docx",
+        "Etapa 2", "Una página para el primer encuentro con el fenómeno: lo que cada estudiante observa, lo que se pregunta y su primera idea sobre el porqué."),
+    "templates/mbi-hypothesis-builder.pdf": ("Construyamos una hipótesis", "templates/mbi-hypothesis-builder-es.pdf", "templates/mbi-hypothesis-builder-es.docx",
+        "Etapa 2", "Dos páginas para grupos, grados 6 a 12: de lo que ya saben y han vivido a una hipótesis con “Creemos que... porque...”."),
+    "templates/mbi-model-template-blank.pdf": ("Nuestro modelo", "templates/mbi-model-template-blank-es.pdf", "templates/mbi-model-template-blank-es.docx",
+        "Etapas 2 a 4", "Espacio abierto para dibujar el modelo del grupo, con clave, lista de revisión y líneas para la explicación escrita."),
+    "templates/mbi-summary-table.pdf": ("Tabla de resumen", "templates/mbi-summary-table-es.pdf", "templates/mbi-summary-table-es.docx",
+        "Etapas 3 y 4", "Un registro de toda la unidad: qué hicimos, qué aprendimos y cómo nos ayuda a explicar el fenómeno."),
+    "templates/mbi-talk-moves-table-tent.pdf": ("Frases para conversar", "templates/mbi-talk-moves-table-tent-es.pdf", "templates/mbi-talk-moves-table-tent-es.docx",
+        "Etapas 2 a 5", "Una tarjeta para doblar y poner en cada mesa, con frases para compartir ideas y hablar de la evidencia y el modelo."),
+    "guides/mbi-good-explanation-elementary.pdf": ("Explicar bien es decir por qué, grados 3–5", "guides/mbi-good-explanation-elementary-es.pdf", None,
+        "Etapas 4 y 5", "Las partes de una buena explicación, con un ejemplo sobre un tobogán caliente."),
+    "guides/mbi-good-explanation-middle.pdf": ("Explicar bien es decir por qué, grados 6–8", "guides/mbi-good-explanation-middle-es.pdf", None,
+        "Etapas 4 y 5", "Las partes de una buena explicación, con un ejemplo sobre galletas que se hornean en un auto."),
+    "guides/mbi-good-explanation-high.pdf": ("Explicar bien es decir por qué, grados 9–12", "guides/mbi-good-explanation-high-es.pdf", None,
+        "Etapas 4 y 5", "Frente y reverso, con un ejemplo sobre los escarabajos descortezadores cerca de Flagstaff."),
 }
+
+
+def spanish_cards():
+    """Every Spanish sheet as a card, for the /es/ page."""
+    cards = []
+    for pdf, (title, es_pdf, es_docx, stages, blurb) in SPANISH.items():
+        p = f"/assets/files/{es_pdf}"
+        stem = pdf.rsplit("/", 1)[1][:-4]
+        links = f'<a href="{p}" target="_blank" rel="noopener" aria-label="{e(title)}, PDF">PDF</a>'
+        if es_docx:
+            links += f' <a href="/assets/files/{es_docx}" download aria-label="{e(title)}, Word">Word</a>'
+        cards.append(
+            f'<article class="tpl-card"><a class="tpl-thumb" href="{p}" target="_blank" rel="noopener">'
+            f'<img src="/assets/img/classroom-materials/es/{stem}.png" alt="Vista previa: {e(title)}" loading="lazy"></a>'
+            f'<div class="tpl-body"><h3>{e(title)}</h3><p>{e(blurb)}</p><p class="tpl-home">{e(stages)}</p>'
+            f'<p class="tpl-links">{links}</p></div></article>')
+    return f'<div class="tpl-grid tpl-small">{"".join(cards)}</div>'
 
 
 def spanish_links(pdf):
     """The "Español" row on a material card, or '' when there is no Spanish version."""
     if pdf not in SPANISH:
         return ""
-    title, es_pdf, es_docx = SPANISH[pdf]
+    title, es_pdf, es_docx = SPANISH[pdf][:3]
     links = (f'<a href="/assets/files/{es_pdf}" hreflang="es" target="_blank" rel="noopener" '
              f'aria-label="{e(title)}, PDF en español">PDF</a>')
     if es_docx:
@@ -985,7 +1013,7 @@ def spanish_guide_link(pdf):
     """Small "Español (PDF)" link under a sheet in a teaching guide's materials box."""
     if pdf not in SPANISH:
         return ""
-    title, es_pdf, _ = SPANISH[pdf]
+    title, es_pdf = SPANISH[pdf][:2]
     return (f'<a class="sup-es" lang="es" hreflang="es" href="/assets/files/{es_pdf}" target="_blank" rel="noopener" '
             f'aria-label="{e(title)}, PDF en español">Español (PDF)</a>')
 

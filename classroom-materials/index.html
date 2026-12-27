@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=20261227a">
+<link rel="stylesheet" href="/assets/style.css?v=20261227b">
 </head>
 <body class="inner">
 
@@ -55,6 +55,7 @@
           <ul class="sub">
             <li><a href="/support/">Teaching guides</a></li>
             <li><a href="/classroom-materials/">Classroom materials</a></li>
+            <li><a href="/es/" lang="es" hreflang="es">En español</a></li>
           </ul>
         </li>
         <li class="has-sub">
@@ -86,7 +87,7 @@
 <article class="prose">
 <section class="block units-intro">
 <p class="lede-sm">Printable materials for students to use during an MBI unit: notice and wonder and hypothesis sheets for launching a unit, model templates, investigation sheets, talk and feedback supports, explanation supports, a peer review guide and rubric, and posters for your room. Each one prints on letter-size paper (the posters print larger). Where there is a Word version, you can change the labels or prompts for your class. Each card links to the teaching guide that shows how to use it.</p>
-<p class="cm-note"><b>In Spanish:</b> eight of these sheets also come in Spanish. Look for <b lang="es">Español</b> on the card.</p>
+<p class="cm-note"><b>In Spanish:</b> eight of these sheets also come in Spanish. Look for <b lang="es">Español</b> on the card, or see them all on <a href="/es/" lang="es" hreflang="es">En español</a>, with an introduction to MBI in Spanish.</p>
 <nav class="cm-jump" aria-label="On this page"><a href="#launching">Launching a unit</a><a href="#modeling">Modeling</a><a href="#investigating">Investigating</a><a href="#talking">Talking and sharing</a><a href="#explaining">Explaining</a><a href="#assessment">Peer review and assessment</a><a href="#posters">Posters</a></nav>
 <p class="cm-note">Planning a whole unit? The <a href="/template/mbi-template/">unit template</a> is under Plan a unit. Looking for how to teach a practice? See the <a href="/support/">teaching guides</a>.</p>
 </section>
@@ -174,7 +175,7 @@
       </ul>
     </div>
   </div>
-  <div class="wrap legal"><p>&copy; 2020&ndash;2026 Model-Based Inquiry. Free to use under <a href="/using-these-materials/">CC BY-NC 4.0</a>. <a href="/using-these-materials/">Using these materials</a> · <a href="/privacy/">Privacy</a></p></div>
+  <div class="wrap legal"><p>&copy; 2020&ndash;2026 Model-Based Inquiry. Free to use under <a href="/using-these-materials/">CC BY-NC 4.0</a>. <a href="/using-these-materials/">Using these materials</a> · <a href="/privacy/">Privacy</a> · <a href="/es/" lang="es" hreflang="es">En español</a></p></div>
 </footer>
 
 <aside class="up-pop" id="up-pop" role="dialog" aria-labelledby="up-pop-h" aria-modal="false" hidden>
@@ -213,11 +214,11 @@
       fetch(f.dataset.kit,{method:'POST',mode:'no-cors',body:fd}).then(ok,ok);
     });
   });
-  /* Sign-up pop-up: once per visitor, after 30 seconds or halfway down a page, never on Contact/Privacy/Search,
+  /* Sign-up pop-up: once per visitor, after 30 seconds or halfway down a page, never on Contact/Privacy/Search/En español,
      never for people who signed up. "No thanks" or close hides it for 90 days. */
   (function(){
     const pop=document.getElementById('up-pop');if(!pop)return;
-    const path=location.pathname;if(/^\/(contact|privacy|search)\//.test(path))return;
+    const path=location.pathname;if(/^\/(contact|privacy|search|es)\//.test(path))return;
     let st=null;try{st=localStorage.getItem('mbi-up');}catch(e){return;}
     if(st==='joined')return;
     if(st&&Date.now()<+st)return;

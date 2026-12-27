@@ -2072,3 +2072,12 @@ body[data-std="az"] .uc-pe[data-set="az"], body[data-std="teks"] .uc-pe[data-set
 .sup-mats li:has(.sup-es) { display: flex; flex-direction: column; gap: .35rem; }
 .sup-mats li:has(.sup-es) > a:first-child { flex: 1; height: auto; }
 .sup-related li a.sup-es { height: auto; background: none; border: 0; padding: 0 .2rem; font-weight: 700; font-size: .88rem; text-decoration: underline; color: var(--blue); }
+
+/* En español (/es/): the five stages as a numbered list */
+.es-stages { list-style: none; margin: 1rem 0 0; padding: 0 !important; display: grid; gap: .8rem; }
+.prose .es-stages li { max-width: none; margin: 0; }
+.es-stage { --c: var(--blue); display: flex; gap: 1rem; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--c); border-radius: 12px; padding: 1rem 1.1rem; }
+.es-stage.s2 { --c: var(--magenta); } .es-stage.s3 { --c: var(--purple-logo); } .es-stage.s4 { --c: var(--yellow); } .es-stage.s5 { --c: var(--green-logo); }
+.es-num { flex: none; font-family: var(--display); font-weight: 700; font-size: 1.7rem; line-height: 1.1; min-width: 1.1rem; }
+.prose .es-stage h3 { margin: 0 0 .25rem; font-size: 1.12rem; }
+.es-stage p { margin: 0; font-size: .97rem; }

@@ -98,6 +98,9 @@ SECTIONS = [
         ("about-mbi/mbi-team", "MBI team"),
         ("contact", "Contact us"),
     ]),
+    ("En español", "/es/", [
+        ("es", "En español"),
+    ]),
     ("About this site", "/using-these-materials/", [
         ("using-these-materials", "Using these materials"),
         ("privacy", "Privacy"),
@@ -238,7 +241,7 @@ def build_page(path, section_name, section_url, pages):
     SEARCH.add_page(path, title, kicker, desc if stage else (subtitle or desc), body, kind,
                     [label] if label and label != title else [])
     sep = '<span aria-hidden="true">/</span>'
-    crumbs = (f'<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a>{sep}'
+    crumbs = (f'<nav class="crumbs" aria-label="Breadcrumb"><a href="/">{"Inicio" if meta.get("lang") == "es" else "Home"}</a>{sep}'
               f'<a href="{section_url}">{esc(section_name)}</a>'
               + (f'{sep}<a href="/template/stage-descriptions/">Template guide</a>' if stage else "")
               + '</nav>')
@@ -255,7 +258,10 @@ def build_page(path, section_name, section_url, pages):
         body = components.support_top(slug, body) + "\n" + body + "\n" + components.support_bottom(slug)
     main = (f'{hero}\n<div class="wrap {layout_cls}">{nav}\n<article class="prose">\n{body}\n{prev_next(path)}\n</article></div>')
     body_class = f"inner stage-{stage}" if stage else "inner"
-    write(path, render(main, f"{title} | {SITE_NAME}", desc, body_class))
+    page = render(main, f"{title} | {SITE_NAME}", desc, body_class)
+    if meta.get("lang"):  # page content in another language (the shared header and footer stay in English)
+        page = page.replace('<main id="main">', f'<main id="main" lang="{meta["lang"]}">', 1)
+    write(path, page)
 
 
 def redirect_page(target):
