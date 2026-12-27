@@ -256,6 +256,10 @@ class Index:
             doc = {"k": "material", "t": title, "u": f"/assets/files/{pdf}",
                    "p": f"Classroom materials · {groups.get(grp, '')}", "d": clean(blurb),
                    "g": [groups.get(grp, ""), "Stage " + ", ".join(str(s) for s in stages), "printable handout template"]}
+            es = components.SPANISH.get(pdf)
+            if es:
+                x.append(["Español", f"/assets/files/{es[1]}"])
+                doc["g"].append(f"Spanish español {es[0]}")
             if x:
                 doc["x"] = x
             self.docs.append(doc)

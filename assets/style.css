@@ -2065,3 +2065,7 @@ body[data-std="az"] .uc-pe[data-set="az"], body[data-std="teks"] .uc-pe[data-set
 .uc-pe .pe { font: 600 .72rem var(--body); color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: .12rem .4rem; white-space: nowrap; }
 .uc-pe .pe.on { background: var(--blue); border-color: var(--blue); color: #fff; }
 @media (max-width: 900px) { .uf-std { width: 100%; } .uf-std input { flex: 1 1 100%; width: auto; margin: .25rem 0 0; } }
+
+/* Spanish versions on material cards */
+.tpl-body p.tpl-es { margin: .55rem 0 0 !important; padding-top: .55rem; border-top: 1px solid var(--line); align-items: center; }
+.tpl-es span { flex-basis: 100%; font-weight: 700; font-size: .88rem; color: var(--ink); }

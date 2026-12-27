@@ -954,6 +954,33 @@ TEMPLATES = [
 ]
 
 
+# Spanish versions, keyed by the English PDF: (Spanish title, Spanish PDF, Spanish Word file or None).
+# To add one, save it as <same name>-es and add a row; the card and site search pick it up.
+SPANISH = {
+    "templates/mbi-notice-and-wonder.pdf": ("Observo y me pregunto", "templates/mbi-notice-and-wonder-es.pdf", "templates/mbi-notice-and-wonder-es.docx"),
+    "templates/mbi-hypothesis-builder.pdf": ("Construyamos una hipótesis", "templates/mbi-hypothesis-builder-es.pdf", "templates/mbi-hypothesis-builder-es.docx"),
+    "templates/mbi-model-template-blank.pdf": ("Nuestro modelo", "templates/mbi-model-template-blank-es.pdf", "templates/mbi-model-template-blank-es.docx"),
+    "templates/mbi-summary-table.pdf": ("Tabla de resumen", "templates/mbi-summary-table-es.pdf", "templates/mbi-summary-table-es.docx"),
+    "templates/mbi-talk-moves-table-tent.pdf": ("Frases para conversar", "templates/mbi-talk-moves-table-tent-es.pdf", "templates/mbi-talk-moves-table-tent-es.docx"),
+    "guides/mbi-good-explanation-elementary.pdf": ("Explicar bien es decir por qué, grados 3–5", "guides/mbi-good-explanation-elementary-es.pdf", None),
+    "guides/mbi-good-explanation-middle.pdf": ("Explicar bien es decir por qué, grados 6–8", "guides/mbi-good-explanation-middle-es.pdf", None),
+    "guides/mbi-good-explanation-high.pdf": ("Explicar bien es decir por qué, grados 9–12", "guides/mbi-good-explanation-high-es.pdf", None),
+}
+
+
+def spanish_links(pdf):
+    """The "Español" row on a material card, or '' when there is no Spanish version."""
+    if pdf not in SPANISH:
+        return ""
+    title, es_pdf, es_docx = SPANISH[pdf]
+    links = (f'<a href="/assets/files/{es_pdf}" hreflang="es" target="_blank" rel="noopener" '
+             f'aria-label="{e(title)}, PDF en español">PDF</a>')
+    if es_docx:
+        links += (f' <a href="/assets/files/{es_docx}" hreflang="es" download '
+                  f'aria-label="{e(title)}, Word en español">Word</a>')
+    return f'<p class="tpl-links tpl-es" lang="es"><span>Español</span>{links}</p>'
+
+
 def templates_section(arg=""):
     """Template cards grouped by TEMPLATE_GROUPS. arg: '' or 'all' for every group (with group headings),
     or one group key (no heading, so the page can give it its own)."""
@@ -977,7 +1004,7 @@ def templates_section(arg=""):
                 f'<img src="/assets/img/{thumb}" alt="Preview of the {e(title.lower())} template" loading="lazy"></a>'
                 f'<div class="tpl-body"><h3>{e(title)}</h3><p>{e(blurb)}</p>'
                 f'<div class="tpl-stages">{stage_dots(stages)}</div>{more}'
-                f'<p class="tpl-links">{links}</p></div></article>')
+                f'<p class="tpl-links">{links}</p>{spanish_links(pdf)}</div></article>')
         note = f'<p class="tpl-all">{extra}</p>' if extra else ""
         head = "" if single else f'<h3 class="tpl-group-h">{gname}</h3>'
         out.append(f'{head}<div class="tpl-grid tpl-small">{"".join(cards)}</div>{note}')
