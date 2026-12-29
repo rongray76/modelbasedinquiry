@@ -2092,11 +2092,6 @@ body[data-std="az"] .uc-pe[data-set="az"], body[data-std="teks"] .uc-pe[data-set
 
 /* The Coherent Year option on the partnerships page (.cy-). u1 to u5 are the five units or tools. */
 .u1 { --c: var(--blue); } .u2 { --c: var(--magenta); } .u3 { --c: var(--purple); } .u4 { --c: var(--yellow); } .u5 { --c: var(--green); }
-.prose .cy-tools { list-style: none; padding: 0 !important; margin: 1rem 0 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .9rem; }
-.prose .cy-tools li { grid-column: span 2; margin: 0; max-width: none; background: var(--card); border: 1px solid var(--line); border-top: 6px solid var(--c); border-radius: var(--radius); padding: 1rem 1.15rem 1.1rem; }
-.prose .cy-tools li:nth-child(n+4) { grid-column: span 3; }
-.cy-tools b { display: block; font-family: var(--display); font-size: 1.2rem; margin-bottom: .25rem; }
-.cy-tools span { display: block; font-size: .94rem; line-height: 1.5; color: var(--ink-soft); }
 .prose .cy-map { list-style: none; padding: 0 !important; margin: 1.2rem 0; display: grid; gap: .8rem; }
 .prose .cy-map > li { margin: 0; max-width: none; background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--c); border-radius: var(--radius); padding: 1.1rem 1.25rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 1.3rem; }
 .cy-n { font-size: .8rem; font-weight: 700; color: var(--ink-soft); }
@@ -2109,16 +2104,35 @@ body[data-std="az"] .uc-pe[data-set="az"], body[data-std="teks"] .uc-pe[data-set
 .cy-local { font-size: .8rem; color: #9c0b3f; background: #fdf0f4; border: 1px dashed var(--magenta); border-radius: 6px; padding: .1rem .4rem; margin-right: .3rem; }
 .cy-fade { background: #eef5fc; border: 1px solid #cfe2f5; border-radius: var(--radius); padding: 1rem 1.2rem; max-width: none; }
 .contact-panel .btn-ghost { color: #fff; border-color: #fff; }
-.cy-opt { background: #f7f3fd; border: 1px solid #ddd0f5; border-top: 6px solid var(--purple); border-radius: 18px; padding: 1.6rem 1.8rem 1.8rem; }
-.prose .cy-opt h2 { margin-top: .2rem; }
 .cy-tag { font-size: .9rem; font-weight: 700; color: #6a3fc0; margin: 0; }
-.cy-fit { margin: 1.3rem 0; max-width: none; }
 .cy-sample { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: .9rem 1.2rem; }
 .cy-sample summary { cursor: pointer; font-weight: 700; }
 .cy-sample[open] summary { margin-bottom: .8rem; }
 .cy-sample .cy-map > li { background: var(--paper); }
 @media (max-width: 760px) {
-  .cy-opt { padding: 1.2rem 1.1rem 1.3rem; }
-  .prose .cy-tools { grid-template-columns: 1fr; } .prose .cy-tools li, .prose .cy-tools li:nth-child(n+4) { grid-column: auto; }
   .prose .cy-map > li { grid-template-columns: 1fr; gap: .8rem; } .cy-unit dl > div { grid-template-columns: 1fr; gap: 0; }
+}
+
+/* Partnerships page: starting point, example first year, course option */
+.dp-start { background: #eef5fc; border: 1px solid #cfe2f5; border-radius: 18px; padding: 1.4rem 1.7rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+.prose .dp-start h2 { margin: 0 0 .4rem; font-size: 1.6rem; } .dp-start .btn { flex: none; } .dp-start .dp-alt { margin: .5rem 0 0; font-size: .95rem; color: var(--ink-soft); }
+.dp-extag { background: #fff8e6; border: 1px solid #f3d99a; border-radius: 10px; padding: .7rem 1rem; max-width: none; }
+.prose .dp-ytable { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); margin: 1rem 0 .6rem; }
+.dp-ytable th, .dp-ytable td { text-align: left; vertical-align: top; padding: .75rem .9rem; border-bottom: 1px solid var(--line); font-size: .96rem; line-height: 1.45; background: none; color: var(--ink); }
+.dp-ytable thead th { font-size: .88rem; background: var(--paper); } .dp-ytable td:last-child { white-space: nowrap; font-weight: 700; }
+.dp-ytable tfoot th, .dp-ytable tfoot td { border-bottom: 0; background: #eef5fc; font-weight: 700; }
+.dp-small { font-size: .92rem; color: var(--ink-soft); }
+.prose .dp-know li, .prose .dp-fitlist li { margin-bottom: .45rem; }
+.cy-card { border-color: #ddd0f5; background: #faf7ff; } .cy-card > .dp-k { background: var(--purple); }
+.cy-card .dp-text p + p { margin-top: .6rem; } .cy-card > .cy-sample { grid-column: 2 / -1; margin-top: 1rem; }
+.cy-one { margin: 0; display: grid; gap: .4rem; } .cy-one > div { display: grid; grid-template-columns: 5.6rem minmax(0, 1fr); gap: .5rem; font-size: .84rem; line-height: 1.35; }
+.cy-one dt { font-weight: 700; } .cy-one dd { margin: 0; }
+.dp-next3 { padding-left: 1.3rem; } .prose .dp-next3 li { margin-bottom: .5rem; color: #e8ecf4; } .dp-next3 b { color: #fff; }
+@media (max-width: 1000px) { .cy-card > .cy-sample { grid-column: 1 / -1; margin-top: 0; } }
+@media (max-width: 760px) {
+  .dp-start { flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1.2rem; }
+  .dp-ytable thead { display: none; } .dp-ytable tr { display: block; padding: .7rem .9rem; border-bottom: 1px solid var(--line); }
+  .dp-ytable th, .dp-ytable td { display: block; border: 0; padding: .12rem 0; } .dp-ytable td:empty { display: none; }
+  .dp-ytable tfoot tr { background: #eef5fc; } .dp-ytable tbody th { font-size: 1.05rem; }
+  .dp-ytable td[data-l]::before { content: attr(data-l) ": "; font-weight: 700; } .dp-ytable td[data-l="What happens"]::before { content: ""; }
 }
