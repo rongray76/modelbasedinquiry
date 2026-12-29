@@ -226,7 +226,7 @@ def expand(text):
 
 # ---------------- Workshop or partnership? (Professional learning + School and district partnerships) ----------------
 WORK_OPTIONS = [
-    ("pl", "/professional-learning/", "Workshops", "1 to 3 days, on-site",
+    ("pl", "/professional-learning/", "Workshops", "Half day to 5 days, on-site",
      "Choose a workshop if you want to:",
      ["Introduce MBI to a group of teachers",
       "Try MBI before making a longer commitment",
@@ -236,7 +236,7 @@ WORK_OPTIONS = [
     ("dp", "/district-partnerships/", "School and district partnerships", "Multi-year, flexible",
      "Choose a partnership if you want to:",
      ["Build coherence across the grades in your school, or across your district",
-      "Design units around your own students and community",
+      "Design units, or a full yearlong course, around your own students and community",
       "Grow your own teacher-leaders and coaches",
       "Get ongoing coaching and support, not a one-time event"],
      "See the partnership pathway"),
