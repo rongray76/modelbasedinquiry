@@ -628,9 +628,9 @@ function summaryTable(rows) {
 // SHORT VERSION
 // =====================================================================
 function shortDoc() {
-  const band = n => {
+  const band = (n, brk) => {
     const s = S[n];
-    return new Paragraph({ heading: HeadingLevel.HEADING_1, keepNext: true, spacing: { before: 200, after: 100, line: 240, lineRule: 'auto' },
+    return new Paragraph({ heading: HeadingLevel.HEADING_1, pageBreakBefore: !!brk, keepNext: true, spacing: { before: 200, after: 100, line: 240, lineRule: 'auto' },
       shading: { type: ShadingType.CLEAR, fill: s.c, color: 'auto' },
       border: { top: { style: BorderStyle.SINGLE, size: 24, color: s.c, space: 0 }, bottom: { style: BorderStyle.SINGLE, size: 24, color: s.c, space: 0 }, left: { style: BorderStyle.SINGLE, size: 48, color: s.c, space: 4 }, right: { style: BorderStyle.SINGLE, size: 48, color: s.c, space: 4 } },
       children: [new ExternalHyperlink({ link: G[n], children: [
@@ -691,7 +691,7 @@ function shortDoc() {
     band(2),
     when(2, X.s2when || 'Day 1', X.s2what || 'Introduce the phenomenon, elicit initial ideas and build the Initial Hypotheses List, develop initial group models, and share out models as a whole class.'),
     box(2, X.s2notes),
-    band(3),
+    band(3, X.breakStage3), // LibreOffice can drop rows when this table splits across pages
     tasks(),
     band(4),
     when(4, X.s4when || 'First day after the final task', X.s4what || 'Groups finalize and share out their models, you lead a consensus building discussion, and the class builds the Gotta Have Checklist.'),

@@ -396,7 +396,7 @@ GUIDE_UNITS = [
     ("ms", "Middle school", "The Grand Staircase", "grand-staircase.jpg", "/assets/files/units/ms-grand-staircase.pdf",
      "Why can we see so many different rock layers, from the bottom of the Grand Canyon to the top of Bryce Canyon, and what do those layers tell us about the deep history of the Colorado Plateau?"),
     ("es", "Elementary", "Emperor penguins", "penguins.jpg", "/assets/files/units/elem-penguin-adaptations.pdf",
-     "With the extreme weather conditions in Antarctica, how do emperor penguins survive?"),
+     "Why can emperor penguins survive a winter on the Antarctic ice when most other animals can’t?"),
 ]
 
 GUIDE_UNITS_JS = r"""<script>

@@ -11,3 +11,5 @@ plus one `.uc-pe` code line per set (`data-set="ngss|az|teks"`). The page script
   (7.8A); B = Biology, C = Chemistry, P = Physics, IPC, ENV = Environmental Systems, ESS = Earth Systems Science.
 - `apply_ngss.py` and `apply_states.py` were one-time scripts that wrote the markup; they record the mappings but won't rerun on the
   current page. To add a unit, copy an existing card's attributes and code lines, and add any new codes to `SETS`.
+
+- Dec 31, 2026: codes for Little Boy (HS+C.P1U1.1, HS+C.P1U3.8; C.14A, C.14B) and the added 5.13A for Emperor penguins were drafted by Claude; Ron to review.

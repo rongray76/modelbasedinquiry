@@ -23,3 +23,16 @@ After building a spec, run `python3 drivefix.py spec.json` (Ron, Dec 9): it remo
 To change a part: edit the text in the map or drafts file, rebuild
 the spec, run `node unit.js spec.json out.docx --final`, convert to PDF, and replace the file in
 `assets/files/units/` with the same name.
+
+## Units that follow a full (ready-to-teach) unit
+
+Grand Staircase, Emperor penguins (full and short), and Little Boy are written from the full units (teacher guide, student
+packet, slides) in `full/`: `grand_staircase.py`, `penguins.py`, `little_boy.py`, plus `common.py` and the three model images.
+Run `python3 <name>.py` there to write the spec, then `node ../unit.js <slug>.spec.json out.docx --final` (copy
+`tools/template/mbi-mark.png` beside `unit.js` first) and convert to PDF. When a full unit changes, update its script.
+`full/sync.py` is the one-time script (Dec 31, 2026) that carried the same text into the Template guide pages and unit cards;
+it is a record and won't rerun as is. The older drafts for these units in `drafts/` are no longer used.
+
+Short versions of Grand Staircase and Little Boy are in `full/shorts.py` (penguins' is in `penguins.py`). These specs set
+`breakStage3`, which starts the task table on page 2: LibreOffice silently dropped table rows when it split across pages.
+After any rebuild run `full/verify.py` beside the specs and PDFs; it reports spec text that is missing from a PDF.
