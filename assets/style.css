@@ -2136,3 +2136,25 @@ body[data-std="az"] .uc-pe[data-set="az"], body[data-std="teks"] .uc-pe[data-set
   .dp-ytable tfoot tr { background: #eef5fc; } .dp-ytable tbody th { font-size: 1.05rem; }
   .dp-ytable td[data-l]::before { content: attr(data-l) ": "; font-weight: 700; } .dp-ytable td[data-l="What happens"]::before { content: ""; }
 }
+
+/* Plan your year */
+.ym-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; margin: 1.2rem 0 .8rem; }
+.ym-card { --c: #1d6f42; display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1.1rem; background: var(--card); border: 1px solid var(--line); border-top: 5px solid var(--c); border-radius: var(--radius); padding: 1.1rem; scroll-margin-top: 90px; }
+.ym-biology { --c: #1d6f42; } .ym-chemistry { --c: #0b5fa8; } .ym-earth-space { --c: #b30f4b; } .ym-physics { --c: #5f37b0; }
+.ym-thumb { display: block; align-self: start; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; box-shadow: 0 2px 8px rgba(24,32,46,.12); }
+.ym-soon { aspect-ratio: 17 / 22; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3rem; border: 2px dashed #b9a6e0; background: #faf7ff; box-shadow: none; color: #4a2a92; }
+.ym-soon b { font-family: var(--display); font-size: 1.3rem; } .ym-soon span { font-size: .85rem; font-weight: 700; }
+.ym-body { display: flex; flex-direction: column; } .prose .ym-body h3 { margin: 0 0 .15rem; font-size: 1.35rem; }
+.prose .ym-days { margin: 0 0 .35rem; font-weight: 700; color: var(--c); } .prose .ym-cov { margin: 0 0 .5rem; font-size: .95rem; line-height: 1.45; }
+.prose .ym-units { margin: 0 0 .9rem; padding-left: 1.2rem; font-size: .92rem; line-height: 1.5; } .prose .ym-units li { margin: 0; }
+.ym-act { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; } .ym-book { font-weight: 700; font-size: .92rem; }
+.ym-note { font-size: .95rem; color: var(--ink-soft); }
+.prose .ym-own { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .8rem; }
+.prose .ym-own li { margin: 0; background: #eef5fc; border-radius: 12px; padding: .9rem 1.1rem; line-height: 1.45; } .ym-own b { display: block; font-family: var(--display); font-size: 1.1rem; } .ym-own span { font-size: .95rem; }
+.yg { display: grid; gap: 1.6rem; margin: 1.2rem 0; } .yg-col { --c: #1d6f42; } .yg-col.ym-chemistry { --c: #0b5fa8; } .yg-col.ym-earth-space { --c: #b30f4b; }
+.prose .yg-col h3 { color: var(--c); margin: 0 0 .4rem; border-bottom: 2px solid var(--c); padding-bottom: .3rem; }
+.prose .yg-col ul { max-width: none; list-style: none; margin: 0; padding: 0; } .prose .yg-col li { max-width: none; margin: 0; display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: .2rem 1.2rem; padding: .7rem 0; border-bottom: 1px solid var(--line); }
+.prose .yg-col li p { margin: 0; line-height: 1.45; } .yg-std { font-size: .92rem; color: var(--ink-soft); } .yg-std b { display: block; color: var(--ink); font-size: 1rem; }
+.dp-dcard .dp-text .dp-maps { margin-top: .7rem; }
+@media (max-width: 1080px) { .ym-grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .ym-card { grid-template-columns: 6.5rem minmax(0, 1fr); gap: .9rem; padding: .9rem; } .ym-act .btn-sm { padding: .5rem .8rem; font-size: .82rem; white-space: nowrap; } .prose .yg-col li { grid-template-columns: 1fr; } }

@@ -19,6 +19,7 @@ Page files in content/ use them with markers such as:
 build.py expands the markers when it builds each page.
 """
 import html
+import os
 import re
 
 STAGE_PATH = "/template/stage-descriptions/"
@@ -216,6 +217,10 @@ def expand(text):
             return event_note(arg)
         if name == "work-chooser":
             return work_chooser(arg)
+        if name == "year-cards":
+            return year_cards()
+        if name == "year-gaps":
+            return year_gaps()
         if name == "posters":
             return posters(arg)
         if name == "templates":
@@ -264,6 +269,70 @@ def work_chooser(here):
             '<p class="wc-note"><b>Not sure?</b> Many schools and districts start with a workshop, and a workshop can be the first step of a partnership. '
             '<a href="mailto:contact@modelbasedinquiry.com?subject=Workshop%20or%20partnership%3F">Email us</a> and we will help you decide.</p>'
             '</section>')
+
+
+# ---------------- Plan your year (/template/plan-your-year/) ----------------
+# One row per book. "gaps": (standard, what it asks for, possible phenomenon, id of its card on Phenomena ideas).
+# A gap links to its phenomenon card only once that card is on the page, so nothing breaks in the meantime.
+YEAR_MAPS = [
+    {"key": "biology", "course": "Biology", "days": "About 65 days", "covers": "19 of 24 life science standards",
+     "units": ["General Sherman", "Whale plumes", "Skin cancer", "Lampsilis mussel"],
+     "pdf": "mbi-year-map-biology.pdf", "book": "/books-articles/#h.ybwfi7uy9ig6", "cta": "See the book",
+     "gaps": [
+         ("HS-LS1-3", "Feedback and homeostasis", "Why did Gabriela Andersen-Schiess stagger and nearly collapse in the heat at the end of the 1984 Olympic marathon?", "olympic-marathon"),
+         ("HS-LS2-7", "Solutions to human impacts", "Why did toxic algae in Lake Erie make Toledo\u2019s tap water unsafe to drink in 2014, and how could we prevent it?", "toledo-water"),
+         ("HS-LS2-8", "Group behavior and survival", "Why do vampire bats share blood meals with hungry neighbors?", "vampire-bats"),
+         ("HS-LS4-1", "Evidence for common ancestry", "Why did Tiktaalik, a 375-million-year-old fish, have wrists?", "tiktaalik"),
+         ("HS-LS4-6", "Testing a solution for biodiversity", "Why are LA\u2019s mountain lions at risk of dying out, and could a freeway crossing save them?", "la-mountain-lions")]},
+    {"key": "chemistry", "course": "Chemistry", "days": "About 70 days", "covers": "10 of the 13 physical science standards that fit a chemistry course",
+     "units": ["Brinicles", "Pteropods", "The Hindenburg", "The Radium Girls"],
+     "pdf": "mbi-year-map-chemistry.pdf", "book": "/books-articles/#h.jw3cmvp2vtd0", "cta": "See the book",
+     "gaps": [
+         ("HS-PS2-6", "Molecular structure of designed materials", "Why did a cold rubber O-ring fail and destroy the space shuttle Challenger in 1986?", "challenger-o-ring"),
+         ("HS-PS3-3", "Designing a device that converts energy", "How does a hand warmer stay hot for hours with no battery or flame, and could we design a better one?", "hand-warmer"),
+         ("HS-PS3-4", "How thermal energy spreads out", "How could red-hot stones boil acorn mush in a Miwok basket without burning the basket?", "stone-boiling")]},
+    {"key": "earth-space", "course": "Earth and space science", "days": "About 65 days", "covers": "17 of 19 Earth and space science standards",
+     "units": ["Worlds Apart", "The Great Sumatran Tsunami", "That Dam River!", "Newtok, Alaska"],
+     "pdf": "mbi-year-map-earth-space.pdf", "book": "/books-articles/#h.mfihyc5qe538", "cta": "Pre-order the book",
+     "gaps": [
+         ("HS-ESS2-6", "How carbon cycles", "Why does carbon dioxide in the air over Hawaii fall every summer, yet climb higher every year?", "hawaii-carbon-dioxide"),
+         ("HS-ESS2-7", "How Earth and life changed together", "Why do 2.5-billion-year-old rocks in Western Australia have stripes of rust, if the air back then had almost no oxygen?", "rust-stripes")]},
+]
+
+
+def year_cards():
+    """One card per year map, plus physics as coming soon."""
+    out = []
+    for m in YEAR_MAPS:
+        pdf = f"/assets/files/guides/{m['pdf']}"
+        units = "".join(f"<li>{e(u)}</li>" for u in m["units"]).replace("Lampsilis", "<em>Lampsilis</em>").replace("Hindenburg", "<em>Hindenburg</em>")
+        out.append(
+            f'<article class="ym-card ym-{m["key"]}" id="{m["key"]}">'
+            f'<a class="ym-thumb" href="{pdf}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/assets/img/year-maps/{m["key"]}.png" alt="" loading="lazy"></a>'
+            f'<div class="ym-body"><h3>{e(m["course"])}</h3><p class="ym-days">{e(m["days"])}</p>'
+            f'<p class="ym-cov">Four units address {e(m["covers"])}.</p><ol class="ym-units">{units}</ol>'
+            f'<div class="ym-act"><a class="btn btn-primary btn-sm" href="{pdf}" target="_blank" rel="noopener" aria-label="Download the {e(m["course"])} year map, PDF">Download the map (PDF)</a>'
+            f'<a class="ym-book" href="{m["book"]}">{e(m["cta"])}</a></div></div></article>')
+    out.append('<article class="ym-card ym-physics" id="physics"><div class="ym-thumb ym-soon" aria-hidden="true"><b>Physics</b><span>Coming soon</span></div>'
+               '<div class="ym-body"><h3>Physics</h3><p class="ym-days">Coming soon</p>'
+               '<p class="ym-cov">We are writing the physics book now. Its map will follow.</p>'
+               '<div class="ym-act"><a class="ym-book" href="/books-articles/#physics">See what&rsquo;s planned</a></div></div></article>')
+    return f'<div class="ym-grid">{"".join(out)}</div>'
+
+
+def year_gaps():
+    """What each book leaves out, with a phenomenon a teacher could build a unit around."""
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "content", "units-phenomena", "phenomena-ideas.html"), encoding="utf-8") as fh:
+        live = set(re.findall(r'<article class="phen-card" id="([^"]+)"', fh.read()))
+    out = []
+    for m in YEAR_MAPS:
+        rows = []
+        for code, what, q, pid in m["gaps"]:
+            link = (f' <a href="/units-phenomena/phenomena-ideas/#{pid}">Read about it</a>' if pid in live else "")
+            text = e(q).replace("Tiktaalik", "<em>Tiktaalik</em>").replace("Challenger", "<em>Challenger</em>")
+            rows.append(f'<li><p class="yg-std"><b>{code}</b> {e(what)}</p><p class="yg-q">{text}{link}</p></li>')
+        out.append(f'<div class="yg-col ym-{m["key"]}"><h3>{e(m["course"])}</h3><ul>{"".join(rows)}</ul></div>')
+    return f'<div class="yg">{"".join(out)}</div>'
 
 
 # ---------------- Teaching guides (the /support/ pages, under "Teaching resources") ----------------

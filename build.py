@@ -60,6 +60,7 @@ SECTIONS = [
         ("units-phenomena/phenomena-ideas", "Phenomena ideas"),
         ("template/designing-with-ai", "Designing with AI"),
         ("template/driving-question-makeover", "Driving question makeover"),
+        ("template/plan-your-year", "Plan your year"),
     ]),
     ("Example units", "/units-phenomena/example-units/", [
         ("units-phenomena/example-units", "Example units"),
